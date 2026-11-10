@@ -3,6 +3,9 @@
   const text=(key)=>window.DuckI18n.t(key);
   const catchUp=$('catch-up-dialog');
   const catchFeedback=$('catch-up-feedback');
+  const quickButton=$('open-quick-catch-up'),quickPanel=$('quick-catch-up');
+  const quickItems=$('quick-catch-up-items'),quickFeedback=$('quick-catch-up-feedback');
+  let quickRequest=null;
   let currentId=null,launching=false,catchRevision=0;
   const request=async(url,input)=>{
     const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
@@ -40,11 +43,46 @@
     const button=document.createElement('button');
     button.type='button';button.textContent=text('看原句');
     button.onclick=()=>{
-      catchUp.close();
+      if(catchUp.open)catchUp.close();
       document.dispatchEvent(new CustomEvent('locate-note-source',{detail:{id,source}}));
     };
     return button;
   }
+  function closeQuickCatchUp(){
+    quickRequest=null;
+    quickPanel.hidden=true;
+    quickButton.setAttribute('aria-expanded','false');
+    quickItems.replaceChildren();
+    quickFeedback.textContent='';
+  }
+  quickButton.onclick=async()=>{
+    if(!quickPanel.hidden){closeQuickCatchUp();return;}
+    const id=currentId;
+    if(!id)return;
+    const pending={};
+    quickRequest=pending;
+    quickPanel.hidden=false;
+    quickButton.setAttribute('aria-expanded','true');
+    quickFeedback.textContent=text('正在讀取逐字稿…');
+    try{
+      const data=await request('/api/catch-up',{id,minutes:5});
+      if(quickRequest!==pending)return;
+      const prioritized=data.records.filter(item=>item.marked||item.mention).slice(-3);
+      const remaining=3-prioritized.length;
+      const recent=remaining?data.records.filter(item=>!prioritized.includes(item)).slice(-remaining):[];
+      const selected=[...prioritized,...recent].sort((a,b)=>a.index-b.index);
+      for(const item of selected){
+        const row=document.createElement('li'),content=document.createElement('span');
+        const label=item.mention?text('點名提醒'):item.marked?text('重點'):'';
+        content.textContent=[label,item.speaker,item.text].filter(Boolean).join(' · ');
+        row.append(content,sourceLink(id,item));
+        quickItems.append(row);
+      }
+      quickFeedback.textContent=selected.length?'':text('這段時間沒有逐字稿。');
+    }catch{
+      if(quickRequest===pending)quickFeedback.textContent=text('暫時無法讀取回顧。');
+    }
+  };
   const categories={summary:'摘要',decision:'決議',action:'待辦',question:'待確認'};
   async function loadCatchUp(summarize=false){
     const id=currentId,revision=++catchRevision,range=$('catch-up-range').value;
@@ -87,8 +125,17 @@
     }catch{catchFeedback.textContent=text('無法儲存暫離時間。');}
   };
   document.addEventListener('workspace-rendered',({detail})=>{
-    if(currentId!==detail.id&&catchUp.open){catchRevision++;catchUp.close();}
+    if(currentId!==detail.id){
+      if(catchUp.open){catchRevision++;catchUp.close();}
+      closeQuickCatchUp();
+    }
     currentId=detail.id;
+    quickButton.disabled=!currentId;
     $('open-catch-up').disabled=!currentId;
+  });
+  document.addEventListener('workspace-empty',()=>{
+    currentId=null;
+    quickButton.disabled=true;
+    closeQuickCatchUp();
   });
 })();

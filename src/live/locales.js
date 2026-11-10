@@ -2435,4 +2435,10 @@ Object.assign(window.DuckLocaleCatalog,{
  "暫時無法播放提醒音":["Alert sound unavailable","通知音を再生できません","알림음을 재생할 수 없습니다"],
  "這段錄音尚未可回聽，請稍後再試。":["This clip is unavailable. Try again shortly.","まだ再生できません。しばらくしてからお試しください。","아직 재생할 수 없습니다. 잠시 후 다시 시도하세요."],
  "這段時間沒有逐字稿。":["No transcript in this window.","この範囲に文字起こしはありません。","이 범위에 회의록이 없습니다."],
+ "最近 5 分鐘重點":["Last 5 minutes at a glance","直近5分の要点","최근 5분 핵심"],
+ "本場點名靜音":["Mute mentions for this meeting","この会議の呼びかけ通知をミュート","이 회의의 호명 알림 끄기"],
+ "恢復本場點名提醒":["Unmute mentions for this meeting","この会議の呼びかけ通知を再開","이 회의의 호명 알림 다시 켜기"],
+ "只複製待辦":["Copy action items only","タスクだけコピー","할 일만 복사"],
+ "已複製待辦":["Action items copied","タスクをコピーしました","할 일을 복사했습니다"],
+ "無法複製待辦，請確認剪貼簿權限。":["Could not copy action items. Check clipboard permissions.","タスクをコピーできません。クリップボードの権限を確認してください。","할 일을 복사할 수 없습니다. 클립보드 권한을 확인하세요."],
 });

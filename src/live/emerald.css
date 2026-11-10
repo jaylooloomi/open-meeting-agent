@@ -813,4 +813,13 @@ dialog>h2,dialog>form>h2,.task-board-heading h2{padding-right:44px}
 #online-meeting-links{width:100%;max-width:38rem}
 #online-meeting-links{padding:.65rem;border:1px solid var(--ui-field-border);border-radius:var(--ui-radius);background:var(--ui-secondary-bg);color:var(--ui-secondary-text);font:inherit;resize:vertical}
 #cue-player{max-width:100%}
+#quick-catch-up{margin:0 0 8px;max-height:180px;overflow:auto;flex-shrink:0}
+#quick-catch-up[hidden],#notes-copy-actions[hidden],#mute-meeting-cues[hidden]{display:none}
+#quick-catch-up h2{font-size:1rem;margin:0}
+#quick-catch-up p:empty{display:none}
+#quick-catch-up ul{list-style:none;margin:0;padding:0}
+#quick-catch-up li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
+#quick-catch-up li span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#quick-catch-up li button{flex-shrink:0}
+#notes-copy-actions{justify-self:start;margin:4px 0}
 @media(max-width:650px){.heading-actions{flex-wrap:wrap;justify-content:flex-end}.meeting-tools-dialog li{align-items:flex-start}}

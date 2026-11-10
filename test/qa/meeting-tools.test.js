@@ -59,6 +59,17 @@ test('Catch-up summarizes only recent speech and opens its exact source',{timeou
     const end=new Date().toISOString(),recent=new Date(Date.now()-60000).toISOString(),older=new Date(Date.now()-360000).toISOString();
     const dir=app.seed('recent-qa',{state:'done',endedAt:end},[record('Old unrelated discussion','QA speaker',older),record('I will confirm the QA checklist','Ryan',recent)]);
     await ui.open(app,'?id=recent-qa');
+    const quickButton=page.getByRole('button',{name:'最近 5 分鐘重點',exact:true});
+    const quick=page.getByRole('region',{name:'最近 5 分鐘重點',exact:true});
+    await quickButton.click();
+    await quick.getByText(/I will confirm the QA checklist/).waitFor();
+    assert.equal(await quick.getByText(/Old unrelated discussion/).count(),0);
+    assert.equal(await page.getByRole('dialog').count(),0);
+    assert.equal(prompt,undefined);
+    await quick.getByRole('button',{name:'看原句'}).click();
+    await page.waitForFunction(()=>[...document.getElementsByClassName('source-located')].some(row=>row.textContent.includes('I will confirm the QA checklist')));
+    await quickButton.click();
+    await quick.waitFor({state:'hidden'});
     await page.getByRole('button',{name:'我剛錯過什麼',exact:true}).click();
     const dialog=page.getByRole('dialog',{name:'我剛錯過什麼',exact:true});
     await dialog.getByText(/I will confirm the QA checklist/).waitFor();
@@ -70,4 +81,27 @@ test('Catch-up summarizes only recent speech and opens its exact source',{timeou
     await page.waitForFunction(()=>[...document.getElementsByClassName('source-located')].some(row=>row.textContent.includes('I will confirm the QA checklist')));
     assert.equal(fs.existsSync(path.join(dir,'summary.md')),false);
   },{catchUp,viewport:{width:1024,height:768}});
+});
+
+test('Copy action items includes status, owner and due date without the rest of the notes',{timeout:30000},async t=>{
+  await browserCase(t,async({page,context,app,ui})=>{
+    const folder=app.seed('copy-actions',{state:'done'},[record('Example transcript')]);
+    fs.writeFileSync(path.join(folder,'summary.md'),[
+      '# Meeting','## 摘要','Private discussion','## 行動事項',
+      '| 事項 | 負責人 | 期限 |','| --- | --- | --- |','| 驗證新版 | Emma | 週五 |',
+      '## 決議','Keep the old workflow',
+    ].join('\n'));
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
+    await ui.open(app,'?id=copy-actions');
+    await page.getByRole('button',{name:'待辦',exact:true}).click();
+    const copy=page.getByRole('button',{name:'只複製待辦',exact:true});
+    await copy.click();
+    await page.getByText('已複製待辦',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'- [ ] 驗證新版 · 負責人 Emma · 期限 週五');
+    await page.getByRole('checkbox',{name:'完成待辦：驗證新版',exact:true}).check();
+    await page.getByText('已完成待辦；原始會議紀錄保持不變',{exact:true}).waitFor();
+    await copy.click();
+    await page.getByText('已複製待辦',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'- [x] 驗證新版 · 負責人 Emma · 期限 週五');
+  },{viewport:{width:390,height:844}});
 });

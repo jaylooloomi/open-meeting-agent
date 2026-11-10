@@ -3,10 +3,39 @@
   const t=(text,values)=>window.DuckI18n.t(text,values);
   const enabled=$('cue-enabled'),aliases=$('cue-aliases'),suggest=$('cue-suggest'),web=$('cue-web'),save=$('cue-save');
   const card=$('cue-card'),sourceButton=$('cue-source');
+  const muteButton=$('mute-meeting-cues');
+  const mutePrefix='duck-meeting:mute-cues:';
+  const mutableStates=new Set(['starting','launching','joining','waiting_login','selecting_account','waiting_admission','in_call']);
+  const localMutes=new Set();
+  let currentState;
   let audioContext,settingsBusy=false,events=[],dismissed=null,activeId=null,currentId,locateWhenReady=null;
   let seen=new Set(),initialized=false;
   const requested=new URLSearchParams(location.search).get('cue');
   const validNotification=()=>typeof Notification!=='undefined'&&Notification.permission==='granted';
+  function isMuted(id){
+    try{return localStorage.getItem(mutePrefix+id)==='1';}
+    catch{return localMutes.has(id);}
+  }
+  function renderMute(){
+    muteButton.hidden=!currentId||!mutableStates.has(currentState);
+    const muted=!!currentId&&isMuted(currentId);
+    muteButton.textContent=t(muted?'恢復本場點名提醒':'本場點名靜音');
+  }
+  muteButton.onclick=()=>{
+    if(muteButton.hidden||!currentId)return;
+    const muted=!isMuted(currentId);
+    try{
+      if(muted)localStorage.setItem(mutePrefix+currentId,'1');
+      else localStorage.removeItem(mutePrefix+currentId);
+    }catch{
+      if(muted)localMutes.add(currentId);
+      else localMutes.delete(currentId);
+    }
+    renderMute();
+  };
+  window.addEventListener('storage',event=>{
+    if(event.key===mutePrefix+currentId||event.key===null)renderMute();
+  });
   function href(event){
     const target=new URL(location.href);
     target.searchParams.set('id',event.meetingId);
@@ -25,6 +54,7 @@
   }
   function notify(event){
     const show=()=>{
+      if(isMuted(event.meetingId))return;
       try{
         const key='duck-meeting:notified-cues',seen=JSON.parse(localStorage.getItem(key)||'[]');
         if(seen.includes(event.id))return;
@@ -98,12 +128,15 @@
   $('cue-dismiss').onclick=()=>{resetPlayer();dismissed=(events.find(item=>item.id===activeId)||events[0])?.id;activeId=null;render();};
   document.addEventListener('workspace-rendered',({detail})=>{
     currentId=detail.id;
+    currentState=detail.status?.state;
+    renderMute();
     if(locateWhenReady?.meetingId!==currentId)return;
     const event=locateWhenReady;
     locateWhenReady=null;
     queueMicrotask(()=>locate(event));
   });
-  document.addEventListener('ui-language-change',()=>{delete $('cue-heading').dataset.event;render();});
+  document.addEventListener('workspace-empty',()=>{currentId=null;renderMute();});
+  document.addEventListener('ui-language-change',()=>{delete $('cue-heading').dataset.event;render();renderMute();});
   const stream=new EventSource('/api/cues/stream');
   stream.onmessage=({data})=>{
     events=JSON.parse(data);

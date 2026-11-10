@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record,defer} from './harness.js';
 import {WavWriter} from '../../src/audio/wav-writer.js';
-import {matchesCue} from '../../src/meeting-cues.js';
+import {matchesCue,saveCuePreferences} from '../../src/meeting-cues.js';
 
 test('direct questions detect names and ignore self or third-person mentions',()=>{
  const names=['Arthur Wang','小王'];
@@ -75,4 +75,45 @@ test('verified name triggers one cue across draft and final text, with local nav
      await page.waitForFunction(value=>[...document.getElementsByClassName('source-located')].some(el=>el.textContent.includes(value)),final.text);
    }finally{release.resolve();}
  },{cueRun});
+});
+
+test('Muting one meeting keeps its mention card and allows alerts in another meeting',{timeout:30000},async t=>{
+  await browserCase(t,async({page,app,ui})=>{
+    saveCuePreferences(app.home,{enabled:true,aliases:['Arthur Wang'],suggest:false,web:false});
+    const first=app.seed('muted');
+    const second=app.seed('other-live');
+    await page.addInitScript(()=>{
+      window.alerts=[];
+      const start=OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start=function(...args){window.alerts.push('sound');return start.apply(this,args);};
+      window.Notification=class {
+        static permission='granted';
+        constructor(){window.alerts.push('desktop');}
+      };
+    });
+    await ui.open(app,'?id=muted');
+    await page.getByRole('button',{name:'本場點名靜音'}).click();
+    const unmute=page.getByRole('button',{name:'恢復本場點名提醒'});
+    await unmute.waitFor();
+    await page.reload();
+    await unmute.waitFor();
+    const mention=(dir,text)=>fs.writeFileSync(path.join(dir,'live.json'),JSON.stringify({
+      pending:[record('Arthur Wang，你能確認'+text+'嗎？','Emma',new Date().toISOString())],
+    }));
+    // A click after reload unlocks browser audio for the next alert.
+    await page.getByRole('heading',{level:1}).click();
+    mention(first,'第一項');
+    const card=page.getByRole('region',{name:'點名提醒'});
+    await card.getByText(/第一項/).waitFor();
+    assert.deepEqual(await page.evaluate(()=>window.alerts),[]);
+    mention(second,'第二項');
+    await card.getByText(/第二項/).waitFor();
+    await page.waitForFunction(()=>window.alerts.length===2);
+    assert.deepEqual(await page.evaluate(()=>window.alerts),['sound','desktop']);
+    await unmute.click();
+    await page.getByRole('button',{name:'本場點名靜音'}).waitFor();
+    mention(first,'第三項');
+    await card.getByText(/第三項/).waitFor();
+    await page.waitForFunction(()=>window.alerts.length===4);
+  });
 });

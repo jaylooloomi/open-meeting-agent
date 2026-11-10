@@ -44,6 +44,7 @@
   }
   function renderNotes(data){
     const sum=data?.summary||{},ready=sum.state==='ready'&&!!sum.markdown;
+    $('notes-copy-actions').hidden=tab!=='actions'||!ready||!data?.workspace?.actions?.items?.length;
     for(const button of document.querySelectorAll('[data-notes-tab]'))button.setAttribute('aria-pressed',String(button.dataset.notesTab===tab));
     const mail=tab==='mail';$('mail-panel').hidden=!mail;$('summary-body').hidden=mail||summaryCollapsed;document.getElementsByClassName('comparison-panel')[0].hidden=mail;$('notes-copy').hidden=$('notes-download').hidden=false;
     for(const button of document.querySelectorAll('[data-notes-tab]')){const kind=button.dataset.notesTab,label=kind==='mail'?uiText('郵件'):kind==='actions'?uiText('待辦'):kind==='open'?uiText('待確認'):kind==='decisions'?uiText('決議'):uiText('摘要');button.setAttribute('aria-label',label);const count=ready&&terminal(data?.status?.state)?(kind==='open'?(data?.openIssues?.count||0):kind==='actions'?(data?.workspace?.actions?.items?.length||0):kind==='decisions'?(data?.noteItems?.items?.filter(item=>item.kind==='decision').length || (partition(sum.markdown,'decisions').match(/^\s*(?:[-*]|\d+\.)\s+\S/gm)||[]).length):null):null;button.textContent=label+(count?' ('+count+')':'');}
@@ -164,6 +165,21 @@
   document.addEventListener('workspace-empty',()=>{current=null;render({records:[],workspace:{}});});
   document.querySelectorAll('[data-notes-tab]').forEach(button=>button.addEventListener('click',()=>{tab=button.dataset.notesTab;const url=new URL(location.href);url.searchParams.set('notes',tab);history.replaceState(null,'',url);document.querySelectorAll('[data-notes-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderNotes(current);}));
   $('notes-copy').addEventListener('click',async()=>{if(tab==='mail'){$('mail-copy').click();return;}try{await navigator.clipboard.writeText(current.summary.markdown);message(uiText('已複製會議紀錄'));}catch{message(uiText('無法存取剪貼簿，請使用下載會議紀錄。'));}});
+  $('notes-copy-actions').addEventListener('click',async()=>{
+    const items=current?.workspace?.actions?.items||[];
+    if($('notes-copy-actions').hidden||!items.length)return;
+    const lines=items.map(item=>[
+      `- [${item.completed?'x':' '}] ${item.text}`,
+      item.owner&&uiText('負責人')+' '+item.owner,
+      item.due&&uiText('期限')+' '+item.due,
+    ].filter(Boolean).join(' · '));
+    try{
+      await navigator.clipboard.writeText(lines.join('\n'));
+      message(uiText('已複製待辦'));
+    }catch{
+      message(uiText('無法複製待辦，請確認剪貼簿權限。'));
+    }
+  });
   $('notes-download').addEventListener('click',()=>{if(tab==='mail'){$('mail-download').click();return;}if(current?.summary?.markdown)saveFile(current.summary.markdown,current.id+'-summary.md');});
   $('workspace-export').addEventListener('click',()=>{if(current?.id)exportMeeting(current.id);});
   $('archive-current').addEventListener('click',()=>{$('meeting-menu').open=false;if(current?.id)void performMeetingAction(current.id,current.status.state==='archived'?'unarchive':'archive');});
