@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getConfig } from './config.js';
 import { accountHint, waitForGoogleLogin } from './meet/login.js';
-import { selectMeetingAccount, bindAccountUrl, verifyMeetingAccount } from './meet/account.js';
+import { selectMeetingAccount, bindAccountUrl, verifyMeetingAccount, visibleGoogleDisplayName } from './meet/account.js';
 import { readStatus, writeStatus } from './status.js';
 import { createLogger } from './log.js';
 import { launchChrome, connectChrome } from './chrome.js';
@@ -703,10 +703,11 @@ export async function runSession(opts) {
       throw new JoinError('join_failed', 'could not block the microphone and camera for the meeting page; refusing to join');
     }
 
-    let meetingUrl = url, expectedAccount = null;
+    let meetingUrl = url, expectedAccount = null, selectedName = null;
     if (new URL(url).hostname === 'meet.google.com') {
       setStatus({ state:'selecting_account', auth:{ state:'selecting_account', accountHint:accountHint(config.profileDir), identityVerified:false } });
       expectedAccount = await selectMeetingAccount(page, { url, timeoutMs:config.loginTimeoutMs, shouldStop:stopRequested });
+      selectedName = await page.evaluate(visibleGoogleDisplayName,expectedAccount).catch(()=>null);
       meetingUrl = bindAccountUrl(url, expectedAccount);
       setStatus({ url:meetingUrl, auth:{ state:'checking_identity', expectedAccount, identityVerified:false } });
     }
@@ -717,7 +718,9 @@ export async function runSession(opts) {
         setStatus({ auth:{ state:'checking_identity', expectedAccount, identityVerified:false } });
         try {
           const identity = await verifyMeetingAccount(page, expectedAccount, {shouldStop:stopRequested});
-          setStatus({ auth:{ state:'verified', expectedAccount, ...identity } });
+          const matches=accountHint(config.profileDir).filter(account=>account.email.trim().toLowerCase()===identity.email);
+          const name=selectedName||(matches.length===1?matches[0].name.trim():'');
+          setStatus({ auth:{ state:'verified', expectedAccount, ...identity, ...(name?{displayName:name}:{}) } });
         } catch(error) { setStatus({ auth:{ state:'failed', expectedAccount, identityVerified:false, message:error.message } }); throw error; }
       } : undefined,
       displayName,

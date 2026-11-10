@@ -132,3 +132,7 @@ export function getConfig(env = process.env) {
     sttVenv: path.join(home, '.venv-stt'),
   };
 }
+
+export function withMeetingProfile(config, slot) {
+  return slot===2||slot===3 ? {...config,profileDir:`${config.profileDir}-slot-${slot}`} : config;
+}

@@ -796,3 +796,23 @@ dialog>h2,dialog>form>h2,.task-board-heading h2{padding-right:44px}
 }
 
 @media(min-width:721px) and (max-width:1050px){.sidebar-brand{padding-inline:12px}.sidebar-brand .brand{gap:6px}.sidebar-brand .duck-logo{width:36px;height:36px}.sidebar-brand .brand-title{font-size:18px}.sidebar-brand .brand-version{font-size:9px}}
+
+#cue-card{margin:8px 12px;max-height:36vh;overflow:auto;overflow-wrap:anywhere;flex-shrink:0}
+#cue-card p{margin:6px 0;white-space:pre-wrap}
+#cue-reply{font-weight:650}
+#cue-card button,#cue-meeting{display:inline-flex;align-items:center;min-height:30px;margin-right:5px}
+#cue-card [hidden],#cue-card[hidden]{display:none!important}
+
+.meeting-tools-dialog{width:min(42rem,calc(100% - 2rem));max-height:85dvh;overflow:auto;padding:1.25rem}
+.meeting-tools-dialog h2{margin:0 2rem 1rem 0}
+.meeting-tools-dialog ul{list-style:none;padding:0}
+.meeting-tools-dialog li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--ui-secondary-border)}
+.meeting-tools-dialog li span{overflow-wrap:anywhere;min-width:0}
+.meeting-tools-dialog li button{flex-shrink:0}
+#online-meeting-form{display:grid;gap:.5rem;justify-items:start;margin-block:1rem}
+#online-meeting-links{width:100%;max-width:38rem}
+#open-calendar{width:100%;margin-block:.4rem}
+#online-meeting-links{padding:.65rem;border:1px solid var(--ui-field-border);border-radius:var(--ui-radius);background:var(--ui-secondary-bg);color:var(--ui-secondary-text);font:inherit;resize:vertical}
+#calendar-reminder{background:var(--ui-secondary-bg);color:var(--ui-secondary-text);border-color:var(--ui-secondary-border);max-width:100%;overflow-wrap:anywhere}
+#cue-player{max-width:100%}
+@media(max-width:650px){.heading-actions{flex-wrap:wrap;justify-content:flex-end}.meeting-tools-dialog li{align-items:flex-start}}

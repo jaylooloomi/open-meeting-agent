@@ -21,7 +21,12 @@ export async function runTeamsRecording({config,dir,id,url,status},deps={}) {
   // Audio is independent: failure/login in the browser must not discard recordings.
   const browserTask=status.teamsBrowserEnabled===false ? Promise.resolve() : (deps.startBrowser || startTeamsBrowser)({config:{...config,displayName:status.displayName||config.displayName,captionLang:status.languagePreferences?.captionLanguage || config.captionLang},url,dir,signal:controller.signal,
     onCaption:event=>session.platformCaption?.(event),
-    onState:state=>{session.captionLanguage=state.captionLanguage||'unknown';if(service.current===session && !session.stopping)writeStatus(dir,{teamsBrowser:state});},
+    onState:state=>{
+      if(service.current!==session||session.stopping)return;
+      if(state.captionLanguage)session.captionLanguage=state.captionLanguage;
+      writeStatus(dir,{teamsBrowser:state});
+      if(state.state==='ended')service.stop(token,state.reason||'meeting_ended');
+    },
   }).then(result=>{browser=result;}).catch(error=>{
     if(service.current===session && !session.stopping)writeStatus(dir,{teamsBrowser:{state:'unavailable',error:error.message}});
   });

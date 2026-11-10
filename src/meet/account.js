@@ -103,6 +103,20 @@ export function visibleGoogleAccount() {
   }
   return values.size===1?[...values][0]:null;
 }
+// Use only Google's visible account label tied to the already verified email.
+export function visibleGoogleDisplayName(expectedEmail) {
+  if(location.origin!=='https://meet.google.com')return null;
+  const names=new Set();
+  for(const el of document.querySelectorAll('a[aria-label],button[aria-label],[role="button"][aria-label]')){
+    if(!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;
+    const label=el.getAttribute('aria-label').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'');
+    const match=/^google\s*(?:account|帳戶|帳號|账户|アカウント|konto)\s*[:：]\s*(.+?)\s*\(([^()]+)\)\s*$/i.exec(label);
+    if(match?.[2].trim().toLowerCase()!==expectedEmail)continue;
+    const name=match[1].trim();
+    if(name&&name.length<=80&&!name.includes('@'))names.add(name);
+  }
+  return names.size===1?[...names][0]:null;
+}
 async function readIdentity(page,{timeoutMs=5000,shouldStop=()=>null}={}) {
   const location=new URL(page.url());
   if(location.origin!=='https://meet.google.com')throw new JoinError('signin_required','Account verification requires the Google Meet page');

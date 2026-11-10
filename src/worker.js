@@ -16,10 +16,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { getConfig } from './config.js';
+import { getConfig, withMeetingProfile } from './config.js';
 import { readStatus, writeStatus } from './status.js';
 import { createLogger } from './log.js';
 import {enqueueFinishedAgentMeeting} from './agent-summary.js';
+import {finalizeHeadlessNotes,readSummaryCliSettings} from './summary-cli.js';
 
 /** Terminal status states (same as session.js TERMINAL_STATES; session.js is imported lazily). */
 const TERMINAL_STATES = Object.freeze(['done', 'failed']);
@@ -29,7 +30,7 @@ let keepAliveForViewer = false;
  * Environment variables `join` hands to a WMI-launched worker through the env file: every
  * OPENMEETING_* variable plus CHROME_PATH and TZ (case-insensitive, as Windows env names are).
  */
-export const WORKER_ENV_KEY = /^(?:OPENMEETING_.*|CHROME_PATH|TZ)$/i;
+export const WORKER_ENV_KEY = /^(?:OPENMEETING_(?!GOOGLE_CLIENT_(?:ID|SECRET)$).*|CHROME_PATH|TZ)$/i;
 
 /**
  * Parse worker arguments (`--key value` pairs).
@@ -163,8 +164,8 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
       envError = err;
     }
   }
-  const config = getConfig(env);
   const status = readStatus(dir) || {};
+  const config = withMeetingProfile(getConfig(env),status.profileSlot);
   const log = createLogger({ dir, echo: false, level: env.OPENMEETING_DEBUG === '1' ? 'debug' : 'info', prefix: 'worker' });
 
   if (envError) {
@@ -218,7 +219,7 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
   }
   let liveServer = null;
   if (!config.headless && env.OPENMEETING_LIVE_PANEL !== '0') {
-    const port = Number(env.OPENMEETING_LIVE_PORT) || 8791;
+    const port = Number(env.OPENMEETING_LIVE_PORT) || config.livePort;
     let baseUrl = `http://127.0.0.1:${port}`;
     try {
       const { startLiveServer } = await import('./live-server.js');
@@ -229,7 +230,7 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
     }
     const liveUrl = `${baseUrl}/?id=${encodeURIComponent(id)}${status.source === 'teams' ? '&source=teams' : ''}${status.languagePreferences?'&primary='+encodeURIComponent(status.languagePreferences.originalDisplay)+'&secondary='+encodeURIComponent(status.languagePreferences.translationLanguage):''}`;
     try { writeStatus(dir, { liveUrl }); } catch { /* ignore */ }
-    if (env.OPENMEETING_NO_BROWSER !== '1' && status.teamsBrowserEnabled !== false) {
+    if (!status.noPanel && env.OPENMEETING_NO_BROWSER !== '1' && status.teamsBrowserEnabled !== false) {
       try {
         if (process.platform === 'win32') {
           spawn('cmd.exe', ['/d', '/s', '/c', 'start', '""', liveUrl], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
@@ -241,7 +242,8 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
     if (status.source === 'teams') {
       const { runTeamsRecording } = await import('./teams-recording.js');
       const final = await runTeamsRecording({config,dir,id,url,status});
-      enqueueFinishedAgentMeeting(dir);
+      if(!readSummaryCliSettings(config.home).auto)enqueueFinishedAgentMeeting(dir);
+      if(config.headless||env.OPENMEETING_LIVE_PANEL==='0')await finalizeHeadlessNotes(config,dir,id);
       return final?.state === 'done' ? 0 : 1;
     }
     const { runSession } = await import('./session.js');
@@ -256,7 +258,8 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
       log: log.child('session'),
       foreground: false,
     });
-    enqueueFinishedAgentMeeting(dir);
+    if(!readSummaryCliSettings(config.home).auto)enqueueFinishedAgentMeeting(dir);
+    if(config.headless||env.OPENMEETING_LIVE_PANEL==='0')await finalizeHeadlessNotes(config,dir,id);
     return final && final.state === 'done' ? 0 : 1;
   } catch (err) {
     log.error('session threw', err);

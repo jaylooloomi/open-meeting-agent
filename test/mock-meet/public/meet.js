@@ -102,9 +102,10 @@ function enterCall() {
       }, 50);
     });
   }
+  const captionPrefix=new URLSearchParams(location.search).get('captionPrefix');
   const captions = createCaptions({
     state,
-    timeline: HAPPY_TIMELINE,
+    timeline: captionPrefix ? HAPPY_TIMELINE.map(step=>({...step,text:captionPrefix+' '+step.text})) : HAPPY_TIMELINE,
     stepScale: cfg.stepScale,
     leadMs: cfg.captionLeadMs,
     log,

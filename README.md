@@ -20,6 +20,7 @@ Capture Meet, Teams, and in-person meetings. Review recordings and bilingual tra
 ## What you can do
 
 - **Capture and follow live.** Record audio, read live captions and translations, and star important moments. The dedicated Meet or Teams window can show recent captions and stop capture. Meet also supports pause and resume.
+- **Hear when someone calls on you.** Enable mention alerts, then keep the workspace open to hear a chime or receive a desktop notification. Jump to the original line, replay the captured Meet audio around it, or ask your Agent for a suggested reply.
 - **Review the evidence.** Search originals and translations, play audio from a transcript timestamp, and jump from a linked decision or task to the source. Compare platform captions with an existing audio transcript using `openmeeting crosscheck <ID>`, or use `openmeeting report <ID>` to draft a review and verify quotations.
 - **Follow up.** Give your Agent a notes template, track tasks across meetings, and edit or copy a local email draft.
 
@@ -27,9 +28,11 @@ Capture Meet, Teams, and in-person meetings. Review recordings and bilingual tra
 
 1. Run the Windows installer and select the Codex skill or Claude Code plugin. Install Chrome and your chosen Agent separately. The Claude Code integration requires the `claude` CLI.
 2. In a new Agent chat, enter `Record this meeting <URL>`. Sign in or wait for host admission when required. For an in-person meeting, start a microphone recording from Duck Meeting.
-3. After the call, ask your Agent to summarize the meeting. Review the summary, decisions, tasks, and email draft in Duck Meeting.
+3. After the call, click **Summarize now** in Duck Meeting or ask your Agent to summarize. In workspace settings, select your signed-in CLI and optionally turn on automatic summaries for future meetings.
 
 [Installation and updates](docs/installation.md) · [Evidence review guide](docs/transcript-review.md)
+
+In the development branch, **New recording** accepts up to three Google Meet links, one per line. **What did I miss?** shows recent transcript excerpts and can ask your signed-in Agent to summarize that window with sources. A configured Google Calendar connection can show upcoming calls, remind you before they start, and start capture with one click. [Setup and workflow details](docs/meeting-workflows.md)
 
 ## Where the data goes
 

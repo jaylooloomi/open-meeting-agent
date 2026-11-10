@@ -24,11 +24,11 @@ async function muteLocalDevices(page, camera=false) {
 }
 
 // Limit automation to the requested meeting surface. Never fill sign-in fields.
-export async function configureTeamsPage(page, {displayName, language='cmn-Hant-TW'}={}) {
+export async function configureTeamsPage(page, {displayName, language='cmn-Hant-TW', wasInCall=false}={}) {
   const host=new URL(page.url()).hostname;
   if (host==='login.live.com' || host==='login.microsoftonline.com') return 'needs_login';
   if (!['teams.live.com','teams.microsoft.com','teams.cloud.microsoft'].includes(host)) return 'waiting_page';
-  const leave=page.getByRole('button',{name:/^(Leave|離開|掛斷)(\b|$)/i});
+  const leave=page.getByRole('button',{name:/^(Leave|離開|掛斷)(?:\s|[（(]|$)/i});
   if(await leave.first().isVisible().catch(()=>false)) {
     // Never click a toggle that would turn the microphone on.
     await muteLocalDevices(page,true);
@@ -63,6 +63,15 @@ export async function configureTeamsPage(page, {displayName, language='cmn-Hant-
     }
     return 'in_call';
   }
+  if(wasInCall){
+    const ended=/^(?:(?:this |the )?(?:meeting|call) (?:has ended|ended)|you (?:have )?left the (?:meeting|call)|you (?:were|have been) removed from the meeting|會議已結束|通話已結束|您已離開會議|你已離開會議|会議が終了しました|모임이 종료되었습니다)[.!。]?$/i;
+    for(const role of ['heading','alert','status','dialog']){
+      const banner=page.getByRole(role).filter({hasText:ended});
+      if(await banner.first().isVisible().catch(()=>false))return 'ended';
+    }
+    // A transient disappearance of the toolbar must neither stop recording nor rejoin.
+    return 'waiting_page';
+  }
   await clickVisible(page.getByRole('button',{name:/Continue on this browser|Continue in this browser|在此瀏覽器繼續|繼續使用此瀏覽器/i}));
   const join=page.getByRole('button',{name:/^(Join now|Join meeting|立即加入|加入會議)$/i}).first();
   if(await join.isVisible().catch(()=>false)) {
@@ -78,7 +87,7 @@ export async function configureTeamsPage(page, {displayName, language='cmn-Hant-
 }
 
 export async function startTeamsBrowser({config,url,onCaption,onState,signal,dir}) {
-  let chrome, browser, panel, timer, stopped=false, running=false;
+  let chrome, browser, panel, timer, stopped=false, running=false, wasInCall=false;
   const close=async()=>{stopped=true;panel?.dispose();clearInterval(timer);await browser?.close().catch(()=>{});await chrome?.close().catch(()=>{});};
   signal?.addEventListener('abort',()=>void close(),{once:true});
   try {
@@ -88,6 +97,7 @@ export async function startTeamsBrowser({config,url,onCaption,onState,signal,dir
     const connected=await connectChrome(chrome.cdpUrl);browser=connected.browser;
     if(signal?.aborted){await close();throw new Error('Teams browser cancelled');}
     const {context,page}=connected;
+    page.on('close',()=>{if(!stopped&&wasInCall)onState({state:'ended',reason:'browser_closed'});});
     if (dir) {
       try {
         panel = await attachMeetingPanel(page, {
@@ -107,7 +117,12 @@ export async function startTeamsBrowser({config,url,onCaption,onState,signal,dir
     await context.addInitScript(installTeamsCaptionTap);
     const tick=async()=>{
       if(stopped || running)return;running=true;
-      try {onState({state:await configureTeamsPage(page,{displayName:config.displayName,language:config.captionLang}), url:page.url(),captionLanguage:page.__omCaptionLanguage || 'unverified'});}
+      try {
+        const state=await configureTeamsPage(page,{displayName:config.displayName,language:config.captionLang,wasInCall});
+        if(stopped)return;
+        wasInCall||=state==='in_call';
+        onState({state,url:page.url(),captionLanguage:page.__omCaptionLanguage || 'unverified'});
+      }
       catch(error){onState({state:'setup_retry',error:error.message});}
       finally{running=false;}
     };

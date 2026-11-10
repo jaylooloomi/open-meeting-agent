@@ -4,8 +4,20 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {readStatus,writeStatus,listMeetings} from './status.js';
 
+// Both the local runner and a conversation Agent must claim summary writes.
+export function withSummaryLock(dir,action){
+  const lock=path.join(dir,'.summary-job.lock');
+  let fd;
+  try{fd=fs.openSync(lock,'wx');}catch(error){if(error.code==='EEXIST')throw Error('summary_job_busy');throw error;}
+  try{return action();}finally{fs.closeSync(fd);fs.unlinkSync(lock);}
+}
+
 const digest = file => {try {return createHash('sha256').update(fs.readFileSync(file)).digest('hex');}catch{return null;}};
 export function requestAgentSummary(dir,{force=false}={}) {
+  return withSummaryLock(dir,()=>requestSummaryUnlocked(dir,force));
+}
+
+function requestSummaryUnlocked(dir,force) {
   const status=readStatus(dir);
   if(!status || !['done','failed'].includes(status.state))throw new Error('meeting_not_finished');
   if(status.summaryJob?.provider==='agent' && ['waiting_agent','generating'].includes(status.summaryJob.state))return status.summaryJob;
@@ -24,7 +36,10 @@ export function followAgentMeeting(dir,threadId) {
 
 export function enqueueFinishedAgentMeeting(dir) {
   const status=readStatus(dir);
-  if(status?.summaryAgentThread && ['done','failed'].includes(status.state))return requestAgentSummary(dir);
+  if(status?.summaryAgentThread && ['done','failed'].includes(status.state)){
+    try{return requestAgentSummary(dir);}
+    catch(error){if(error.message!=='summary_job_busy')throw error;}
+  }
   return null;
 }
 

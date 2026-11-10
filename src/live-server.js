@@ -18,6 +18,10 @@ import { sttPython } from './stt.js';
 
 const translationCache = new Map();
 import {requestAgentSummary} from './agent-summary.js';
+import {SummaryCliService,readSummaryCliSettings,saveSummaryCliSettings,startAutomaticSummary} from './summary-cli.js';
+import {CueService,cuePreferences,saveCuePreferences} from './meeting-cues.js';
+import {GoogleCalendar,calendarMeetingUrl} from './google-calendar.js';
+import {CatchUpService,cueClip} from './meeting-tools.js';
 import {readHighlights,highlightKey,updateHighlight,renderHighlightsMarkdown} from './highlights.js';
 import {actionItems,setActionItem,storageInfo} from './workspace-actions.js';
 import {workspaceData,meetingTitle,meetingPlatform,safeAudioFile,streamAudio} from './workspace-data.js';
@@ -301,8 +305,9 @@ ${transcriptText}${sourceIndex.length?'\n\n【原始來源索引（可能節錄�
 
 export function getMeetingSummaryState(dir, status, records = []) {
   const summaryPath = path.join(dir, 'summary.md');
-  const job = readStatus(dir)?.summaryJob || null;
-  if(job?.state==='failed')return {state:'failed',progress:0,stage:job.error || 'Agent 整理未完成',markdown:null,updatedAt:job.updatedAt};
+  let job = readStatus(dir)?.summaryJob || null;
+  if(job?.runnerId && !isProcessAlive(job.runnerPid))job={...job,state:'failed',error:'Agent CLI 已中斷，可重新整理。'};
+  if(job?.state==='failed'&&(!job.cli||!fs.existsSync(summaryPath)))return {state:'failed',progress:0,stage:job.error || 'Agent 整理未完成',markdown:null,updatedAt:job.updatedAt};
   if(job && (job.state === 'waiting_agent' || (job.state === 'generating' && job.provider !== 'agent')))return {state:'waiting_agent',progress:0,stage:'等待 AI Agent 接手整理',markdown:null,updatedAt:job.requestedAt || job.updatedAt};
   if (job && job.state === 'generating') {
     return {
@@ -324,6 +329,7 @@ export function getMeetingSummaryState(dir, status, records = []) {
           stage: '會議記錄整理完成',
           markdown,
           updatedAt: stat.mtime.toISOString(),
+          ...(job?.state==='failed'&&job.cli?{cliError:job.error}:{}),
         };
       }
     } catch { /* ignore */ }
@@ -379,6 +385,16 @@ export function readLiveMeeting(meetingsDir, id = 'latest') {
   } catch { /* not created yet */ }
   const live = readJson(path.join(meeting.dir, 'live.json'), {});
   const terminal = ['done', 'failed','archived'].includes(status?.state);
+  if(terminal&&!records.length){
+    const fallback=readJson(path.join(meeting.dir,'transcript-whisper.json'),{});
+    const origin=Date.parse(status?.joinedAt||status?.startedAt);
+    const iso=seconds=>new Date(origin+seconds*1000).toISOString();
+    if(Number.isFinite(origin)&&Array.isArray(fallback.segments))records=fallback.segments.flatMap(segment=>{
+      if(typeof segment.text!=='string'||!segment.text.trim()||!Number.isFinite(segment.start)||!Number.isFinite(segment.end)||
+        segment.start<0||segment.end<segment.start||segment.end>86400)return [];
+      return [{speaker:'未知發言者',text:segment.text.trim(),t0:iso(segment.start),t1:iso(segment.end),source:'whisper'}];
+    });
+  }
   const pending = !terminal && Array.isArray(live.pending) ? live.pending : [];
   const highlights=readHighlights(meeting.dir);
   const timeCounts=new Map();for(const record of [...records,...pending])timeCounts.set(record.t0,(timeCounts.get(record.t0)||0)+1);
@@ -397,7 +413,35 @@ export function readLiveMeeting(meetingsDir, id = 'latest') {
   return { id: meeting.id, status, summaryPlan:readSummaryPlan(meeting.dir),openIssues:openIssues(summary.markdown||''), video:readVideo(meeting.dir), mailDraft, noteItems:summaryItems(meeting.dir,summary.markdown||'',records), records:records.map(decorate), pending:pending.map(decorate), highlights, activeSpeakers, summary, workspace:{...workspaceData(meeting.dir,status,records),actions:actionItems(meeting.dir,summary.markdown||'')} };
 }
 
-export async function startLiveServer({ meetingsDir, port = 8791, microphone = new MicrophoneService({ meetingsDir }), video = new VideoService({home:path.dirname(meetingsDir)}) }) {
+async function launchFromWorkbench(urls,home,port){
+  const {main}=await import('./cli.js');
+  const env={...process.env,OPENMEETING_HOME:home,OPENMEETING_LIVE_PORT:String(port)};
+  delete env.CODEX_THREAD_ID;
+  const ids=[];
+  let error;
+  const code=await main(['join',...urls,'--no-panel',...(urls.every(url=>new URL(url).hostname==='meet.google.com')?['--parallel']:[])],{
+    env,out(line){
+      if(line.startsWith('MEETING_ID='))ids.push(line.slice(11));
+      if(line.startsWith('ERROR='))error=line.slice(6);
+    },err(){},
+  });
+  return {ids,error:code?(error||'meeting_launch_failed'):null};
+}
+
+export async function startLiveServer({ meetingsDir, port = 8791, microphone = new MicrophoneService({ meetingsDir }), video = new VideoService({home:path.dirname(meetingsDir)}), summaryCli = new SummaryCliService(), cues = new CueService(path.dirname(meetingsDir)),
+  calendar = new GoogleCalendar(path.dirname(meetingsDir)), catchUp = new CatchUpService(path.dirname(meetingsDir)), launchMeetings = launchFromWorkbench }) {
+  const home=path.dirname(meetingsDir);
+  const cueStreams=new Set();
+  const cuePayload=()=>JSON.stringify(cuePreferences(home).enabled?cues.feed():[]);
+  function autoSummarize(){
+    const settings=readSummaryCliSettings(home);
+    if(!settings.auto||summaryCli.jobs.size)return;
+    for(const meeting of listMeetings(meetingsDir)){
+      try{
+        if(startAutomaticSummary(summaryCli,meeting.dir,meeting.status,settings,()=>readLiveMeeting(meetingsDir,meeting.id)))return;
+      }catch{/* A concurrent claimant or invalid input leaves the meeting available for manual retry. */}
+    }
+  }
   const assets = new URL('./live/', import.meta.url);
   const server = http.createServer(async (req, res) => {
     const origin = `http://127.0.0.1:${server.address().port}`;
@@ -496,6 +540,79 @@ export async function startLiveServer({ meetingsDir, port = 8791, microphone = n
         if(!meeting || meeting.id!==input.id){json({error:'找不到會議'},404);return;}
         const data=readLiveMeeting(meetingsDir,meeting.id);
         const highlights=updateHighlight(meeting.dir,data,input);json({id:meeting.id,highlights});return;
+      }
+      if(req.method==='GET'&&url.pathname==='/calendar/callback'){
+        try{await calendar.callback(url.searchParams);res.writeHead(303,{Location:'/?calendar=connected','Referrer-Policy':'no-referrer'}).end();}
+        catch{res.writeHead(303,{Location:'/?calendar=failed','Referrer-Policy':'no-referrer'}).end();}
+        return;
+      }
+      if(req.method==='GET'&&url.pathname==='/api/calendar'){json(calendar.status());return;}
+      if(req.method==='GET'&&url.pathname==='/api/calendar/events'){
+        try{json({events:await calendar.events()});}catch(error){json({error:error.message},502);}return;
+      }
+      if(req.method==='POST'&&['/api/calendar/authorize','/api/calendar/disconnect','/api/meetings/join','/api/catch-up'].includes(url.pathname)){
+        if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){json({error:'forbidden'},403);return;}
+        const input=JSON.parse((await body(req)).toString());
+        if(url.pathname==='/api/calendar/authorize'){
+          try{json(calendar.authorize(origin));}catch(error){json({error:error.message},409);}return;
+        }
+        if(url.pathname==='/api/calendar/disconnect'){calendar.disconnect();json(calendar.status());return;}
+        if(url.pathname==='/api/meetings/join'){
+          const urls=Array.isArray(input?.urls)&&input.urls.length>=1&&input.urls.length<=3?input.urls.map(calendarMeetingUrl):[];
+          if(!urls.length||urls.includes(null)){json({error:'invalid_meeting_links'},400);return;}
+          const result=await launchMeetings(urls,home,server.address().port);
+          json(result,result.ids.length?202:409);return;
+        }
+        const id=input?.id;
+        if(typeof id!=='string'||!id||id==='latest'){json({error:'meeting_required'},400);return;}
+        const data=readLiveMeeting(meetingsDir,id);
+        if(data?.id!==id){json({error:'meeting_missing'},404);return;}
+        try{
+          const window=catchUp.window(data,{minutes:input.minutes,since:input.since});
+          json(input.summarize===true?{...window,items:await catchUp.summarize(window)}:window);
+        }catch(error){json({error:error.message},error.message==='catch_up_invalid_window'?400:409);}return;
+      }
+      if(req.method==='GET'&&url.pathname==='/api/cues/audio'){
+        const event=cues.feed().find(item=>item.id===url.searchParams.get('cue'));
+        const meeting=event&&resolveMeeting(meetingsDir,event.meetingId);
+        const status=meeting?.id===event?.meetingId&&meeting&&readStatus(meeting.dir);
+        const clip=status&&cueClip(meeting.dir,status,event);
+        if(!clip){res.writeHead(204).end();return;}
+        res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':clip.length});res.end(clip);return;
+      }
+      if(url.pathname==='/api/cues/settings'){
+        if(req.method==='GET'){json(cuePreferences(home));return;}
+        if(req.method!=='PUT'){json({error:'method_not_allowed'},405);return;}
+        if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){res.writeHead(403).end();return;}
+        json(saveCuePreferences(home,JSON.parse((await body(req)).toString())));return;
+      }
+      if(req.method==='GET'&&url.pathname==='/api/cues'){
+        json(JSON.parse(cuePayload()));return;
+      }
+      if(req.method==='GET'&&url.pathname==='/api/cues/stream'){
+        res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8'});
+        const last=cuePayload();
+        res.write('data: '+last+'\n\n');
+        const stream={res,last};
+        cueStreams.add(stream);
+        res.once('close',()=>cueStreams.delete(stream));
+        return;
+      }
+      if(url.pathname==='/api/summary-cli/settings'){
+        if(req.method==='GET'){json(readSummaryCliSettings(home));return;}
+        if(req.method!=='PUT'){json({error:'method_not_allowed'},405);return;}
+        if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){res.writeHead(403).end();return;}
+        json(saveSummaryCliSettings(home,JSON.parse((await body(req)).toString())));return;
+      }
+      if(req.method==='POST'&&url.pathname==='/api/summary-cli/run'){
+        if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){res.writeHead(403).end();return;}
+        const {id}=JSON.parse((await body(req)).toString());
+        if(typeof id!=='string'||!id||id==='latest'){json({error:'meeting_required'},400);return;}
+        const meeting=resolveMeeting(meetingsDir,id);
+        if(!meeting||meeting.id!==id){json({error:'meeting_missing'},404);return;}
+        const data=readLiveMeeting(meetingsDir,id);
+        const started=summaryCli.start(meeting.dir,data,readSummaryCliSettings(home).provider);
+        json({id,started,summary:getMeetingSummaryState(meeting.dir,data.status,data.records)},202);return;
       }
       if (req.method === 'POST' && url.pathname === '/api/summarize') {
         if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') { res.writeHead(403).end(); return; }
@@ -617,7 +734,7 @@ export async function startLiveServer({ meetingsDir, port = 8791, microphone = n
         }
         json({ id: meeting.id, filename: `${meeting.id}-ai-prompt.md`, content: combined }); return;
       }
-      const routes = { '/followup.js':['followup.js','text/javascript'], '/tutorial.js':['tutorial.js','text/javascript'], '/tutorial.html':['tutorial.html','text/html'], '/meeting-preferences.js':['meeting-preferences.js','text/javascript'], '/video.js':['video.js','text/javascript'], '/note-sources.js':['note-sources.js','text/javascript'], '/mail.js':['mail.js','text/javascript'], '/locales.js':['locales.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/theme.js':['theme.js','text/javascript'], '/emerald.css':['emerald.css','text/css'], '/assets/duck.svg':['assets/duck.svg','image/svg+xml'], '/assets/chevron.svg':['assets/chevron.svg','image/svg+xml'], '/fonts/roboto-variable.ttf':['fonts/roboto-variable.ttf','font/ttf'], '/fonts/inter-variable.ttf':['fonts/inter-variable.ttf','font/ttf'], '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/microphone.js': ['microphone.js', 'text/javascript'], '/workspace.js':['workspace.js','text/javascript'], '/pcm-worklet.js': ['pcm-worklet.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+      const routes = { '/meeting-tools.js':['meeting-tools.js','text/javascript'], '/meeting-cues.js':['meeting-cues.js','text/javascript'], '/followup.js':['followup.js','text/javascript'], '/tutorial.js':['tutorial.js','text/javascript'], '/tutorial.html':['tutorial.html','text/html'], '/meeting-preferences.js':['meeting-preferences.js','text/javascript'], '/video.js':['video.js','text/javascript'], '/note-sources.js':['note-sources.js','text/javascript'], '/mail.js':['mail.js','text/javascript'], '/locales.js':['locales.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/theme.js':['theme.js','text/javascript'], '/emerald.css':['emerald.css','text/css'], '/assets/duck.svg':['assets/duck.svg','image/svg+xml'], '/assets/chevron.svg':['assets/chevron.svg','image/svg+xml'], '/fonts/roboto-variable.ttf':['fonts/roboto-variable.ttf','font/ttf'], '/fonts/inter-variable.ttf':['fonts/inter-variable.ttf','font/ttf'], '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/microphone.js': ['microphone.js', 'text/javascript'], '/workspace.js':['workspace.js','text/javascript'], '/pcm-worklet.js': ['pcm-worklet.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
       for (const file of ['wave-light.png','wave-dark.png','orbit-light.png','orbit-dark.png','ripple-light.png','ripple-dark.png','banner.css','manifest.json','preview.css','preview-light.html','preview-dark.html']) routes['/assets/banners/'+file]=['assets/banners/'+file,file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'application/json'];
       const asset = routes[url.pathname];
       if (!asset) { res.writeHead(404).end(); return; }
@@ -637,9 +754,26 @@ export async function startLiveServer({ meetingsDir, port = 8791, microphone = n
     } catch (error) { json({ error: req.method === 'POST' || url.pathname === '/api/audio-devices' ? error.message : '暫時無法讀取會議資料，稍後將重試' }, req.method === 'POST' ? 400 : 500); }
   });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', resolve); });
+  const summaryTimer=setInterval(()=>{
+    try{autoSummarize();}catch{/* Retry on the next scan. */}
+    try{cues.scan(()=>listMeetings(meetingsDir),id=>readLiveMeeting(meetingsDir,id));}catch{/* Retry on the next scan. */}
+    if(cueStreams.size){
+      const data=cuePayload();
+      for(const stream of cueStreams){
+        if(stream.last===data)continue;
+        stream.last=data;
+        if(stream.res.writableLength>512*1024)stream.res.destroy();
+        else stream.res.write('data: '+data+'\n\n');
+      }
+    }
+  },1500);
+  summaryTimer.unref();
   return {
     server, url:`http://127.0.0.1:${server.address().port}`,
     async shutdown() {
+      clearInterval(summaryTimer);
+      for(const {res} of cueStreams)res.end();
+      await Promise.all([summaryCli.shutdown(),cues.shutdown(),catchUp.shutdown()]);
       await video.shutdown();
       const session = microphone.current;
       if (session) { microphone.stop(session.token, 'server_stop'); await session.finished; }

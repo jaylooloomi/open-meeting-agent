@@ -15,7 +15,7 @@ import {readMailDraft,saveMailDraft} from './mail-draft.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { getConfig } from './config.js';
+import { withMeetingProfile, getConfig } from './config.js';
 import { accountHint } from './meet/login.js';
 import { parseMeetUrl } from './url.js';
 import {
@@ -24,9 +24,10 @@ import {
 import { TranscriptStore, renderTranscriptMd } from './transcript/store.js';
 import { runTranscribe, setupStt, sttAvailable, sttPython } from './stt.js';
 import { WORKER_ENV_KEY } from './worker.js';
+import {readSummaryCliSettings} from './summary-cli.js';
 import { parseTeamsUrl, audioDevices, saveAudioSettings } from './audio-settings.js';
 import { meetingFailureGuidance } from './meet/failure-guidance.js';
-import {followAgentMeeting,pendingAgentMeetings,enqueueFinishedAgentMeeting,completeAgentSummary} from './agent-summary.js';
+import {followAgentMeeting,pendingAgentMeetings,enqueueFinishedAgentMeeting,completeAgentSummary,withSummaryLock} from './agent-summary.js';
 
 const TERMINAL = ['done', 'failed'];
 const LOGIN_URL = 'https://accounts.google.com/';
@@ -52,7 +53,7 @@ const EXIT_ALREADY_RECORDING = 5;
 /** Flags that take a value (`--name X` or `--name=X`). */
 const VALUE_FLAGS = new Set(['name', 'lang', 'timeout-min', 'model', 'threads', 'poll-ms', 'timeout-sec', 'port', 'input', 'output', 'progress', 'stage', 'file']);
 /** Boolean flags. */
-const BOOL_FLAGS = new Set(['foreground', 'help', 'no-open', 'json']);
+const BOOL_FLAGS = new Set(['foreground', 'help', 'no-open', 'json', 'parallel', 'no-panel']);
 
 const STATE_TEXT = {
   starting: '準備啟動機器人…',
@@ -97,7 +98,7 @@ const USAGE = `openmeeting — Google Meet 靜音記錄機器人
 
   preferences get                                  查看 Agent 共用的會議語言預設
 
-  join <連結> [--name 名稱] [--lang 代碼] [--foreground]   加入會議（背景執行），印出 MEETING_ID= / MEETING_DIR=（已有會議在記錄時結束碼 5）
+  join <連結> [--name 名稱] [--lang 代碼] [--foreground]   加入會議（背景執行），印出 MEETING_ID= / MEETING_DIR=（多場 Google Meet 可一次提供 2–3 個連結，或用 --parallel 加開）
   wait <id|latest> [--timeout-min N]                      等到會議結束（結束碼 0 有逐字稿／2 沒字幕／3 失敗／4 逾時）
   status [id|latest]                                      印出 status.json
   list                                                    列出所有會議（新到舊）
@@ -769,26 +770,99 @@ function findMeeting(ctx, which) {
 }
 
 /** @param {Ctx} ctx @param {string[]} pos @param {Record<string, any>} flags */
+function activeMeetings(config) {
+  return listMeetings(config.meetingsDir).filter((m) => {
+    const st = reconcileStatus(m.dir, m.status);
+    if (!st || TERMINAL.includes(st.state)) return false;
+    const hbAge = heartbeatAgeMs(st);
+    if (hbAge !== null && hbAge > HEARTBEAT_STALE_MS) return false; // worker gone, pid reused
+    return typeof st.pid === 'number' ? isProcessAlive(st.pid) : st.state === 'starting';
+  });
+}
+
+function joinInput(input, config) {
+  const teamsUrl=parseTeamsUrl(input);
+  const parsed=teamsUrl ? {url:teamsUrl,code:'teams-audio'} : parseMeetUrl(input,{allowAnyHost:config.allowAnyHost});
+  return {parsed,teamsUrl};
+}
+
 async function cmdJoin(ctx, pos, flags) {
-  const { out, err, config } = ctx;
-  const input = pos.join(' ').trim();
-  if (!input) {
-    err('用法：openmeeting join <Google Meet 連結> [--name 名稱] [--lang 代碼] [--foreground]');
-    out('ERROR=not_a_meet_url');
-    return 1;
-  }
-  let parsed;
-  const teamsUrl = parseTeamsUrl(input);
+  const {out,err,config}=ctx;
+  let requests;
   try {
-    parsed = teamsUrl ? {url:teamsUrl,code:'teams-audio'} : parseMeetUrl(input, { allowAnyHost: config.allowAnyHost });
-  } catch {
-    err(`這不是有效的 Google Meet 連結：${input}`);
-    err('請貼上像 https://meet.google.com/abc-defg-hij 這樣的連結或會議代碼。');
-    out('ERROR=not_a_meet_url');
-    return 1;
+    const separate=pos.length>1&&(flags.parallel||pos.filter(value=>/^https?:\/\//i.test(value)).length>1);
+    requests=(separate?pos:[pos.join(' ').trim()]).map(input=>joinInput(input,config));
+  } catch { requests=null; }
+  if(!requests?.length){
+    err('這不是有效的 Google Meet 連結或 Teams 會議連結。');
+    out('ERROR=not_a_meet_url');return 1;
   }
-  const displayName = typeof flags.name === 'string' && flags.name.trim() ? flags.name.trim() : config.displayName;
+  const parallel=flags.parallel||requests.length>1;
+  if(requests.length>3 || (requests.length>1&&flags.foreground) ||
+     (parallel&&requests.some(request=>request.teamsUrl)) ||
+     new Set(requests.map(request=>request.parsed.code)).size!==requests.length){
+    out('ERROR=invalid_parallel_meetings');return 1;
+  }
+  const displayName=typeof flags.name==='string'&&flags.name.trim()?flags.name.trim():config.displayName;
   const languagePreferences=resolveMeetingLanguage(config,typeof flags.lang==='string'&&flags.lang.trim()?flags.lang.trim():undefined);
+  fs.mkdirSync(config.meetingsDir,{recursive:true});
+  const lock=path.join(config.meetingsDir,'.join.lock');
+  let fd;
+  try { fd=fs.openSync(lock,'wx'); }
+  catch(error){
+    if(error.code!=='EEXIST')throw error;
+    out('ERROR=join_busy');return 1;
+  }
+  const reserved=[];
+  try{
+    const active=activeMeetings(config);
+    const occupied=new Set(active.map(meeting=>meeting.status?.profileSlot||1));
+    const slots=[1,2,3].filter(slot=>!occupied.has(slot)&&!profileInUse(withMeetingProfile(config,slot).profileDir));
+    if((active.length&&!parallel)||active.some(meeting=>['teams','microphone'].includes(meeting.status?.source))||
+       active.length+requests.length>3||requests.some(request=>active.some(meeting=>meeting.status?.code===request.parsed.code))){
+      if(active[0]){
+        out(`ACTIVE_MEETING_ID=${active[0].id}`);
+        out(`ACTIVE_MEETING_DIR=${active[0].dir}`);
+      }
+      err('目前已有記錄、連結已在使用中，或已達三場上限。Teams 目前需單獨記錄。結束既有記錄請使用 leave <會議 ID>。');
+      out('ERROR=already_recording');return EXIT_ALREADY_RECORDING;
+    }
+    if((!parallel&&slots[0]!==1)||slots.length<requests.length){out('ERROR=chrome_profiles_busy');return 1;}
+    for(const {parsed,teamsUrl} of requests){
+      const profileSlot=slots.shift();
+      const base=newMeetingId(parsed.code);
+      let id=base;
+      for(let i=2;fs.existsSync(path.join(config.meetingsDir,id));i++)id=`${base}-${i}`;
+      const dir=createMeetingDir(config.meetingsDir,id);
+      reserved.push({parsed,teamsUrl,id,dir,profileSlot});
+      writeStatus(dir,{
+        id,profileSlot,languagePreferences,code:parsed.code,url:parsed.url,displayName,pid:null,state:'starting',
+        startedAt:new Date().toISOString(),joinedAt:null,endedAt:null,endReason:null,error:null,stats:emptyStats(),
+        ...(ctx.env.CODEX_THREAD_ID?{summaryAgentThread:ctx.env.CODEX_THREAD_ID}:{}),
+        ...(flags['no-panel']?{noPanel:true}:{}),
+        ...(teamsUrl?{source:'teams',teamsBrowserEnabled:!flags['no-open']}:{}),
+      });
+    }
+  }catch(error){
+    for(const {dir} of reserved)writeStatus(dir,{state:'failed',endedAt:new Date().toISOString(),error:{code:'crashed',message:error.message}});
+    throw error;
+  }finally{fs.closeSync(fd);fs.unlinkSync(lock);}
+  const results=await Promise.all(reserved.map(async meeting=>{
+    try{
+      const code=await launchReservedMeeting(ctx,meeting,flags,displayName,languagePreferences);
+      if(code&&readStatus(meeting.dir)?.state==='starting')writeStatus(meeting.dir,{state:'failed',endedAt:new Date().toISOString(),error:{code:'crashed',message:'Meeting could not start'}});
+      return code;
+    }catch(error){
+      writeStatus(meeting.dir,{state:'failed',endedAt:new Date().toISOString(),error:{code:'crashed',message:error.message}});
+      err(error.message);out('ERROR=crashed');return 1;
+    }
+  }));
+  return results.find(Boolean)||0;
+}
+
+async function launchReservedMeeting(ctx, reserved, flags, displayName, languagePreferences) {
+  const {out,err,config}=ctx;
+  const {parsed,teamsUrl}=reserved;
   const captionLang=languagePreferences.captionLanguage;
   const audioOverrides = {};
   if (teamsUrl) {
@@ -804,42 +878,19 @@ async function cmdJoin(ctx, pos, flags) {
       const { setupAudio } = await import('./setup-audio.js');
       await setupAudio(config,{log:out});
     }
+    writeStatus(reserved.dir,{audioOverrides});
     out('Teams 將開啟專用瀏覽器，自動嘗試入會及啟用字幕；必要時才需登入、裝置授權或主持人放行。平台字幕優先，Paraformer 保留備援。');
   }
 
-  // One bot profile = one meeting at a time: a second worker could only fail (profile locked)
-  // and would become `latest`, hiding the real recording from `leave latest` / `transcript latest`.
-  const active = listMeetings(config.meetingsDir).find((m) => {
-    const st = reconcileStatus(m.dir, m.status);
-    if (!st || TERMINAL.includes(st.state)) return false;
-    const hbAge = heartbeatAgeMs(st);
-    if (hbAge !== null && hbAge > HEARTBEAT_STALE_MS) return false; // worker gone, pid reused
-    return typeof st.pid === 'number' ? isProcessAlive(st.pid) : st.state === 'starting';
-  });
-  if (active) {
-    err(`會議 ${active.id} 仍在記錄中；同一時間只能記錄一場會議。要改記錄這場，請先執行 leave ${active.id} 再重試。`);
-    out('ERROR=already_recording');
-    out(`ACTIVE_MEETING_ID=${active.id}`);
-    out(`ACTIVE_MEETING_DIR=${active.dir}`);
-    return EXIT_ALREADY_RECORDING;
-  }
-
-  const base = newMeetingId(parsed.code);
-  let id = base;
-  for (let i = 2; fs.existsSync(path.join(config.meetingsDir, id)); i++) id = `${base}-${i}`;
-  const dir = createMeetingDir(config.meetingsDir, id);
-  writeStatus(dir, {
-    id, languagePreferences, code: parsed.code, url: parsed.url, displayName, pid: null, state: 'starting',
-    startedAt: new Date().toISOString(), joinedAt: null, endedAt: null, endReason: null, error: null, stats: emptyStats(),
-      ...(ctx.env.CODEX_THREAD_ID ? {summaryAgentThread:ctx.env.CODEX_THREAD_ID} : {}),
-      ...(teamsUrl ? {source:'teams',audioOverrides,teamsBrowserEnabled:!flags['no-open']} : {}),
-  });
+  const {id,dir,profileSlot}=reserved;
+  const sessionConfig=withMeetingProfile(config,profileSlot);
 
   if (!teamsUrl) {
-    out(`GOOGLE_ACCOUNT_HINT=${JSON.stringify(accountHint(config.profileDir))}`);
+    out(`GOOGLE_ACCOUNT_HINT=${JSON.stringify(accountHint(sessionConfig.profileDir))}`);
     out('專用設定檔帳號資料只是提示；請先在 Google 原生頁面選擇帳號，核對 Meet 身分後才會送出加入請求。需要登入時保持視窗開啟。');
   }
   if (flags.foreground) {
+    const {finalizeHeadlessNotes}=await import('./summary-cli.js');
     out(`MEETING_ID=${id}`);
     out(`MEETING_DIR=${dir}`);
     out(`DISPLAY_NAME=${displayName}`);
@@ -847,12 +898,14 @@ async function cmdJoin(ctx, pos, flags) {
       if (teamsUrl) {
         const { runTeamsRecording }=await import('./teams-recording.js');
         const final=await runTeamsRecording({config,dir,id,url:teamsUrl,status:readStatus(dir)});
+        await finalizeHeadlessNotes(config,dir,id);
         return printResult(out,dir,final);
       }
       const { runSession } = await import('./session.js');
     const final = await runSession({
-      url: parsed.url, code: parsed.code, id, dir, displayName, captionLang, config, foreground: true,
+      url: parsed.url, code: parsed.code, id, dir, displayName, captionLang, config:sessionConfig, foreground: true,
     });
+    await finalizeHeadlessNotes(config,dir,id);
     return printResult(out, dir, final);
   }
 
@@ -897,12 +950,13 @@ async function cmdJoin(ctx, pos, flags) {
   if (launch.launcher) out(`LAUNCHER=${launch.launcher}`);
   if (launch.launcher === 'spawn-fallback') err(`WMI 啟動失敗，已改用一般方式啟動背景機器人（${launch.reason || '原因不明'}）。`);
 
-  const livePort = Number(ctx.env.OPENMEETING_LIVE_PORT) || 8791;
+  const livePort = Number(ctx.env.OPENMEETING_LIVE_PORT) || config.livePort;
   const liveUrl = `http://127.0.0.1:${livePort}/?id=${encodeURIComponent(id)}${teamsUrl ? '&source=teams' : ''}&primary=${encodeURIComponent(languagePreferences.originalDisplay)}&secondary=${encodeURIComponent(languagePreferences.translationLanguage)}`;
   out(`MEETING_ID=${id}`);
   out(`MEETING_DIR=${dir}`);
   out(`LIVE_URL=${liveUrl}`);
   out(`LANGUAGE_PREFERENCES=${JSON.stringify(languagePreferences)}`);
+  out(`SUMMARY_AUTOMATION=${readSummaryCliSettings(config.home).auto?'local-cli':'conversation-or-manual'}`);
   if (teamsUrl) {
     out('SOURCE=teams');
     out('背景雙路收音與即時網頁面板已自動啟動；用 status 確認 in_call、captureDevices 與 audioHealth。告知與會者正在記錄；結束時執行 leave。');
@@ -987,7 +1041,9 @@ async function cmdList(ctx) {
 /** @param {Ctx} ctx @param {string[]} pos @param {Record<string, any>} flags */
 async function cmdLeave(ctx, pos, flags) {
   const { out } = ctx;
-  const m = findMeeting(ctx, pos[0]);
+  const active=(!pos[0]||pos[0]==='latest')?activeMeetings(ctx.config):[];
+  if(active.length>1){ctx.err('有多場會議正在記錄，請使用確切的會議 ID。');out('ERROR=meeting_required');return 1;}
+  const m = active[0] || findMeeting(ctx, pos[0]);
   if (!m) return 1;
   let st = reconcileStatus(m.dir, readStatus(m.dir));
   out(`MEETING_ID=${m.id}`);
@@ -1291,6 +1347,8 @@ export async function main(argv, io = {}) {
       case 'notes-status': {
         const m = findMeeting(ctx, positionals[0]);
         if (!m) return 1;
+        return withSummaryLock(m.dir,()=>{
+        if(readStatus(m.dir)?.summaryJob?.runnerId){err('notes_cli_runner_busy');return 1;}
         const mode = String(positionals[1] || 'generating').toLowerCase();
         if(mode==='ready'){completeAgentSummary(m.dir);out('NOTES_STATUS=ready');return 0;}
         if(mode==='failed'){
@@ -1309,6 +1367,7 @@ export async function main(argv, io = {}) {
         });
         out('NOTES_STATUS=generating');
         return 0;
+        });
       }
       case 'notes-follow': {
         const m=findMeeting(ctx,positionals[0]);if(!m)return 1;
