@@ -3,6 +3,7 @@ import { audioDevices, selectDevices, readAudioSettings } from './audio-settings
 import { readStatus, writeStatus } from './status.js';
 import { startTeamsBrowser } from './teams-browser.js';
 import { finishPanelReview } from './meeting-panel.js';
+import {createAttendanceTimeout} from './attendance-timeout.js';
 
 // The worker owns audio plus a dedicated native-caption browser; no assistant heartbeat.
 export async function runTeamsRecording({config,dir,id,url,status},deps={}) {
@@ -18,6 +19,7 @@ export async function runTeamsRecording({config,dir,id,url,status},deps={}) {
   if (!session) return readStatus(dir); // stopped during model startup
   let browser;
   const controller=new AbortController();
+  const attendanceTimeout=createAttendanceTimeout(config);
   // Audio is independent: failure/login in the browser must not discard recordings.
   const browserTask=status.teamsBrowserEnabled===false ? Promise.resolve() : (deps.startBrowser || startTeamsBrowser)({config:{...config,displayName:status.displayName||config.displayName,captionLang:status.languagePreferences?.captionLanguage || config.captionLang},url,dir,signal:controller.signal,
     onCaption:event=>session.platformCaption?.(event),
@@ -25,7 +27,12 @@ export async function runTeamsRecording({config,dir,id,url,status},deps={}) {
       if(service.current!==session||session.stopping)return;
       if(state.captionLanguage)session.captionLanguage=state.captionLanguage;
       writeStatus(dir,{teamsBrowser:state});
-      if(state.state==='ended')service.stop(token,state.reason||'meeting_ended');
+      const reason=state.state==='ended'?(state.reason||'meeting_ended'):
+        attendanceTimeout({now:Date.now(),count:state.state==='in_call'?state.participantCount:null});
+      if(reason){
+        service.stop(token,reason);
+        controller.abort();
+      }
     },
   }).then(result=>{browser=result;}).catch(error=>{
     if(service.current===session && !session.stopping)writeStatus(dir,{teamsBrowser:{state:'unavailable',error:error.message}});

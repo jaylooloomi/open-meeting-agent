@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record} from './harness.js';
 import {CatchUpService} from '../../src/meeting-tools.js';
-import {configureTeamsPage} from '../../src/teams-browser.js';
+import {configureTeamsPage,readTeamsParticipantCount} from '../../src/teams-browser.js';
 
 test('Calendar and manual batch start use the workbench join flow',{timeout:30000},async t=>{
   const calls=[];
@@ -40,6 +40,14 @@ test('Teams only treats an explicit end state after admission as the end of a ca
     }));
     await page.goto('https://teams.live.com/meet/12345');
     assert.equal(await configureTeamsPage(page,{language:'unsupported'}),'in_call');
+    await page.setContent('<button aria-label="人員 (2)"><span>2</span></button>');
+    assert.equal(await readTeamsParticipantCount(page),2);
+    await page.setContent('<button aria-label="People"><span>1</span></button><p>Meeting ID 937</p>');
+    assert.equal(await readTeamsParticipantCount(page),1);
+    await page.setContent('<button aria-label="People (2)"><span>1</span></button>');
+    assert.equal(await readTeamsParticipantCount(page),null);
+    await page.setContent('<button aria-label="People"></button><p>1</p>');
+    assert.equal(await readTeamsParticipantCount(page),null);
     await page.setContent('<button>Join now</button><p>會議已結束</p>');
     assert.equal(await configureTeamsPage(page,{wasInCall:true}),'waiting_page');
     await page.setContent('<h1>會議已結束</h1><button>Join now</button>');

@@ -10,6 +10,27 @@ async function clickVisible(locator) {
   return false;
 }
 
+// Read the meeting toolbar's total, which includes the local participant.
+// A toolbar without a count, or conflicting counts, leaves attendance unknown.
+export async function readTeamsParticipantCount(page){
+  const label=/^(?:people|participants?|show participants?|roster|人員|與會者|參與者|顯示參與者|参加者|참가자)(?:\s|[（(:：\d]|$)/i;
+  const buttons=page.getByRole('button',{name:label})
+    .or(page.locator('#roster-button, [data-tid="roster-button"]')).filter({visible:true});
+  if(await buttons.count()!==1)return null;
+  const values=await buttons.evaluate(button=>[
+    button.getAttribute('aria-label'),button.getAttribute('title'),button.innerText,
+  ]);
+  const counts=new Set();
+  for(const value of values){
+    const text=value?.normalize('NFKC').trim();
+    if(!text)continue;
+    const match=/^(\d+)$/.exec(text)||
+      (label.test(text)&&/^[^\d]+?(\d+)\s*(?:人|位|people|participants?)?\s*\)?$/i.exec(text));
+    if(match&&Number(match[1])>=1&&Number.isSafeInteger(Number(match[1])))counts.add(Number(match[1]));
+  }
+  return counts.size===1?[...counts][0]:null;
+}
+
 async function muteLocalDevices(page, camera=false) {
   await clickVisible(page.getByRole('button',{name:/^(Mute(?:\s|\()|將麥克風靜音|關閉麥克風)/i}));
   for(const role of ['switch','checkbox']) {
@@ -121,7 +142,8 @@ export async function startTeamsBrowser({config,url,onCaption,onState,signal,dir
         const state=await configureTeamsPage(page,{displayName:config.displayName,language:config.captionLang,wasInCall});
         if(stopped)return;
         wasInCall||=state==='in_call';
-        onState({state,url:page.url(),captionLanguage:page.__omCaptionLanguage || 'unverified'});
+        const participantCount=state==='in_call'?await readTeamsParticipantCount(page):null;
+        if(!stopped)onState({state,url:page.url(),participantCount,captionLanguage:page.__omCaptionLanguage || 'unverified'});
       }
       catch(error){onState({state:'setup_retry',error:error.message});}
       finally{running=false;}
