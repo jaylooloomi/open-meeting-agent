@@ -811,8 +811,6 @@ dialog>h2,dialog>form>h2,.task-board-heading h2{padding-right:44px}
 .meeting-tools-dialog li button{flex-shrink:0}
 #online-meeting-form{display:grid;gap:.5rem;justify-items:start;margin-block:1rem}
 #online-meeting-links{width:100%;max-width:38rem}
-#open-calendar{width:100%;margin-block:.4rem}
 #online-meeting-links{padding:.65rem;border:1px solid var(--ui-field-border);border-radius:var(--ui-radius);background:var(--ui-secondary-bg);color:var(--ui-secondary-text);font:inherit;resize:vertical}
-#calendar-reminder{background:var(--ui-secondary-bg);color:var(--ui-secondary-text);border-color:var(--ui-secondary-border);max-width:100%;overflow-wrap:anywhere}
 #cue-player{max-width:100%}
 @media(max-width:650px){.heading-actions{flex-wrap:wrap;justify-content:flex-end}.meeting-tools-dialog li{align-items:flex-start}}

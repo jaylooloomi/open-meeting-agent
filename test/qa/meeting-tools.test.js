@@ -6,30 +6,27 @@ import {browserCase,record} from './harness.js';
 import {CatchUpService} from '../../src/meeting-tools.js';
 import {configureTeamsPage,readTeamsParticipantCount} from '../../src/teams-browser.js';
 
-test('Calendar and manual batch start use the workbench join flow',{timeout:30000},async t=>{
+test('Manual batch start accepts Google Meet links from the workbench',{timeout:30000},async t=>{
   const calls=[];
-  const url='https://meet.google.com/abc-defg-hij';
-  const calendar={status:()=>({configured:true,connected:true}),events:async()=>[{
-    id:'calendar-test',title:'Calendar QA',startsAt:new Date(Date.now()+120000).toISOString(),url,
-  }]};
   await browserCase(t,async({page,app,ui})=>{
-    app.seed('calendar-qa',{state:'done'},[record('Calendar capture')]);
+    app.seed('join-qa',{state:'done'},[record('Manual capture')]);
     await ui.open(app);
-    await page.getByText('會議即將開始 · Calendar QA',{exact:true}).waitFor();
-    await page.getByRole('button',{name:'Google 日曆',exact:true}).click();
-    const dialog=page.getByRole('dialog',{name:'Google 日曆',exact:true});
-    await dialog.getByRole('button',{name:'開始記錄',exact:true}).click();
-    await dialog.waitFor({state:'hidden'});
-    await page.waitForURL(/id=calendar-qa/);
+    const rejected=await fetch(app.url+'/api/meetings/join',{
+      method:'POST',headers:{Origin:app.url,'Content-Type':'application/json'},
+      body:JSON.stringify({urls:['https://meet.google.com@evil.example/abc-defg-hij']}),
+    });
+    assert.equal(rejected.status,400);
+    assert.deepEqual(calls,[]);
     await page.getByRole('button',{name:'＋ 新增記錄',exact:true}).click();
-    const second='https://meet.google.com/klm-nopq-rst';
-    await page.getByRole('textbox',{name:'線上會議連結'}).fill(url+'\n'+second);
+    const links=['https://meet.google.com/abc-defg-hij','https://meet.google.com/klm-nopq-rst'];
+    await page.getByRole('textbox',{name:'線上會議連結'}).fill(links.join('\n'));
     await page.getByRole('button',{name:'開始記錄線上會議'}).click();
     await page.getByRole('textbox',{name:'線上會議連結'}).waitFor({state:'hidden'});
+    await page.waitForURL(/id=join-qa/);
     assert.deepEqual(calls.map(group=>group.map(value=>new URL(value).pathname.split('/').at(-1))),[
-      ['abc-defg-hij'],['abc-defg-hij','klm-nopq-rst'],
+      ['abc-defg-hij','klm-nopq-rst'],
     ]);
-  },{calendar,launchMeetings:async urls=>{calls.push(urls);return {ids:['calendar-qa'],error:null};}});
+  },{launchMeetings:async urls=>{calls.push(urls);return {ids:['join-qa'],error:null};}});
 });
 
 test('Teams only treats an explicit end state after admission as the end of a call',{timeout:30000},async t=>{

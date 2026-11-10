@@ -32,7 +32,7 @@
 
 [安裝與更新](docs/installation.md) · [逐字稿與引文核對說明](docs/transcript-review.md)
 
-開發分支可在「新增記錄」一行貼一個連結，同時記錄最多三場 Google Meet。「我剛錯過什麼」可回看最近發言，或請已登入的 Agent 整理指定時段並附來源。設定 Google 日曆後，可查看即將開始的會議、接收提醒並一鍵開始記錄。 [設定與操作流程](docs/meeting-workflows.md)
+開發分支可在「新增記錄」一行貼一個連結，同時記錄最多三場 Google Meet。「我剛錯過什麼」可回看最近發言，或請已登入的 Agent 整理指定時段並附來源。 [設定與操作流程](docs/meeting-workflows.md)
 
 ## 資料會送到哪裡
 

@@ -1,13 +1,11 @@
 (()=>{
   const $=id=>document.getElementById(id);
   const text=(key)=>window.DuckI18n.t(key);
-  const calendar=$('calendar-dialog'),catchUp=$('catch-up-dialog');
-  const calendarFeedback=$('calendar-feedback'),catchFeedback=$('catch-up-feedback');
-  let currentId=null,calendarConnected=false,launching=false,calendarUpdating=false,catchRevision=0;
-  let reminded=new Set();
-  try{reminded=new Set(JSON.parse(sessionStorage.getItem('duck-calendar-reminded')||'[]'));}catch{}
+  const catchUp=$('catch-up-dialog');
+  const catchFeedback=$('catch-up-feedback');
+  let currentId=null,launching=false,catchRevision=0;
   const request=async(url,input)=>{
-    const response=await fetch(url,input===undefined?undefined:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
+    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
     const value=await response.json();
     if(!response.ok)throw Error(value.error||'request_failed');
     return value;
@@ -35,66 +33,6 @@
     try{if(await launch(input.value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean),$('online-meeting-feedback')))input.value='';}
     finally{button.disabled=false;}
   };
-  function reminders(events){
-    const now=Date.now();
-    const due=events.find(event=>{
-      const starts=Date.parse(event.startsAt);
-      return starts>=now&&starts-now<=300000&&!reminded.has(event.id+event.startsAt);
-    });
-    if(!due)return;
-    reminded.add(due.id+due.startsAt);
-    try{sessionStorage.setItem('duck-calendar-reminded',JSON.stringify([...reminded].slice(-100)));}catch{}
-    const message=text('會議即將開始')+' · '+due.title;
-    const banner=$('calendar-reminder');
-    banner.textContent=message;banner.hidden=false;
-    if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
-      const alert=new Notification(message,{tag:'duck-calendar-'+due.id,icon:'/assets/duck.svg'});
-      alert.onclick=()=>{window.focus();if(!calendar.open)calendar.showModal();void loadCalendar();alert.close();};
-    }
-  }
-  async function loadCalendar(){
-    if(calendarUpdating)return;
-    calendarUpdating=true;
-    try{
-      const status=await request('/api/calendar');
-      calendarConnected=status.connected;
-      $('calendar-connect').hidden=!status.configured||status.connected;
-      $('calendar-disconnect').hidden=$('calendar-refresh').hidden=!status.connected;
-      if(status.connected)$('calendar-consent').hidden=true;
-      if(!status.connected){
-        $('calendar-events').replaceChildren();
-        calendarFeedback.textContent=text(status.configured?'首次使用請連結 Google 日曆。':'尚未設定 Google 日曆 OAuth 用戶端。');
-        return;
-      }
-      const {events}=await request('/api/calendar/events');
-      const rows=events.map(event=>{
-        const row=document.createElement('li'),label=document.createElement('span'),button=document.createElement('button');
-        label.textContent=new Date(event.startsAt).toLocaleString(document.documentElement.lang)+' · '+event.title;
-        button.type='button';button.textContent=text('開始記錄');
-        button.onclick=async()=>{button.disabled=true;if(await launch([event.url],calendarFeedback))calendar.close();else button.disabled=false;};
-        row.append(label,button);return row;
-      });
-      if(calendar.open||!$('calendar-events').childElementCount)$('calendar-events').replaceChildren(...rows);
-      calendarFeedback.textContent=rows.length?'':text('未來七天沒有包含會議連結的活動。');
-      reminders(events);
-    }catch{calendarFeedback.textContent=text('讀取行事曆失敗，請重新讀取或重新授權。');}
-    finally{calendarUpdating=false;}
-  }
-  $('open-calendar').onclick=()=>{$('calendar-reminder').hidden=true;calendar.showModal();void loadCalendar();};
-  $('calendar-refresh').onclick=loadCalendar;
-  $('calendar-connect').onclick=async()=>{
-    try{
-      const {url}=await request('/api/calendar/authorize',{});
-      const link=$('calendar-consent');link.href=url;link.hidden=false;link.focus();
-    }catch{calendarFeedback.textContent=text('無法開始 Google 授權。');}
-  };
-  $('calendar-disconnect').onclick=async()=>{
-    try{await request('/api/calendar/disconnect',{});$('calendar-consent').hidden=true;$('calendar-reminder').hidden=true;await loadCalendar();}
-    catch{calendarFeedback.textContent=text('解除連結失敗。');}
-  };
-  void loadCalendar();
-  setInterval(()=>{if(calendarConnected||calendar.open)void loadCalendar();},60000);
-
   function bookmark(){
     try{return localStorage.getItem('duck-catch-up:'+currentId);}catch{return null;}
   }

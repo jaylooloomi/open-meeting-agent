@@ -13,7 +13,7 @@ export const devices={inputs:[{id:11,name:'QA microphone <script>'}],outputs:[{i
 export const defer=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
 
 // Real HTTP and browser PCM, isolated speech/device boundary. Never claims ASR quality.
-export async function fixture({summaryCli,cueRun,calendar,catchUp,launchMeetings}={}) {
+export async function fixture({summaryCli,cueRun,catchUp,launchMeetings}={}) {
   const home=path.join(runRoot,'data-'+randomUUID()),root=path.join(home,'meetings');fs.mkdirSync(root,{recursive:true});
   const calls={start:[],audio:[],stop:[],heartbeat:[]};let current;
   const seed=(id='qa-first',patch={},records=[])=>{
@@ -41,7 +41,7 @@ export async function fixture({summaryCli,cueRun,calendar,catchUp,launchMeetings
     },
     heartbeat(token){assert.ok(current,'Capture must exist');assert.equal(token,current.token);calls.heartbeat.push(token);return {ok:true};},
   };
-  const server=await startLiveServer({meetingsDir:root,port:0,microphone,summaryCli,cues:new CueService(home,cueRun),calendar,catchUp,launchMeetings});
+  const server=await startLiveServer({meetingsDir:root,port:0,microphone,summaryCli,cues:new CueService(home,cueRun),catchUp,launchMeetings});
   return {...server,root,home,calls,seed,close:()=>server.shutdown()};
 }
 export function record(text,speaker='QA speaker',at='2026-01-01T00:00:00.000Z') {
@@ -53,8 +53,8 @@ export function consoleGuard(page) {
   page.on('console',message=>{if(message.type()==='error')errors.push({kind:'console.error',text:message.text(),location:message.location()});});
   return {errors,assertClean:()=>assert.deepEqual(errors,[],'Zero console/page errors required')};
 }
-export async function browserCase(t,run,{component,viewport={width:1920,height:1080},media=true,summaryCli,cueRun,calendar,catchUp,launchMeetings}={}) {
-  const app=await fixture({summaryCli,cueRun,calendar,catchUp,launchMeetings});let browser,context,page,guard,failed=false;
+export async function browserCase(t,run,{component,viewport={width:1920,height:1080},media=true,summaryCli,cueRun,catchUp,launchMeetings}={}) {
+  const app=await fixture({summaryCli,cueRun,catchUp,launchMeetings});let browser,context,page,guard,failed=false;
   const dir=path.join(runRoot,t.name.replace(/[^a-zA-Z0-9_-]/g,'_'));fs.mkdirSync(dir,{recursive:true});
   try {
     browser=await chromium.launch({channel:'chrome',headless:true,args:media?['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']:[]});

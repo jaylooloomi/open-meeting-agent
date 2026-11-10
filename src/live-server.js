@@ -20,7 +20,8 @@ const translationCache = new Map();
 import {requestAgentSummary} from './agent-summary.js';
 import {SummaryCliService,readSummaryCliSettings,saveSummaryCliSettings,startAutomaticSummary} from './summary-cli.js';
 import {CueService,cuePreferences,saveCuePreferences} from './meeting-cues.js';
-import {GoogleCalendar,calendarMeetingUrl} from './google-calendar.js';
+import {parseMeetUrl} from './url.js';
+import {parseTeamsUrl} from './audio-settings.js';
 import {CatchUpService,cueClip} from './meeting-tools.js';
 import {readHighlights,highlightKey,updateHighlight,renderHighlightsMarkdown} from './highlights.js';
 import {actionItems,setActionItem,storageInfo} from './workspace-actions.js';
@@ -413,6 +414,16 @@ export function readLiveMeeting(meetingsDir, id = 'latest') {
   return { id: meeting.id, status, summaryPlan:readSummaryPlan(meeting.dir),openIssues:openIssues(summary.markdown||''), video:readVideo(meeting.dir), mailDraft, noteItems:summaryItems(meeting.dir,summary.markdown||'',records), records:records.map(decorate), pending:pending.map(decorate), highlights, activeSpeakers, summary, workspace:{...workspaceData(meeting.dir,status,records),actions:actionItems(meeting.dir,summary.markdown||'')} };
 }
 
+function workbenchMeetingUrl(value){
+  if(typeof value!=='string'||!/^https:\/\//i.test(value))return null;
+  try{
+    const url=new URL(value);
+    if(url.username||url.password||url.port)return null;
+    if(url.hostname==='meet.google.com')return parseMeetUrl(url.href).url;
+    return parseTeamsUrl(url.href);
+  }catch{return null;}
+}
+
 async function launchFromWorkbench(urls,home,port){
   const {main}=await import('./cli.js');
   const env={...process.env,OPENMEETING_HOME:home,OPENMEETING_LIVE_PORT:String(port)};
@@ -429,7 +440,7 @@ async function launchFromWorkbench(urls,home,port){
 }
 
 export async function startLiveServer({ meetingsDir, port = 8791, microphone = new MicrophoneService({ meetingsDir }), video = new VideoService({home:path.dirname(meetingsDir)}), summaryCli = new SummaryCliService(), cues = new CueService(path.dirname(meetingsDir)),
-  calendar = new GoogleCalendar(path.dirname(meetingsDir)), catchUp = new CatchUpService(path.dirname(meetingsDir)), launchMeetings = launchFromWorkbench }) {
+  catchUp = new CatchUpService(path.dirname(meetingsDir)), launchMeetings = launchFromWorkbench }) {
   const home=path.dirname(meetingsDir);
   const cueStreams=new Set();
   const cuePayload=()=>JSON.stringify(cuePreferences(home).enabled?cues.feed():[]);
@@ -541,24 +552,11 @@ export async function startLiveServer({ meetingsDir, port = 8791, microphone = n
         const data=readLiveMeeting(meetingsDir,meeting.id);
         const highlights=updateHighlight(meeting.dir,data,input);json({id:meeting.id,highlights});return;
       }
-      if(req.method==='GET'&&url.pathname==='/calendar/callback'){
-        try{await calendar.callback(url.searchParams);res.writeHead(303,{Location:'/?calendar=connected','Referrer-Policy':'no-referrer'}).end();}
-        catch{res.writeHead(303,{Location:'/?calendar=failed','Referrer-Policy':'no-referrer'}).end();}
-        return;
-      }
-      if(req.method==='GET'&&url.pathname==='/api/calendar'){json(calendar.status());return;}
-      if(req.method==='GET'&&url.pathname==='/api/calendar/events'){
-        try{json({events:await calendar.events()});}catch(error){json({error:error.message},502);}return;
-      }
-      if(req.method==='POST'&&['/api/calendar/authorize','/api/calendar/disconnect','/api/meetings/join','/api/catch-up'].includes(url.pathname)){
+      if(req.method==='POST'&&['/api/meetings/join','/api/catch-up'].includes(url.pathname)){
         if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){json({error:'forbidden'},403);return;}
         const input=JSON.parse((await body(req)).toString());
-        if(url.pathname==='/api/calendar/authorize'){
-          try{json(calendar.authorize(origin));}catch(error){json({error:error.message},409);}return;
-        }
-        if(url.pathname==='/api/calendar/disconnect'){calendar.disconnect();json(calendar.status());return;}
         if(url.pathname==='/api/meetings/join'){
-          const urls=Array.isArray(input?.urls)&&input.urls.length>=1&&input.urls.length<=3?input.urls.map(calendarMeetingUrl):[];
+          const urls=Array.isArray(input?.urls)&&input.urls.length>=1&&input.urls.length<=3?input.urls.map(workbenchMeetingUrl):[];
           if(!urls.length||urls.includes(null)){json({error:'invalid_meeting_links'},400);return;}
           const result=await launchMeetings(urls,home,server.address().port);
           json(result,result.ids.length?202:409);return;

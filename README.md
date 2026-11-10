@@ -32,7 +32,7 @@ Capture Meet, Teams, and in-person meetings. Review recordings and bilingual tra
 
 [Installation and updates](docs/installation.md) · [Evidence review guide](docs/transcript-review.md)
 
-In the development branch, **New recording** accepts up to three Google Meet links, one per line. **What did I miss?** shows recent transcript excerpts and can ask your signed-in Agent to summarize that window with sources. A configured Google Calendar connection can show upcoming calls, remind you before they start, and start capture with one click. [Setup and workflow details](docs/meeting-workflows.md)
+In the development branch, **New recording** accepts up to three Google Meet links, one per line. **What did I miss?** shows recent transcript excerpts and can ask your signed-in Agent to summarize that window with sources. [Setup and workflow details](docs/meeting-workflows.md)
 
 ## Where the data goes
 

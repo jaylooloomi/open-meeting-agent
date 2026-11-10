@@ -2416,12 +2416,9 @@ Object.assign(window.DuckLocaleCatalog,{
   ]
 });
 Object.assign(window.DuckLocaleCatalog,{
- "Google 日曆":["Google Calendar","Google カレンダー","Google 캘린더"],
- "關閉 Google 日曆":["Close Google Calendar","Google カレンダーを閉じる","Google 캘린더 닫기"],
  "線上會議連結":["Online meeting links","オンライン会議のリンク","온라인 회의 링크"],
  "每行一個 Google Meet 或 Teams 連結":["One Google Meet or Teams link per line","Google Meet または Teams のリンクを1行に1件","한 줄에 Google Meet 또는 Teams 링크 하나씩"],
  "開始記錄線上會議":["Record online meetings","オンライン会議を記録","온라인 회의 기록"],
- "開始記錄":["Start recording","記録を開始","기록 시작"],
  "我剛錯過什麼":["What did I miss?","見逃した内容","놓친 내용 보기"],
  "關閉會中回顧":["Close catch-up","振り返りを閉じる","놓친 내용 닫기"],
  "回顧範圍":["Time window","対象時間","확인 시간 범위"],
@@ -2432,17 +2429,10 @@ Object.assign(window.DuckLocaleCatalog,{
  "從暫離時間開始":["Since I stepped away","離席時点から","자리를 비운 시점부터"],
  "標記暫離時間":["Mark when I step away","離席時点を記録","자리 비움 시점 표시"],
  "請 Agent 整理此段":["Summarize this window","この範囲を要約","이 범위 요약"],
- "連結 Google 日曆":["Connect Google Calendar","Google カレンダーに接続","Google 캘린더 연결"],
- "前往 Google 授權":["Continue to Google","Google の認証へ","Google 인증으로 이동"],
- "解除連結":["Disconnect","接続を解除","연결 해제"],
- "會議即將開始":["Meeting starting soon","会議がまもなく始まります","곧 회의가 시작됩니다"],
  "回聽點名片段":["Replay this moment","呼びかけを再生","호명 구간 재생"],
  "試聽提醒音":["Test alert sound","通知音を試聴","알림음 테스트"],
  "已播放提醒音":["Alert sound played","通知音を再生しました","알림음을 재생했습니다"],
  "暫時無法播放提醒音":["Alert sound unavailable","通知音を再生できません","알림음을 재생할 수 없습니다"],
  "這段錄音尚未可回聽，請稍後再試。":["This clip is unavailable. Try again shortly.","まだ再生できません。しばらくしてからお試しください。","아직 재생할 수 없습니다. 잠시 후 다시 시도하세요."],
- "尚未設定 Google 日曆 OAuth 用戶端。":["Google Calendar OAuth is not configured.","Google カレンダーの OAuth が設定されていません。","Google 캘린더 OAuth가 설정되지 않았습니다."],
- "首次使用請連結 Google 日曆。":["Connect Google Calendar to get started.","初回は Google カレンダーに接続してください。","처음 사용하려면 Google 캘린더를 연결하세요."],
- "未來七天沒有包含會議連結的活動。":["No events with meeting links in the next seven days.","今後7日間に会議リンクのある予定はありません。","향후 7일 동안 회의 링크가 있는 일정이 없습니다."],
  "這段時間沒有逐字稿。":["No transcript in this window.","この範囲に文字起こしはありません。","이 범위에 회의록이 없습니다."],
 });
