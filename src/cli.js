@@ -91,7 +91,7 @@ const END_REASON_TEXT = {
   page_closed: '機器人視窗被關閉',
 };
 
-const USAGE = `openmeeting — Google Meet 靜音記錄機器人
+const USAGE = `open-meet-agent — Google Meet 靜音記錄機器人
 
 用法：open-meet-agent <指令> [參數]
 
