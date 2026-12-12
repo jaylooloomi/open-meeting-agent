@@ -8,6 +8,10 @@ const root=path.resolve('.'),proof=path.join(root,'test/.tmp/readme-proof');fs.m
 const sources=['README.md','README.zh-TW.md','README.en.md'];
 for(const file of sources){
   const md=fs.readFileSync(file,'utf8');
+  if(file!=='README.en.md') for(const alt of ['MIT license','Latest GitHub release','Windows 10/11 x64','Codex and Claude Code','Interface languages: 繁體中文, English, 日本語, 한국어','Windows installer workflow']) {
+    assert.ok(md.includes(`alt="${alt}"`),`${file} must retain the original badge: ${alt}`);
+  }
+
   assert.ok(!md.includes('docs/images/workspace-v0.3.8'),'stale screenshot reference');
   for(const match of md.matchAll(/(?:\]\(|(?:href|src)=")([^\s"<>)]*)/g)){
     const target=match[1];if(!target||target.startsWith('#')||/^[a-z]+:/i.test(target))continue;

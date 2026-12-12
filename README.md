@@ -9,10 +9,14 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
   <a href="https://github.com/jaylooloomi/open-meet-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a>
 </p>
 
-<p align="center"><sub>
-  <a href="#install">Windows 10/11 x64</a> · <a href="docs/AGENT_ARCHITECTURE.md">Codex + Claude Code</a><br>
-  繁體中文 · English · 日本語 · 한국어
-</sub></p>
+<p align="center">
+  <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a>&nbsp;
+  <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20Code&amp;color=487fa8&amp;style=flat" alt="Codex and Claude Code"></a>
+</p>
+
+<p align="center">
+  <a href="#use-cases"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a>
+</p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meet-agent/releases/latest">Download for Windows x64</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
