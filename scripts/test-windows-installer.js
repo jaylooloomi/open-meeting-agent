@@ -1,6 +1,6 @@
 // Actual per-user Setup / repair / upgrade / uninstall in an isolated data and skill root.
 import fs from 'node:fs';import path from 'node:path';import {spawn,spawnSync} from 'node:child_process';import assert from 'node:assert/strict';
-const version=JSON.parse(fs.readFileSync('package.json','utf8')).version,exe=path.resolve(`dist/DuckMeeting-${version}-Setup-x64.exe`);
+const version=JSON.parse(fs.readFileSync('package.json','utf8')).version,exe=path.resolve(`dist/OpenMeetAgent-${version}-Setup-x64.exe`);
 const testRoot=path.resolve('test/.tmp/windows-installer-smoke'),app=path.join(testRoot,'app'),local=path.join(testRoot,'local'),codex=path.join(testRoot,'codex');fs.mkdirSync(testRoot,{recursive:true});
 const withClaude=process.env.DUCK_TEST_CLAUDE==='1';
 const env={...process.env,LOCALAPPDATA:local,CODEX_HOME:codex,CLAUDE_CONFIG_DIR:path.join(testRoot,'claude'),PATH:[process.env.SystemRoot+'/System32',process.env.SystemRoot+'/System32/WindowsPowerShell/v1.0',...(withClaude?[process.env.CLAUDE_CLI_DIR]:[])].join(';')};
