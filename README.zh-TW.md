@@ -138,6 +138,9 @@ npm run setup -- --target codex
 
 ### 改名相容性
 
+目前 Windows 正式版：**v0.3.15** — [版本說明](docs/releases/v0.3.15.md)。
+
+
 `open-meet-agent` 原名 Duck Meeting。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。`openmeeting` 指令、技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。
 
 若舊版更新器拒絕改名後的下載網址，請從 Releases 手動下載最新版，直接覆蓋安裝；不用移除程式或刪除資料目錄。

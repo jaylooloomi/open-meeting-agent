@@ -138,6 +138,9 @@ Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questio
 
 ### Rename compatibility
 
+Current Windows release: **v0.3.15** — [release notes](docs/releases/v0.3.15.md).
+
+
 `open-meet-agent` was previously named Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The `openmeeting` CLI, skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
 
 If an older updater rejects the renamed download URL, download the latest installer from Releases and install over the existing application; do not uninstall or delete its data directory.
