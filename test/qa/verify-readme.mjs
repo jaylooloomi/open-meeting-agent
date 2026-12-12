@@ -12,6 +12,12 @@ for(const file of sources){
     assert.ok(md.includes(`alt="${alt}"`),`${file} must retain the original badge: ${alt}`);
   }
 
+  if(file!=='README.en.md') {
+    const badgeRow=md.match(/<p align="center"><a href="LICENSE">[\s\S]*?<\/p>/)?.[0];
+    assert.ok(badgeRow,'badges share one paragraph');
+    assert.equal((badgeRow.match(/<img /g)||[]).length,6,'all six badges share the same row');
+    assert.ok(!/<br\b/.test(badgeRow),'no forced badge line breaks');
+  }
   assert.ok(!md.includes('docs/images/workspace-v0.3.8'),'stale screenshot reference');
   for(const match of md.matchAll(/(?:\]\(|(?:href|src)=")([^\s"<>)]*)/g)){
     const target=match[1];if(!target||target.startsWith('#')||/^[a-z]+:/i.test(target))continue;
@@ -48,6 +54,10 @@ try{
     await page.goto(`${url}/${file}`,{waitUntil:'networkidle'});
     await page.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0));
     assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    if(width>=1000&&file!=='README.en.md') {
+      const positions=await page.locator('article p').filter({has:page.locator('img[alt="MIT license"]')}).locator('img').evaluateAll(imgs=>imgs.map(i=>i.getBoundingClientRect().top));
+      assert.equal(positions.length,6);assert.ok(Math.max(...positions)-Math.min(...positions)<=1,'all six badges render on one desktop row');
+    }
     for(const image of await page.locator('article img').all()){
       const bounds=await image.boundingBox();assert.ok(bounds.width<=width&&bounds.x>=0,'image remains inside mobile viewport');
     }
