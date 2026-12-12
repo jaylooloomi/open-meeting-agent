@@ -813,5 +813,8 @@ dialog>h2,dialog>form>h2,.task-board-heading h2{padding-right:44px}
 main>#connection:not([hidden]){flex-shrink:0;margin:0 0 10px;padding:10px 12px;border:1px solid #b87c37;border-radius:8px;background:#fff3db;color:#76440a;font-size:13px;line-height:20px;max-width:none}
 :root[data-theme=dark] main>#connection:not([hidden]){background:#362a19;border-color:#916a36;color:#ffe0a8}
 
-/* Canonical name fits the sidebar without hiding the version. */
-.sidebar-brand .brand{grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:center}.sidebar-brand .duck-logo{grid-column:1;grid-row:1/3;width:32px;height:32px}.sidebar-brand .brand-title{grid-column:2;grid-row:1;font-size:16px;line-height:22px;white-space:nowrap}.sidebar-brand .brand-version{grid-column:2;grid-row:2;line-height:14px}
+/* Sidebar display name stays readable beside the logo at compact widths. */
+.sidebar-brand .brand{grid-template-columns:32px minmax(0,1fr);grid-template-rows:20px 14px;column-gap:8px;row-gap:1px;align-items:center}
+.sidebar-brand .duck-logo{grid-column:1;grid-row:1/3;width:32px;height:32px;transform:none}
+.sidebar-brand .brand-title{grid-column:2;grid-row:1;font-size:14px;line-height:20px;font-weight:650;letter-spacing:-.15px;white-space:nowrap;transform:none}
+.sidebar-brand .brand-version{grid-column:2;grid-row:2;font-size:10px;line-height:14px}

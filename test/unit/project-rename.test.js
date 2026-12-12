@@ -9,7 +9,7 @@ test('canonical product, CLI and installer identity preserve upgrade compatibili
  const run=name=>spawnSync(process.execPath,[`bin/${name}.js`,'--help'],{encoding:'utf8'});
  const current=run('open-meet-agent'),legacy=run('openmeeting');assert.equal(current.status,0);assert.match(current.stdout,/^open-meet-agent/);assert.equal(current.stdout,legacy.stdout);
  const installer=fs.readFileSync('installer/windows.iss','utf8');assert.match(installer,/AppName=open-meet-agent/);assert.match(installer,/UsePreviousGroup=no/);assert.ok(installer.includes('[InstallDelete]'));assert.match(installer,/47E58D5A-13C9-41D9-B74B-52D4DD83FEE4/);assert.ok(installer.includes('DefaultDirName={localappdata}\\Programs\\DuckMeeting'));assert.match(installer,/OutputBaseFilename=OpenMeetAgent-/);
- assert.match(fs.readFileSync('src/live/index.html','utf8'),/class="brand-title">open-meet-agent</);
+ assert.match(fs.readFileSync('src/live/index.html','utf8'),/class="brand-title">Open Meeting Agent</);
 });
 test('updater supports renamed and historical assets while rejecting unrelated repositories',()=>{
  assert.equal(repository,'jaylooloomi/open-meet-agent');
