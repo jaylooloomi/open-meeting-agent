@@ -11,6 +11,7 @@ import { TranscriptStore } from './transcript/store.js';
 import { sttPython } from './stt.js';
 import { audioHealth } from './audio-settings.js';
 import { TeamsCaptionRouter } from './teams-captions.js';
+import { AudioPreparation } from './audio-preparation.js';
 
 export function captureLeaseExpired(session, now = Date.now()) {
   return !session.managed && session.ready && (session.mode !== 'teams' || session.clientReady) && !session.stopping
@@ -19,8 +20,9 @@ export function captureLeaseExpired(session, now = Date.now()) {
 
 /** One local capture owner. Audio can only be submitted using the per-session token. */
 export class MicrophoneService {
-  constructor({ meetingsDir, home = path.dirname(meetingsDir), repoRoot = fileURLToPath(new URL('..', import.meta.url)) }) {
+  constructor({ meetingsDir, home = path.dirname(meetingsDir), repoRoot = fileURLToPath(new URL('..', import.meta.url)), preparation }) {
     this.config = { meetingsDir, home, repoRoot };
+    this.preparation=preparation || new AudioPreparation(this.config);
     this.current = null;
   }
 
@@ -29,6 +31,8 @@ export class MicrophoneService {
     if (!['microphone', 'teams'].includes(mode)) throw new Error('不支援的收音模式');
     if (mode === 'teams' && (!Number.isInteger(input) || !Number.isInteger(output))) throw new Error('請選擇 Teams 播放裝置與自己的麥克風');
     if (mode === 'teams' && input === output) throw new Error('自己的輸入與會議播放裝置不能是同一路 loopback');
+    if (this.current) throw new Error('已有本機收音工作，請先結束');
+    await this.preparation.ensureReady(spokenLanguage);
     if (this.current) throw new Error('已有本機收音工作，請先結束');
     const { meetingsDir, home, repoRoot } = this.config;
     const id = meetingId || newMeetingId(mode === 'teams' ? 'teams-audio' : 'local-microphone') + '-' + randomUUID().slice(0, 6);

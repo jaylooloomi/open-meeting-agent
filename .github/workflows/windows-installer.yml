@@ -25,6 +25,8 @@ jobs:
           "ISCC_PATH=$compiler\ISCC.exe" | Out-File $env:GITHUB_ENV -Append
       - run: npm run build:windows
       - run: node --test test/unit/windows-installer.test.js
+      - name: Verify first-use audio preparation and retry
+        run: node --test --test-concurrency=1 test/unit/audio-preparation.test.js test/unit/setup-audio.test.js test/qa/audio-setup.test.js
       - run: node scripts/test-windows-installer.js
       - uses: actions/upload-artifact@v4
         with:

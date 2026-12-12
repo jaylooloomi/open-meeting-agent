@@ -799,10 +799,10 @@ async function cmdJoin(ctx, pos, flags) {
     }
     // Repair only when needed; the installer prepares this environment by default.
     const { audioReady } = await import('./setup-audio.js');
-    if (!await (ctx.audioReady || audioReady)(config)) {
+    if (!await (ctx.audioReady || audioReady)(config,{language:languagePreferences.asrLanguage || 'zh'})) {
       out('正在自動準備 Teams 收音環境（首次需要下載）…');
       const { setupAudio } = await import('./setup-audio.js');
-      await setupAudio(config,{log:out});
+      await setupAudio(config,{log:out,language:languagePreferences.asrLanguage || 'zh'});
     }
     out('Teams 將開啟專用瀏覽器，自動嘗試入會及啟用字幕；必要時才需登入、裝置授權或主持人放行。平台字幕優先，Paraformer 保留備援。');
   }
@@ -1235,7 +1235,7 @@ export async function main(argv, io = {}) {
       case 'join': return await cmdJoin(ctx, positionals, flags);
       case 'setup-audio': {
         const { setupAudio }=await import('./setup-audio.js');
-        await setupAudio(ctx.config,{log:out});return 0;
+        await setupAudio(ctx.config,{log:out,language:resolveMeetingLanguage(ctx.config).asrLanguage || 'zh'});return 0;
       }
       case 'audio-devices': out(JSON.stringify(await audioDevices(ctx.config),null,2));return 0;
       case 'audio-confirm': {

@@ -11,7 +11,7 @@ openmeeting 的 CLI 負責加入 Google Meet、記錄字幕與錄音；兩種 AI
 
 ```powershell
 git clone https://github.com/jaylooloomi/open-meet-agent.git
-cd i-want-to-duck-meeting
+cd open-meet-agent
 npm install
 npm run setup
 ```
@@ -88,6 +88,12 @@ claude plugin marketplace remove openmeeting-local
 ```
 
 移除 Codex 整合：先確認實際安裝位置，再刪除該根目錄下的 `openmeeting` 技能資料夾。刪除技能不會刪除專案、Google 登入資料或會議記錄。
+
+## Windows 安裝包的首次錄音
+
+Windows 安裝包保留輕量安裝；首次按「開始收音」會自動檢查所選語言的套件及模型，缺少時顯示下載與驗證進度。驗證成功後才要求麥克風權限並建立錄音。準備失敗時可按「重試準備」，已完成的模型會保留；關閉設定不會在下載完成後自動開啟麥克風。電腦聲音收音也會先準備依賴，再列出 Windows 裝置。
+
+首次下載需要網路及足夠空間；完成後使用本機模型離線辨識。升級會保留既有會議、錄音與模型。詳細診斷留在資料目錄 `audio-setup.log`。
 
 ## 自動收音與僅安裝整合
 

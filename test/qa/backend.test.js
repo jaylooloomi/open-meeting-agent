@@ -52,7 +52,10 @@ test('BE-05 traversal unknown IDs and extreme query never read outside meeting r
 });
 test('BE-06 start strips worker-owned filesystem and managed properties',async t=>{
   const app=await api(t);const r=await post(app,'/api/microphone/start',{mode:'teams',input:11,output:22,managed:true,meetingDir:'C:/outside',meetingId:'override'});
-  assert.equal(r.status,200);assert.deepEqual(app.calls.start,[{mode:'teams',input:11,output:22}]);
+  assert.equal(r.status,200);assert.equal(app.calls.start.length,1);
+  const {languagePreferences,...capture}=app.calls.start[0];
+  assert.deepEqual(capture,{mode:'teams',input:11,output:22,spokenLanguage:'zh'});
+  assert.equal(languagePreferences.spokenLanguage,'zh-TW');
   assert.equal((await r.json()).id,'qa-capture');
 });
 test('BE-07 invalid body MIME excessive size and unknown actions recover',async t=>{

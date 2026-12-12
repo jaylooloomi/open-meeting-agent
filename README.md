@@ -93,6 +93,10 @@ Review the draft, adjust its content, then save, copy, or download it. This page
 
 All screenshots show the actual v0.3.14 UI with fictional meetings and speakers. Translations and notes are fixture data; the audio is a synthetic tone. They demonstrate the interface, not a new live-call or speech-recognition validation. Click an image to inspect it at full size.
 
+## First local recording
+
+Before requesting microphone access, the app checks the selected language’s recognition environment. Missing components and models are downloaded automatically with setup progress. Recording starts only after offline validation passes. If preparation fails, no recording is created; use **Retry setup** after restoring the connection or freeing disk space. Completed models are kept for offline reuse.
+
 ## How it works
 
 ```text
@@ -133,7 +137,7 @@ Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questio
 
 ### Rename compatibility
 
-Current Windows release: **v0.3.15** — [release notes](docs/releases/v0.3.15.md).
+Current Windows release: **v0.3.16** — [release notes](docs/releases/v0.3.16.md).
 
 
 `open-meet-agent` was previously named Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The `openmeeting` CLI, skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.

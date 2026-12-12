@@ -29,6 +29,7 @@ UninstallDisplayName=open-meet-agent
 CloseApplications=yes
 RestartApplications=no
 LicenseFile=..\LICENSE
+InfoAfterFile=first-use.txt
 SetupLogging=yes
 
 [Tasks]

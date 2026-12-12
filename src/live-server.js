@@ -545,6 +545,18 @@ export async function startLiveServer({ meetingsDir, port = 8791, microphone = n
         }
         json({ error: '不支援的操作類型' }, 400); return;
       }
+      if (url.pathname === '/api/audio-setup') {
+        const home=path.dirname(meetingsDir),saved=readMeetingPreferences(home);
+        const language=resolveMeetingLanguage({home,captionLang:LANGUAGES[saved.preferences.spokenLanguage].caption,captionLangSource:saved.source}).asrLanguage;
+        // Injected capture adapters own their recognition boundary. The real
+        // MicrophoneService always supplies a preparation controller.
+        if(req.method==='GET'){json({...(microphone.preparation?.snapshot() || {state:'ready',phase:'ready',language}),requestedLanguage:language});return;}
+        if(req.method!=='POST'){json({error:'method_not_allowed'},405);return;}
+        if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){json({error:'audio_setup_forbidden'},403);return;}
+        const input=JSON.parse((await body(req)).toString()||'{}');
+        if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>k!=='retry')||('retry' in input&&typeof input.retry!=='boolean')){json({error:'audio_setup_invalid_request'},400);return;}
+        json({...(microphone.preparation?.start(language,{retry:input.retry===true}) || {state:'ready',phase:'ready',language}),requestedLanguage:language});return;
+      }
       if (req.method === 'POST' && url.pathname.startsWith('/api/microphone/')) {
         if (req.headers.origin !== origin) { res.writeHead(403).end(); return; }
         if (url.pathname === '/api/microphone/start' && req.headers['content-type'] === 'application/json') {

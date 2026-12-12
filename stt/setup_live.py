@@ -1,6 +1,7 @@
 """Download model assets once; recognition itself always uses offline/local files."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -30,8 +31,12 @@ def setup(directory):
         temporary = directory / (name + '.download')
         print(f'Downloading {name}', flush=True)
         with urlopen(url, timeout=120) as response, temporary.open('wb') as output:
+            total = int(response.headers.get('Content-Length', '0'))
+            downloaded = 0
             while block := response.read(1024 * 1024):
                 output.write(block)
+                downloaded += len(block)
+                print(json.dumps({'type': 'setup-progress', 'downloaded': downloaded, 'total': total}), flush=True)
         if hashlib.sha256(temporary.read_bytes()).hexdigest() != checksum:
             temporary.unlink()
             raise RuntimeError(f'Checksum mismatch: {name}')
@@ -41,10 +46,20 @@ def setup(directory):
     print('Local microphone models ready', flush=True)
 
 
+def setup_language(directory, language):
+    if language != 'zh':
+        # Downloads happen only in this explicit setup command; live recognition
+        # remains local_files_only=True and never downloads during recording.
+        from faster_whisper import WhisperModel
+        WhisperModel('large-v3-turbo', device='cpu', compute_type='int8',
+                     cpu_threads=8, download_root=str(directory), local_files_only=False)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--model-dir', default=str(Path(__file__).resolve().parent.parent / 'models'))
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--language', choices=['zh', 'en', 'de', 'ja', 'ko'], default='zh')
     args = parser.parse_args()
     if args.check:
         import av
@@ -53,7 +68,10 @@ if __name__ == '__main__':
         for name, _, checksum in ASSETS:
             if hashlib.sha256((Path(args.model_dir) / name).read_bytes()).hexdigest() != checksum:
                 raise RuntimeError(f'Invalid model asset: {name}')
-        Engine(args.model_dir, 'teams')
+        engine = Engine(args.model_dir, 'teams', args.language)
+        if args.language != 'zh' and engine.asr.model is None:
+            raise RuntimeError('Multilingual model is not ready')
         print('AUDIO_READY=1')
     else:
         setup(args.model_dir)
+        setup_language(args.model_dir, args.language)

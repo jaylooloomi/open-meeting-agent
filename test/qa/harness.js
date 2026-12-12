@@ -12,7 +12,7 @@ export const devices={inputs:[{id:11,name:'QA microphone <script>'}],outputs:[{i
 export const defer=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
 
 // Real HTTP and browser PCM, isolated speech/device boundary. Never claims ASR quality.
-export async function fixture() {
+export async function fixture({preparation}={}) {
   const home=path.join(runRoot,'data-'+randomUUID()),root=path.join(home,'meetings');fs.mkdirSync(root,{recursive:true});
   const calls={start:[],audio:[],stop:[],heartbeat:[]};let current;
   const seed=(id='qa-first',patch={},records=[])=>{
@@ -22,6 +22,7 @@ export async function fixture() {
     return dir;
   };
   const microphone={
+    preparation,
     async start(options){
       calls.start.push(options);if(current)throw new Error('已有本機收音工作');
       const id='qa-capture';seed(id,{source:options.mode || 'microphone'});
@@ -41,7 +42,7 @@ export async function fixture() {
     heartbeat(token){assert.ok(current,'Capture must exist');assert.equal(token,current.token);calls.heartbeat.push(token);return {ok:true};},
   };
   const server=await startLiveServer({meetingsDir:root,port:0,microphone});
-  return {...server,root,home,calls,seed,close:()=>server.shutdown()};
+  return {...server,root,home,calls,seed,setPreparation:value=>{microphone.preparation=value;},close:()=>server.shutdown()};
 }
 export function record(text,speaker='QA speaker',at='2026-01-01T00:00:00.000Z') {
   return {text,speaker,t0:at,t1:at};

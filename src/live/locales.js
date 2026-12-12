@@ -2378,3 +2378,76 @@ Object.assign(window.DuckLocaleCatalog,{
     "미리보기가 만료되었습니다. 다시 미리 보세요."
   ]
 });
+
+Object.assign(window.DuckLocaleCatalog,{
+  "正在檢查語音辨識環境…": [
+    "Checking speech recognition…",
+    "音声認識環境を確認しています…",
+    "음성 인식 환경 확인 중…"
+  ],
+  "正在準備辨識環境…": [
+    "Preparing speech recognition…",
+    "音声認識環境を準備しています…",
+    "음성 인식 환경 준비 중…"
+  ],
+  "正在下載辨識元件…": [
+    "Downloading recognition components…",
+    "音声認識コンポーネントをダウンロードしています…",
+    "인식 구성 요소 다운로드 중…"
+  ],
+  "正在下載辨識模型…": [
+    "Downloading recognition models…",
+    "音声認識モデルをダウンロードしています…",
+    "인식 모델 다운로드 중…"
+  ],
+  "正在驗證辨識模型…": [
+    "Verifying recognition models…",
+    "音声認識モデルを検証しています…",
+    "인식 모델 검증 중…"
+  ],
+  "語音辨識已就緒": [
+    "Speech recognition is ready",
+    "音声認識の準備ができました",
+    "음성 인식 준비 완료"
+  ],
+  "語音辨識準備失敗": [
+    "Speech recognition setup failed",
+    "音声認識の準備に失敗しました",
+    "음성 인식 준비 실패"
+  ],
+  "請確認網路連線與可用空間後重試；錄音尚未開始。": [
+    "Check your connection and free disk space, then retry. Recording has not started.",
+    "接続と空き容量を確認して再試行してください。録音は開始していません。",
+    "연결과 여유 공간을 확인한 후 다시 시도하세요. 녹음은 시작되지 않았습니다."
+  ],
+  "環境已確認，即將開始收音。": [
+    "Environment verified. Starting recording.",
+    "環境を確認しました。録音を開始します。",
+    "환경이 확인되었습니다. 녹음을 시작합니다."
+  ],
+  "首次使用需要下載；已完成的模型會保留，之後可離線使用。": [
+    "First use requires downloads. Completed models are kept for later offline use.",
+    "初回はダウンロードが必要です。完了したモデルは保存され、以降はオフラインで使用できます。",
+    "처음에는 다운로드가 필요합니다. 완료된 모델은 보관되며 이후 오프라인으로 사용할 수 있습니다."
+  ],
+  "已下載 {done} MB／{total} MB": [
+    "Downloaded {done} MB / {total} MB",
+    "{done} MB / {total} MB ダウンロード済み",
+    "{done} MB / {total} MB 다운로드됨"
+  ],
+  "語音辨識準備進度": [
+    "Speech recognition setup progress",
+    "音声認識の準備状況",
+    "음성 인식 준비 진행률"
+  ],
+  "重試準備": [
+    "Retry setup",
+    "準備を再試行",
+    "준비 다시 시도"
+  ],
+  "無法確認準備進度，請重試。": [
+    "Cannot check setup progress. Please retry.",
+    "準備状況を確認できません。再試行してください。",
+    "준비 진행률을 확인할 수 없습니다. 다시 시도하세요."
+  ]
+});

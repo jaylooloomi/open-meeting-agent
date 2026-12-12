@@ -1,0 +1,5 @@
+Speech recognition is prepared automatically before your first local recording.
+
+The app checks the selected meeting language, downloads any missing components and models, and verifies them before opening the microphone. First use requires an internet connection and sufficient free disk space. Setup progress and a retry action are shown in the recording screen. Completed models are kept for later offline use.
+
+Existing meeting records, recordings, models and browser sign-in data are preserved when upgrading.

@@ -11,9 +11,44 @@
   document.addEventListener('ui-language-change',()=>{byId('mic-status').textContent=lastMessage();for(const option of device.options){if(option.value==='')option.textContent=uiText('瀏覽器預設麥克風');else if(option.dataset.fallbackIndex)option.textContent=uiText('麥克風 {count}',{count:option.dataset.fallbackIndex});}byId('capture-description').textContent=uiText(mode.value==='teams'?'錄製電腦播放的所有聲音與自己的麥克風，建議使用耳機。':'錄製這台電腦麥克風收到的聲音。');});
   let stream, context, node, source, analyser, session, upload = Promise.resolve(), queued = 0, sequence = 0, stopping = false, meterFrame, flushResolve, heartbeatTimer;
   let deviceGeneration = 0, teamsReady = false, starting = false;
+  let preparationAttempt=0, preparationStatus;
+  const preparationPhases={checking:'正在檢查語音辨識環境…',runtime:'正在準備辨識環境…',packages:'正在下載辨識元件…',models:'正在下載辨識模型…',verifying:'正在驗證辨識模型…',ready:'語音辨識已就緒'};
+  function showPreparation(job) {
+    preparationStatus=job;
+    const panel=byId('audio-setup-status');panel.hidden=false;
+    panel.dataset.state=job.state;panel.setAttribute('aria-busy',String(['checking','preparing'].includes(job.state)));
+    byId('audio-setup-title').textContent=uiText(job.state==='failed'?'語音辨識準備失敗':preparationPhases[job.phase]||preparationPhases.checking);
+    byId('audio-setup-detail').textContent=uiText(job.state==='failed'?'請確認網路連線與可用空間後重試；錄音尚未開始。':job.state==='ready'?'環境已確認，即將開始收音。':'首次使用需要下載；已完成的模型會保留，之後可離線使用。');
+    const progress=byId('audio-setup-progress');
+    progress.hidden=job.state==='failed';
+    if(job.state==='ready'){progress.max=100;progress.value=100;}
+    else if(job.download?.total){progress.max=job.download.total;progress.value=job.download.bytes;byId('audio-setup-detail').textContent=uiText('已下載 {done} MB／{total} MB',{done:(job.download.bytes/1048576).toFixed(1),total:(job.download.total/1048576).toFixed(1)});}
+    else progress.removeAttribute('value');
+    byId('audio-setup-retry').hidden=job.state!=='failed';
+  }
+  document.addEventListener('ui-language-change',()=>{if(preparationStatus)showPreparation(preparationStatus);});
+  async function prepareRecognition(attempt) {
+    let job=await post('/api/audio-setup',{retry:true},{signal:AbortSignal.timeout(15000)});
+    for(;;){
+      if(attempt!==preparationAttempt)throw Object.assign(new Error('cancelled'),{preparationCancelled:true});
+      showPreparation(job);
+      if(job.state==='failed')throw new Error(uiText('請確認網路連線與可用空間後重試；錄音尚未開始。'));
+      if(job.state==='ready'){
+        const confirmed=await post('/api/audio-setup',{},{signal:AbortSignal.timeout(15000)});
+        if(confirmed.state==='ready'&&(!confirmed.requestedLanguage||confirmed.language===confirmed.requestedLanguage))return;
+        job=confirmed;continue;
+      }
+      await new Promise(resolve=>setTimeout(resolve,400));
+      const response=await fetch('/api/audio-setup',{signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error(uiText('無法確認準備進度，請重試。'));
+      job=await response.json();
+    }
+  }
+  byId('audio-setup-retry').addEventListener('click',()=>{if(mode.value==='teams'&&!teamsReady)void devices();else start.click();});
+  byId('cancel-record').addEventListener('click',()=>{preparationAttempt++;});
   function updateStart() { start.disabled = starting || !!session || stopping || (mode.value === 'teams' && !teamsReady); }
-  async function post(url, body) {
-    const response = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+  async function post(url, body, options={}) {
+    const response = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body), ...options });
     const data = await response.json(); if (!response.ok) throw new Error(data.error || uiText('操作失敗')); return data;
   }
   async function devices() {
@@ -23,6 +58,8 @@
     else if (!starting && !session) message(()=>(uiText('尚未收音；按開始後會要求麥克風權限。')));
     try {
       if (mode.value === 'teams') {
+        await prepareRecognition(++preparationAttempt);
+        if(!current())return;
         message(()=>(uiText('正在讀取 Windows 播放裝置與麥克風…')));
         const response = await fetch('/api/audio-devices'); const data = await response.json();
         if (!current()) return;
@@ -42,7 +79,13 @@
       if (!current()) return;
       device.replaceChildren(new Option(uiText('瀏覽器預設麥克風'), ''), ...inputs.filter((d) => d.deviceId && d.deviceId !== 'default').map((d, i) => {const option=new Option(d.label || uiText('麥克風 {count}',{count:i+1}),d.deviceId);if(!d.label)option.dataset.fallbackIndex=String(i+1);return option;}));
       if ([...device.options].some((o) => o.value === selected)) device.value = selected;
-    } catch (error) { if (current()) message(()=>(uiText('無法列出麥克風：') + error.message)); }
+    } catch (error) {
+      if(error.preparationCancelled)return;
+      if(current()){
+        if(preparationStatus?.state!=='ready')showPreparation({state:'failed',phase:'checking'});
+        message(()=>(uiText('無法列出麥克風：') + error.message));
+      }
+    }
     finally { if (current()) updateStart(); }
   }
   function meter() {
@@ -104,7 +147,10 @@
   start.addEventListener('click', async () => {
     if (start.disabled || starting || session || stopping) return;
     starting = true; start.disabled = true; device.disabled = true; mode.disabled = true; byId('teams-input').disabled = true; byId('teams-output').disabled = true; stopping = false; sequence = 0; queued = 0; upload = Promise.resolve();
+    const attempt=++preparationAttempt;
     try {
+      await prepareRecognition(attempt);
+      if(attempt!==preparationAttempt)return;
       if (mode.value === 'teams') {
         if (!byId('teams-input').value || !byId('teams-output').value) throw new Error(uiText('尚未選擇 Windows 播放裝置與麥克風'));
         message(()=>(uiText('正在載入本機模型並開啟 Windows 雙路收音…')));
@@ -132,9 +178,15 @@
       stop.disabled = false; message(()=>(uiText('● 正在本機收音 · 依聲音區分講者 A、B · 請告知與會者正在記錄')+' · '+actual.label));
       stream.getTracks().forEach((track) => track.addEventListener('ended', () => finish(uiText('麥克風已中斷，正在收尾。'))));
     } catch (error) {
+      if(error.preparationCancelled)return;
+      if(!session&&preparationStatus?.state!=='ready')showPreparation({state:'failed',phase:'checking'});
       message(()=>(uiText('無法開始收音：') + error.message));
       if (session) await finish(uiText('無法開始收音：') + error.message); else { await release(); device.disabled = false; mode.disabled = false; byId('teams-input').disabled = false; byId('teams-output').disabled = false; }
-    } finally { starting = false; updateStart(); }
+    } finally {
+      starting = false;
+      if(!session){device.disabled=false;mode.disabled=false;byId('teams-input').disabled=false;byId('teams-output').disabled=false;}
+      updateStart();
+    }
   });
   stop.addEventListener('click', () => finish());
   document.addEventListener('record-stop',({detail})=>{if(session?.id === detail.id) void finish();});
@@ -150,12 +202,14 @@
   device.addEventListener('change',()=>rememberDevice(device.value));
   byId('mic-refresh').addEventListener('click', devices);
   mode.addEventListener('change', () => {
+    preparationAttempt++;
     byId('teams-devices').hidden = mode.value !== 'teams';
     device.closest('label').hidden = mode.value === 'teams';
     byId('capture-description').textContent = mode.value === 'teams' ? uiText('錄製電腦播放的所有聲音與自己的麥克風，建議使用耳機。') : uiText('錄製這台電腦麥克風收到的聲音。');
     devices();
   });
   addEventListener('pagehide', () => {
+    preparationAttempt++;
     stream?.getTracks().forEach((track) => track.stop());
     if (session) navigator.sendBeacon('/api/microphone/stop', new Blob([JSON.stringify({ token:session.token })], { type:'application/json' }));
   });
