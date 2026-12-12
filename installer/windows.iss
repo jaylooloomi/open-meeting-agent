@@ -15,6 +15,7 @@ AppPublisher=Arthur Wang
 AppPublisherURL=https://github.com/jaylooloomi/open-meet-agent
 DefaultDirName={localappdata}\Programs\DuckMeeting
 DefaultGroupName=open-meet-agent
+UsePreviousGroup=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -44,6 +45,15 @@ Name: "{autodesktop}\open-meet-agent"; Filename: "{sys}\wscript.exe"; Parameters
 Name: "{group}\Check for updates"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"" update"; WorkingDir: "{app}"
 Name: "{group}\Prepare speech recognition"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"" audio"; WorkingDir: "{app}"
 Name: "{group}\Uninstall open-meet-agent"; Filename: "{uninstallexe}"
+
+; Remove only known obsolete product shortcuts; keep data and custom files.
+[InstallDelete]
+Type: files; Name: "{autodesktop}\Duck Meeting.lnk"
+Type: files; Name: "{userprograms}\Duck Meeting\Duck Meeting.lnk"
+Type: files; Name: "{userprograms}\Duck Meeting\Check for updates.lnk"
+Type: files; Name: "{userprograms}\Duck Meeting\Prepare speech recognition.lnk"
+Type: files; Name: "{userprograms}\Duck Meeting\Uninstall Duck Meeting.lnk"
+Type: dirifempty; Name: "{userprograms}\Duck Meeting"
 
 [UninstallDelete]
 Type: files; Name: "{app}\installation.json"
