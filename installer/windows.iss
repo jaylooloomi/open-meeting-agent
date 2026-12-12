@@ -9,22 +9,22 @@
 #endif
 [Setup]
 AppId={{47E58D5A-13C9-41D9-B74B-52D4DD83FEE4}
-AppName=Duck Meeting
+AppName=open-meet-agent
 AppVersion={#AppVersion}
 AppPublisher=Arthur Wang
-AppPublisherURL=https://github.com/jaylooloomi/i-want-to-duck-meeting
+AppPublisherURL=https://github.com/jaylooloomi/open-meet-agent
 DefaultDirName={localappdata}\Programs\DuckMeeting
-DefaultGroupName=Duck Meeting
+DefaultGroupName=open-meet-agent
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir={#OutputDir}
-OutputBaseFilename=DuckMeeting-{#AppVersion}-Setup-x64
+OutputBaseFilename=OpenMeetAgent-{#AppVersion}-Setup-x64
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-UninstallDisplayName=Duck Meeting
+UninstallDisplayName=open-meet-agent
 CloseApplications=yes
 RestartApplications=no
 LicenseFile=..\LICENSE
@@ -39,11 +39,11 @@ Name: "desktopicon"; Description: "Create desktop shortcut"; Flags: checkedonce
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Duck Meeting"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"""; WorkingDir: "{app}"
-Name: "{autodesktop}\Duck Meeting"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"""; Tasks: desktopicon; WorkingDir: "{app}"
+Name: "{group}\open-meet-agent"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"""; WorkingDir: "{app}"
+Name: "{autodesktop}\open-meet-agent"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"""; Tasks: desktopicon; WorkingDir: "{app}"
 Name: "{group}\Check for updates"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"" update"; WorkingDir: "{app}"
 Name: "{group}\Prepare speech recognition"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\installer\launch.vbs"" audio"; WorkingDir: "{app}"
-Name: "{group}\Uninstall Duck Meeting"; Filename: "{uninstallexe}"
+Name: "{group}\Uninstall open-meet-agent"; Filename: "{uninstallexe}"
 
 [UninstallDelete]
 Type: files; Name: "{app}\installation.json"
@@ -89,7 +89,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if (CurUninstallStep = usPostUninstall) and (not UninstallSilent) then begin
     if MsgBox('Application removed. Keep recordings, meeting notes, models and browser sign-in data? Choose Yes to keep (recommended).', mbConfirmation, MB_YESNO or MB_DEFBUTTON1) = IDNO then begin
-      if MsgBox('Permanently delete all Duck Meeting data in your local app data folder?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
+      if MsgBox('Permanently delete all open-meet-agent data in your local app data folder?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
         DelTree(ExpandConstant('{localappdata}\DuckMeeting\data'), True, True, True);
     end;
   end;

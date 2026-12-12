@@ -10,7 +10,7 @@ openmeeting 的 CLI 負責加入 Google Meet、記錄字幕與錄音；兩種 AI
 - GitHub 儲存庫目前公開，可直接下載；若使用私有 fork，下載者需有該儲存庫的讀取權限。
 
 ```powershell
-git clone https://github.com/jaylooloomi/i-want-to-duck-meeting.git
+git clone https://github.com/jaylooloomi/open-meet-agent.git
 cd i-want-to-duck-meeting
 npm install
 npm run setup

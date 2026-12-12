@@ -28,7 +28,7 @@ jobs:
       - run: node scripts/test-windows-installer.js
       - uses: actions/upload-artifact@v4
         with:
-          name: DuckMeeting-Windows-x64
+          name: OpenMeetAgent-Windows-x64
           path: |
             dist/*Setup-x64.exe
             dist/SHA256SUMS.txt

@@ -1,4 +1,4 @@
-/* Duck Meeting — Emerald workspace. State and content remain driven by the local API. */
+/* open-meet-agent — Emerald workspace. State and content remain driven by the local API. */
 :root{font-family:Roboto,"Noto Sans TC","Segoe UI",sans-serif;color:#152841;background:#fafcfd}
 body{height:100vh;overflow:hidden;background:#fbfcfd;font-size:13px}
 button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #008572;outline-offset:3px}
@@ -812,3 +812,6 @@ dialog>h2,dialog>form>h2,.task-board-heading h2{padding-right:44px}
 /* Connection failures remain visible outside the intentionally hidden sidebar footer. */
 main>#connection:not([hidden]){flex-shrink:0;margin:0 0 10px;padding:10px 12px;border:1px solid #b87c37;border-radius:8px;background:#fff3db;color:#76440a;font-size:13px;line-height:20px;max-width:none}
 :root[data-theme=dark] main>#connection:not([hidden]){background:#362a19;border-color:#916a36;color:#ffe0a8}
+
+/* Canonical name fits the sidebar without hiding the version. */
+.sidebar-brand .brand{grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:center}.sidebar-brand .duck-logo{grid-column:1;grid-row:1/3;width:32px;height:32px}.sidebar-brand .brand-title{grid-column:2;grid-row:1;font-size:16px;line-height:22px;white-space:nowrap}.sidebar-brand .brand-version{grid-column:2;grid-row:2;line-height:14px}

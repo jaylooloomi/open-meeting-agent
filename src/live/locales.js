@@ -1498,10 +1498,10 @@ window.DuckLocaleCatalog={
     "表示言語",
     "인터페이스 언어"
   ],
-  "i-want-to-duck-meeting · 即時逐字稿": [
-    "i-want-to-duck-meeting · Live transcript",
-    "i-want-to-duck-meeting · リアルタイム文字起こし",
-    "i-want-to-duck-meeting · 실시간 대화록"
+  "open-meet-agent · 即時逐字稿": [
+    "open-meet-agent · Live transcript",
+    "open-meet-agent · リアルタイム文字起こし",
+    "open-meet-agent · 실시간 대화록"
   ],
   "回報問題或功能建議（附截圖與回報教學）": [
     "Report a problem or suggest a feature (with screenshot guide)",

@@ -1,4 +1,4 @@
-# Duck Meeting Banner 素材
+# open-meet-agent Banner 素材
 
 使用內建 image_gen 生成，淺色／深色各 3 張 PNG，無文字與按鈕。完整提示詞見 `prompts.json`；尺寸、檔案大小與 SHA-256 見 `manifest.json`。原始素材維持生成比例，不拉伸改圖；由 CSS 等比例縮放並裁切裝飾區。
 
