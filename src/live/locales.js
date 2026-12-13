@@ -1,5 +1,10 @@
 /* UI-only catalog. Meeting content is never localized here. */
 window.DuckLocaleCatalog={
+ "連線狀態":["Connection status", "接続状況", "연결 상태"],
+ "語音辨識狀態":["Speech recognition status", "音声認識の状態", "음성 인식 상태"],
+ "瀏覽器預設麥克風":["Browser default microphone", "ブラウザーの既定マイク", "브라우저 기본 마이크"],
+ "事項與會議":["Item and meeting", "項目と会議", "항목 및 회의"],
+ "期限":["Due date", "期限", "기한"],
  "整理模板":["Note template", "記録テンプレート", "정리 템플릿"],
  "通用紀錄":["General notes", "一般記録", "일반 기록"],
  "專案週會":["Project review", "プロジェクト週次", "프로젝트 주간"],

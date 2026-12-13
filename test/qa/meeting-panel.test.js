@@ -69,7 +69,8 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844}])test(`PAN
   const expandedButton=await page.getByRole('button',{name:'收合 meeting AI 面板',exact:true}).boundingBox();
   assert.equal(expandedButton.y,moved.y);
   // Near the left edge, expansion shifts right only enough to fit the panel.
-  const panel=await page.locator('aside[aria-label="meeting AI 控制面板"]').boundingBox();
+  const panelRegion=page.getByRole('complementary',{name:'meeting AI 控制面板',exact:true});
+  const panel=await panelRegion.boundingBox();
   assert.equal(panel.x,8);
   await page.getByRole('button',{name:'收合 meeting AI 面板',exact:true}).click();
   const remembered=await button.boundingBox();
@@ -80,12 +81,12 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844}])test(`PAN
   await page.mouse.move(viewport.width-1,viewport.height-1,{steps:16});
   await page.mouse.up();
   await page.setViewportSize({width:320,height:480});
-  await page.waitForFunction(()=>document.querySelector('aside[aria-label="meeting AI 控制面板"]').getBoundingClientRect().right<=innerWidth-8);
+  await page.waitForFunction(element=>element.getBoundingClientRect().right<=innerWidth-8,await panelRegion.elementHandle());
   const clamped=await button.boundingBox();
   assert.ok(clamped.x>=8 && clamped.y>=8);
   assert.ok(clamped.x+clamped.width<=312 && clamped.y+clamped.height<=472);
   await button.click();
-  const fitted=await page.locator('aside[aria-label="meeting AI 控制面板"]').boundingBox();
+  const fitted=await panelRegion.boundingBox();
   assert.ok(fitted.x>=8 && fitted.y>=8);
   assert.ok(fitted.x+fitted.width<=312 && fitted.y+fitted.height<=472);
   const fittedButton=await page.getByRole('button',{name:'收合 meeting AI 面板',exact:true}).boundingBox();

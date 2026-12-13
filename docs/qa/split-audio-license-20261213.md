@@ -39,3 +39,7 @@ These tests were retained. They are not counted as passed, disabled or weakened.
 ## Limits
 
 No external meeting was joined, no physical microphone was opened and no installed application/data directory was replaced. The skipped hardware/model/video tests are not evidence of successful physical device capture. Antigravity-driven real meetings and real participant acceptance tests remain unverified. No installer or GitHub Release is produced by this integration; previously published releases are unchanged.
+
+## Follow-up
+
+The three historical QA self-check failures above were subsequently repaired without deleting or relaxing their checks. See [the QA integrity repair report](integrity-repair-20261213.md) for provenance, semantic locator changes and negative-control validation.

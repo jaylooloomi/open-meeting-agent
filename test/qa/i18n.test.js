@@ -10,6 +10,12 @@ const copy={
  ja:{html:'ja',language:'表示言語',create:'＋ 新規録音',search:'会議を検索',settings:'設定',dialog:'ワークスペース設定',done:'完了',theme:'ダークモード',archive:'アーカイブ',active:'進行中・完了',status:'記録中'},
  ko:{html:'ko',language:'인터페이스 언어',create:'＋ 새 녹음',search:'회의 검색',settings:'설정',dialog:'작업 공간 설정',done:'완료',theme:'다크 모드',archive:'보관함',active:'진행 중 및 완료',status:'기록 중'}
 };
+const statusNames={
+ 'zh-TW':['連線狀態','語音辨識狀態'],
+ en:['Connection status','Speech recognition status'],
+ ja:['接続状況','音声認識の状態'],
+ ko:['연결 상태','음성 인식 상태'],
+};
 for(const language of Object.keys(copy))for(const width of [1280,390])test(`I18N UI content privacy theme navigation persistence ${language} ${width}`,{timeout:30000},t=>browserCase(t,async({page,app,dir})=>{
  const text='會議紀錄 設定 已封存 <script>alert(1357)</script> 日本語 한국어';
  app.seed('language-main',{title:'設定',state:'in_call',startedAt:'2026-10-30T01:00:00Z'},[record(text,'摘要')]);app.seed('language-archive',{title:'歷史假資料',state:'archived'});
@@ -18,6 +24,7 @@ for(const language of Object.keys(copy))for(const width of [1280,390])test(`I18N
  await page.getByRole('combobox',{name:'介面語言',exact:true}).selectOption(language);
  const c=copy[language];await page.getByRole('button',{name:c.create,exact:true}).waitFor();
  assert.equal(await page.getByRole('document').getAttribute('lang'),c.html);
+ for(const name of statusNames[language])assert.equal(await page.getByRole('status',{name,exact:true,includeHidden:true}).count(),1);
  const expectedDate=new Date('2026-10-30T01:00:00Z').toLocaleDateString(language,{year:'numeric',month:'2-digit',day:'2-digit'});await page.getByRole('button',{name:/設定/}).filter({has:page.getByText(expectedDate,{exact:true})}).waitFor();
  await page.getByRole('region',{name:language==='en'?'Current meeting':language==='ja'?'現在の会議':language==='ko'?'현재 회의':'目前會議',exact:true}).getByText(c.status,{exact:true}).waitFor();
  await page.getByRole('heading',{name:'設定',exact:true,level:1}).waitFor();await page.getByText(text,{exact:true}).waitFor();
@@ -49,15 +56,24 @@ test('I18N storage denial still allows in-place changes',{timeout:15000},t=>brow
 
 
 test('I18N switching during microphone capture preserves the session and audio upload',{timeout:20000},t=>browserCase(t,async({page,app,ui})=>{
+ await page.addInitScript(()=>{
+  const capture=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getUserMedia=async constraints=>{
+   const stream=await capture(constraints);
+   globalThis.qaActualMicrophoneLabel=stream.getAudioTracks()[0].label;
+   return stream;
+  };
+ });
  await ui.open(app);await ui.capture();await ui.start.click();await page.getByRole('button',{name:'結束記錄',exact:true}).waitFor();
+ const deviceLabel=await page.evaluate(()=>globalThis.qaActualMicrophoneLabel);assert.ok(deviceLabel);
  const uploaded=page.waitForResponse(response=>response.url().endsWith('/api/microphone/audio')&&response.status()===200);
- await page.getByRole('combobox',{name:'介面語言',exact:true}).selectOption('en');await uploaded;await page.getByText('● Local recording · Speakers A/B · Inform participants you are recording',{exact:true}).waitFor();
+ await page.getByRole('combobox',{name:'介面語言',exact:true}).selectOption('en');await uploaded;await page.getByText('● Local recording · Speakers A/B · Inform participants you are recording · '+deviceLabel,{exact:true}).waitFor();
  assert.equal(app.calls.start.length,1);assert.equal(app.calls.stop.length,0);assert.ok(app.calls.audio.length>0);
  const stopped=page.waitForResponse(response=>response.url().endsWith('/api/microphone/stop')&&response.status()===200);await page.getByRole('button',{name:'Stop recording',exact:true}).click();await stopped;await page.getByRole('region',{name:'Current meeting',exact:true}).getByText('Completed',{exact:true}).waitFor();assert.equal(app.calls.stop.length,1);
 }));
 
 test('I18N complete authored markup catalog',{timeout:20000},t=>browserCase(t,async({page,app})=>{
- await page.route('**/app.js*',route=>route.fulfill({body:''}));await page.route('**/workspace.js*',route=>route.fulfill({body:''}));await page.route('**/microphone.js',route=>route.fulfill({body:''}));await page.goto(app.url);
+ await page.route('**/app.js*',route=>route.fulfill({body:''}));await page.route('**/workspace.js*',route=>route.fulfill({body:''}));await page.route('**/microphone.js*',route=>route.fulfill({body:''}));await page.goto(app.url);
  await page.getByRole('combobox',{name:'介面語言',exact:true}).selectOption('en');
  const unlocalized=await page.evaluate(()=>{const out=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement.closest('script,style,[data-locale-native],[data-meeting-content]')&&/[\u3400-\u9fff]/.test(n.nodeValue))out.push(n.nodeValue.trim());}return out;});assert.deepEqual(unlocalized,[]);
  const complete=await page.evaluate(()=>Object.entries(window.DuckLocaleCatalog).every(([key,values])=>key&&values.length===3&&values.every(value=>typeof value==='string'&&value.trim())));assert.equal(complete,true);

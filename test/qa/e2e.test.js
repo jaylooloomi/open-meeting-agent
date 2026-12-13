@@ -31,8 +31,9 @@ spec(test,'E2E-03 deleting the last meeting removes private content from the vie
   app.seed('qa-first',{},[record('DELETED_PRIVATE_TEXT')]);await ui.open(app);await ui.text('DELETED_PRIVATE_TEXT');
   fs.rmSync(path.join(app.root,'qa-first'),{recursive:true,force:true});await ui.text('尚無會議');
   assert.equal(await ui.transcript.getByText('DELETED_PRIVATE_TEXT',{exact:true}).count(),0);
-  assert.equal(await page.locator('#asr-fallback-warning').isVisible(),false);
-  assert.equal(await page.locator('#asr-fallback-warning').textContent(),'');
+  const recognitionStatus=page.getByRole('status',{name:'語音辨識狀態',exact:true,includeHidden:true});
+  assert.equal(await recognitionStatus.isVisible(),false);
+  assert.equal(await recognitionStatus.textContent(),'');
   await ui.text('尚無會議記錄可供整理。');
   // Polling must continue after the last record disappears.
   app.seed('qa-next',{},[record('NEXT_MEETING_TEXT')]);
@@ -42,10 +43,10 @@ spec(test,'E2E-03 deleting the last meeting removes private content from the vie
 spec(test,'E2E-03 confirm delete button removes the last finished meeting',async({page,app,ui})=>{
   app.seed('qa-delete-button',{state:'done'},[record('BUTTON_DELETE_TEXT')]);
   await ui.open(app);await ui.text('BUTTON_DELETE_TEXT');
-  const card=page.locator('.meeting-card').filter({hasText:'qa-delete-button'});
-  await card.hover();
-  await card.getByRole('button',{name:'刪除',exact:true}).click();
-  await card.getByRole('button',{name:'確定刪除？',exact:true}).click();
+  const sidebar=page.getByRole('complementary',{name:'歷史會議清單',exact:true});
+  await sidebar.getByRole('button',{name:/qa-delete-button/}).hover();
+  await sidebar.getByRole('button',{name:'刪除',exact:true}).click();
+  await sidebar.getByRole('button',{name:'確定刪除？',exact:true}).click();
   await ui.text('尚無會議');
   assert.equal(fs.existsSync(path.join(app.root,'qa-delete-button')),false);
   assert.equal(await ui.transcript.getByText('BUTTON_DELETE_TEXT',{exact:true}).count(),0);
@@ -56,7 +57,7 @@ for(const code of [400,401,403,500])spec(test,`E2E-04 poll HTTP ${code} visible 
   await page.route('**/api/meetings',route=>fault?route.fulfill({status:code,json:{error:'QA injected'}}):route.continue());
   await ui.open(app);await ui.text('連線中斷 · 正在重試');await ui.text('畫面可能不是最新資料');
   fault=false;await ui.text('RECOVERED_AFTER_HTTP_ERROR');
-  assert.equal(await page.locator('#connection').isVisible(),false);
+  assert.equal(await page.getByRole('status',{name:'連線狀態',exact:true,includeHidden:true}).isVisible(),false);
 },{expectedResourceErrors:[{path:'/api/meetings',status:code}]});
 spec(test,'E2E-05 unknown deep link cannot silently display latest under a stale URL',async({page,app,ui})=>{
   app.seed('qa-first',{},[record('UNRELATED_LATEST')]);await ui.open(app,'?id=missing');
@@ -103,7 +104,7 @@ spec(test,'E2E-10 stop failure retains the session and permits a safe retry',asy
   await ui.open(app,'?source=teams');await page.getByRole('option',{name:'QA headphones',exact:true}).waitFor({state:'attached'});
   await ui.capture();await ui.start.click();await ui.text('● Teams 雙路收音中 · 自己：講者 A · 遠端：講者 B 起 · 全部留在本機');
   await ui.stop.click();await ui.text('收音已停止；收尾失敗：QA stop failed');
-  assert.equal(await page.locator('#mic-start').isDisabled(),true);
+  assert.equal(await page.getByRole('button',{name:'開始收音',exact:true,includeHidden:true}).isDisabled(),true);
   assert.equal(await ui.stop.isEnabled(),true);assert.equal(app.calls.start.length,1);
   fault=false;await ui.stop.click();await ui.text('記錄已保存');assert.equal(app.calls.stop.length,1);
   assert.equal(app.calls.start.length,1);
