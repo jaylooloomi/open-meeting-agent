@@ -1,17 +1,37 @@
-MIT License
+Open Meeting Agent Community License 1.0
 
-Copyright (c) 2026 Arthur Wang (https://github.com/jaylooloomi/open-meeting-agent)
+Copyright (c) 2026 Arthur Wang
+Source: https://github.com/jaylooloomi/open-meeting-agent
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope and permission
+This license applies to the original material controlled by the copyright holder
+in revisions distributed with this license. Permission is granted, free of charge,
+to use, copy, modify, merge and distribute that material, including modified copies,
+subject to the following conditions. Third-party material, dependencies and models
+remain governed by their own licenses.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Attribution
+All copies or substantial portions must retain the copyright notice, source URL
+and this license. Modified distributions must preserve these notices.
 
+3. Commercial-use notice
+Before first using the Software in an externally offered paid service, reselling
+the Software, or integrating it into a commercial product distributed to others,
+you must notify the author through the project's GitHub Issues or the contact
+method published on https://github.com/jaylooloomi. Include your organization or
+project name, a brief description of the use, and a contact method. Notification
+is required; approval or a reply is not required, and this license imposes no fee.
+Personal use and use solely within your own organization do not require notice.
+Recipients of distributed copies must also comply with this license.
+
+4. Earlier versions
+Previously published releases through v0.3.17, and other copies already received
+under MIT, retain their MIT permissions. This license does not revoke or replace
+those permissions.
+The earlier MIT text is preserved in LICENSE-MIT-LEGACY for those copies only.
+This is a custom license, not the standard MIT license; no OSI approval is claimed.
+
+5. Disclaimer
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE

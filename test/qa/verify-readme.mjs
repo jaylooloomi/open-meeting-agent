@@ -8,7 +8,7 @@ const root=path.resolve('.'),proof=path.join(root,'test/.tmp/readme-proof');fs.m
 const sources=['README.md','README.zh-TW.md','README.en.md'];
 for(const file of sources){
   const md=fs.readFileSync(file,'utf8');
-  if(file!=='README.en.md') for(const alt of ['MIT license','Latest GitHub release','Windows 10/11 x64','Codex, Claude Code and Antigravity','Interface languages: 繁體中文, English, 日本語, 한국어','Windows installer workflow']) {
+  if(file!=='README.en.md') for(const alt of ['Community license','Latest GitHub release','Windows 10/11 x64','Codex, Claude Code and Antigravity','Interface languages: 繁體中文, English, 日本語, 한국어','Windows installer workflow']) {
     assert.ok(md.includes(`alt="${alt}"`),`${file} must retain the original badge: ${alt}`);
   }
 
@@ -55,7 +55,7 @@ try{
     await page.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0));
     assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     if(width>=1000&&file!=='README.en.md') {
-      const positions=await page.locator('article p').filter({has:page.locator('img[alt="MIT license"]')}).locator('img').evaluateAll(imgs=>imgs.map(i=>i.getBoundingClientRect().top));
+      const positions=await page.locator('article p').filter({has:page.locator('img[alt="Community license"]')}).locator('img').evaluateAll(imgs=>imgs.map(i=>i.getBoundingClientRect().top));
       assert.equal(positions.length,6);assert.ok(Math.max(...positions)-Math.min(...positions)<=1,'all six badges render on one desktop row');
     }
     for(const image of await page.locator('article img').all()){
