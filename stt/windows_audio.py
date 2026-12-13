@@ -31,14 +31,18 @@ def devices(audio, module):
                 defaultInput=int(api['defaultInputDevice']), defaultOutput=int(default_output))
 
 
-def capture(audio, module, input_id, output_id):
+def capture_lanes(input_id, output_id, listen_only=False):
+    return [('system', output_id)] if listen_only else [('mic', input_id), ('system', output_id)]
+
+
+def capture(audio, module, input_id, output_id, listen_only=False):
     import av
     available = devices(audio, module)
-    if input_id not in [d['id'] for d in available['inputs']]:
+    if not listen_only and input_id not in [d['id'] for d in available['inputs']]:
         raise ValueError('所選麥克風不存在，請更新裝置清單')
     if output_id not in [d['id'] for d in available['outputs']]:
         raise ValueError('所選播放裝置不是 WASAPI loopback，請更新裝置清單')
-    if input_id == output_id:
+    if not listen_only and input_id == output_id:
         raise ValueError('自己的輸入與會議播放裝置不能是同一路 loopback，否則會重複記錄')
     events = queue.Queue(maxsize=1024)
     stop = threading.Event()
@@ -52,7 +56,7 @@ def capture(audio, module, input_id, output_id):
     states = {}
     streams = []
     try:
-        for lane, device_id in [('mic', input_id), ('system', output_id)]:
+        for lane, device_id in capture_lanes(input_id, output_id, listen_only):
             device = audio.get_device_info_by_index(device_id)
             channels = min(int(device['maxInputChannels']), 2)
             rate = int(device['defaultSampleRate'])
@@ -71,7 +75,7 @@ def capture(audio, module, input_id, output_id):
         for stream in streams:
             stream.start_stream()
         emit(type='ready', input=input_id, output=output_id, startedAt=epoch,
-             devices={'mic':next(d for d in available['inputs'] if d['id'] == input_id),
+             devices={'mic':None if listen_only else next(d for d in available['inputs'] if d['id'] == input_id),
                       'system':next(d for d in available['outputs'] if d['id'] == output_id)})
         tick = 0
         def ingest(lane, data):
@@ -142,12 +146,13 @@ def main():
     parser.add_argument('--list', action='store_true')
     parser.add_argument('--input', type=int)
     parser.add_argument('--output', type=int)
+    parser.add_argument('--listen-only', action='store_true')
     args = parser.parse_args()
     with module.PyAudio() as audio:
         if args.list:
             print(json.dumps(devices(audio, module), ensure_ascii=False), flush=True)
         else:
-            capture(audio, module, args.input, args.output)
+            capture(audio, module, args.input, args.output, args.listen_only)
 
 
 if __name__ == '__main__':

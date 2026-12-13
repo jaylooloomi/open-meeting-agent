@@ -52,7 +52,7 @@ const EXIT_ALREADY_RECORDING = 5;
 /** Flags that take a value (`--name X` or `--name=X`). */
 const VALUE_FLAGS = new Set(['name', 'lang', 'timeout-min', 'model', 'threads', 'poll-ms', 'timeout-sec', 'port', 'input', 'output', 'progress', 'stage', 'file']);
 /** Boolean flags. */
-const BOOL_FLAGS = new Set(['foreground', 'help', 'no-open', 'json']);
+const BOOL_FLAGS = new Set(['foreground', 'help', 'no-open', 'json', 'listen-only']);
 
 const STATE_TEXT = {
   starting: '準備啟動機器人…',
@@ -97,7 +97,7 @@ const USAGE = `open-meeting-agent — Google Meet 靜音記錄機器人
 
   preferences get                                  查看 Agent 共用的會議語言預設
 
-  join <連結> [--name 名稱] [--lang 代碼] [--foreground]   加入會議（背景執行），印出 MEETING_ID= / MEETING_DIR=（已有會議在記錄時結束碼 5）
+  join <連結> [--name 名稱] [--lang 代碼] [--foreground] [--listen-only]   加入會議（背景執行），印出 MEETING_ID= / MEETING_DIR=（已有會議在記錄時結束碼 5）
   wait <id|latest> [--timeout-min N]                      等到會議結束（結束碼 0 有逐字稿／2 沒字幕／3 失敗／4 逾時）
   status [id|latest]                                      印出 status.json
   list                                                    列出所有會議（新到舊）
@@ -770,7 +770,8 @@ function findMeeting(ctx, which) {
 
 /** @param {Ctx} ctx @param {string[]} pos @param {Record<string, any>} flags */
 async function cmdJoin(ctx, pos, flags) {
-  const { out, err, config } = ctx;
+  const { out, err } = ctx;
+  const config = {...ctx.config, listenOnly:!!flags['listen-only'] || ctx.config.listenOnly};
   const input = pos.join(' ').trim();
   if (!input) {
     err('用法：openmeeting join <Google Meet 連結> [--name 名稱] [--lang 代碼] [--foreground]');
@@ -829,7 +830,7 @@ async function cmdJoin(ctx, pos, flags) {
   for (let i = 2; fs.existsSync(path.join(config.meetingsDir, id)); i++) id = `${base}-${i}`;
   const dir = createMeetingDir(config.meetingsDir, id);
   writeStatus(dir, {
-    id, languagePreferences, code: parsed.code, url: parsed.url, displayName, pid: null, state: 'starting',
+    id, listenOnly:config.listenOnly, languagePreferences, code: parsed.code, url: parsed.url, displayName, pid: null, state: 'starting',
     startedAt: new Date().toISOString(), joinedAt: null, endedAt: null, endReason: null, error: null, stats: emptyStats(),
       ...(ctx.env.CODEX_THREAD_ID ? {summaryAgentThread:ctx.env.CODEX_THREAD_ID} : {}),
       ...(teamsUrl ? {source:'teams',audioOverrides,teamsBrowserEnabled:!flags['no-open']} : {}),

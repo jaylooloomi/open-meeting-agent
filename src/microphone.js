@@ -26,10 +26,10 @@ export class MicrophoneService {
     this.current = null;
   }
 
-  async start({ mode = 'microphone', input, output, meetingId, meetingDir, managed = false, nativeCaptions = false, spokenLanguage = 'zh', languagePreferences } = {}) {
+  async start({ mode = 'microphone', input, output, meetingId, meetingDir, managed = false, nativeCaptions = false, spokenLanguage = 'zh', languagePreferences, listenOnly = false } = {}) {
     if(!['zh','en','de','ja','ko','unsupported'].includes(spokenLanguage))throw new Error('不支援的辨識語言');
     if (!['microphone', 'teams'].includes(mode)) throw new Error('不支援的收音模式');
-    if (mode === 'teams' && (!Number.isInteger(input) || !Number.isInteger(output))) throw new Error('請選擇 Teams 播放裝置與自己的麥克風');
+    if (mode === 'teams' && ((!listenOnly && !Number.isInteger(input)) || !Number.isInteger(output))) throw new Error('請選擇 Teams 播放裝置與自己的麥克風');
     if (mode === 'teams' && input === output) throw new Error('自己的輸入與會議播放裝置不能是同一路 loopback');
     if (this.current) throw new Error('已有本機收音工作，請先結束');
     await this.preparation.ensureReady(spokenLanguage);
@@ -40,6 +40,7 @@ export class MicrophoneService {
     const startedAt = new Date().toISOString();
     const session = { id, dir, token:randomUUID(), sequence:0, startedAt, audioStart:null, pending:[], stopping:false, ready:false, lastAudio:Date.now(), lastClient:Date.now(), mode, managed, laneFrames:{ mic:0, system:0 }, laneOffsets:{} };
     this.current = session;
+    session.listenOnly = mode === 'teams' && listenOnly;
     const code = mode === 'teams' ? 'Teams 雙路收音' : '本機麥克風';
     const store = new TranscriptStore(dir, { code, startedAt, sourceLabel:spokenLanguage==='zh'?'本機音訊辨識（Paraformer／聲音特徵分群）':'本機音訊辨識（多語 Whisper／聲音特徵分群）' });
     const wav = mode === 'teams' ? new MultiTrackWriter(dir) : new WavWriter(path.join(dir, 'audio.wav'));
@@ -136,6 +137,7 @@ export class MicrophoneService {
     const s = this.current;
     if (!s || s.token !== token || !s.ready || s.stopping) throw new Error('收音工作已結束或不屬於這個分頁');
     if (!['mic','system'].includes(lane) || (s.mode !== 'teams' && lane !== 'mic')) throw new Error('音訊軌道不正確');
+    if (s.listenOnly && lane === 'mic') throw new Error('旁聽模式不接受麥克風音訊');
     if (sequence !== s.sequence) throw new Error('音訊順序不一致，請結束後重新開始');
     if (!buffer.length || buffer.length % 2 || buffer.length > 32000) throw new Error('音訊格式不正確');
     if (s.child.stdin.writableLength > 1024 * 1024) throw new Error('辨識程序忙碌，請停止收音');
@@ -171,7 +173,7 @@ export class MicrophoneService {
 
   async startWindowsCapture(session, input, output) {
     const { home, repoRoot } = this.config;
-    const child = spawn(sttPython({ home }), [path.join(repoRoot, 'stt/windows_audio.py'), '--input', String(input), '--output', String(output)], {
+    const child = spawn(sttPython({ home }), [path.join(repoRoot, 'stt/windows_audio.py'), ...(session.listenOnly ? ['--listen-only'] : ['--input', String(input)]), '--output', String(output)], {
       windowsHide:true, env:{ ...process.env, PYTHONIOENCODING:'utf-8' }, stdio:['pipe', 'pipe', 'pipe'],
     });
     session.capture = child;

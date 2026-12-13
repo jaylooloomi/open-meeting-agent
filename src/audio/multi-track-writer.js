@@ -4,7 +4,8 @@ import { WavWriter, createWavHeader } from './wav-writer.js';
 
 /** Aligned two-lane recording. Appending lanes must not double the duration. */
 export class MultiTrackWriter {
-  constructor(dir) {
+  constructor(dir, {alignSources = false} = {}) {
+    this.alignSources = alignSources;
     this.fd = fs.openSync(path.join(dir, 'audio.wav'), 'w+');
     fs.writeSync(this.fd, createWavHeader());
     this.tracks = { mic:new WavWriter(path.join(dir, 'audio-microphone.wav')), system:new WavWriter(path.join(dir, 'audio-system.wav')) };
@@ -13,7 +14,14 @@ export class MultiTrackWriter {
   }
   write(lane, pcm, offset) {
     if (this.closed || !this.tracks[lane]) throw new Error('錄音軌道已關閉');
-    this.tracks[lane].write(pcm);
+    const track = this.tracks[lane];
+    let gap = this.alignSources ? Math.max(0, offset - Math.round(track.seconds * 16000)) : 0;
+    while (gap > 0) {
+      const frames = Math.min(gap, 16000);
+      track.write(Buffer.alloc(frames * 2));
+      gap -= frames;
+    }
+    track.write(pcm);
     let peak = 0;
     const mixed = Buffer.alloc(pcm.length);
     const position = 44 + offset * 2;
@@ -34,6 +42,14 @@ export class MultiTrackWriter {
   close() {
     if (this.closed) return;
     this.closed = true;
+    if (this.alignSources) for (const track of Object.values(this.tracks)) {
+      let remaining = this.frames - Math.round(track.seconds * 16000);
+      while (remaining > 0) {
+        const frames = Math.min(remaining, 16000);
+        track.write(Buffer.alloc(frames * 2));
+        remaining -= frames;
+      }
+    }
     Object.values(this.tracks).forEach((track) => track.close());
     fs.closeSync(this.fd);
   }

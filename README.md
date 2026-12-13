@@ -3,7 +3,7 @@
 <p align="center"><strong>Record meetings. Let your Agent take notes.</strong><br>
 Paste a meeting link. Follow the conversation. Leave with decisions, action items, and an email draft.</p>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=MIT&amp;color=3b82f6&amp;style=flat" alt="MIT license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20Code&amp;color=487fa8&amp;style=flat" alt="Codex and Claude Code"></a> <a href="#use-cases"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=MIT&amp;color=3b82f6&amp;style=flat" alt="MIT license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Codex, Claude Code and Antigravity"></a> <a href="#use-cases"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
@@ -24,7 +24,7 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
 
 ## Install
 
-**Requires:** Windows 10/11 x64 · Google Chrome · a local Codex or Claude Code installation. Claude Code integration requires the `claude` CLI. The installer prepares the local audio environment; first-time setup needs a network connection.
+**Requires:** Windows 10/11 x64 · Google Chrome · a local Codex, Claude Code, or Antigravity installation. Claude Code integration requires the `claude` CLI. The installer prepares the local audio environment; first-time setup needs a network connection.
 
 **1. Download and install**
 
@@ -36,6 +36,7 @@ Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-age
 | --- | --- | --- |
 | Codex | Codex skill | Start a new chat so the installed `openmeeting` skill is available. |
 | Claude Code | Claude Code plugin | Reload plugins or restart Claude Code. |
+| Antigravity | [Workspace Skill + CLI](docs/antigravity.md) | Install the portable Skill in `.agents/skills`; use a local conversation with terminal access. |
 
 **3. Paste your meeting link**
 
@@ -59,6 +60,8 @@ npm run setup -- --target codex
 See [installation and Agent setup](docs/installation.md) and [verification and removal](docs/installation.md#驗證與移除). Preserve your meeting data when updating or uninstalling.
 
 </details>
+
+The current source also supports [split audio and explicit listen-only mode](docs/participant-audio.md).
 
 ## During the meeting
 
@@ -100,7 +103,7 @@ Before requesting microphone access, the app checks the selected language’s re
 ## How it works
 
 ```text
-You paste a meeting link into Codex / Claude Code
+You paste a meeting link into Codex / Claude Code / Antigravity
     → the skill selects the local CLI workflow
     → a dedicated Chrome window joins and captures meeting data
     → the local workspace displays captions, translations and recordings

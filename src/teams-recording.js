@@ -7,13 +7,14 @@ import { finishPanelReview } from './meeting-panel.js';
 // The worker owns audio plus a dedicated native-caption browser; no assistant heartbeat.
 export async function runTeamsRecording({config,dir,id,url,status},deps={}) {
   const list=deps.list || audioDevices;
-  const selected=selectDevices(await list(config),readAudioSettings(config.home),status.audioOverrides || {});
+  const selected=selectDevices(await list(config),readAudioSettings(config.home),{...status.audioOverrides,listenOnly:config.listenOnly});
   writeStatus(dir,{deviceSelection:selected,recordingUrl:url,
+    deviceMode:config.listenOnly?'listen-only':'participant',audioSources:config.listenOnly?['system']:['system','microphone'],
     connection:status.teamsBrowserEnabled===false?'audio-only':'dedicated-teams-browser',
     teamsBrowser:{state:status.teamsBrowserEnabled===false?'disabled':'starting'},
     nativeCaptions:{state:'waiting',messages:0,revisions:0}});
   const service=deps.service || new MicrophoneService({meetingsDir:config.meetingsDir,home:config.home,repoRoot:config.repoRoot});
-  const {token}=await service.start({mode:'teams',input:selected.input.id,output:selected.output.id,meetingId:id,meetingDir:dir,managed:true,nativeCaptions:true,spokenLanguage:status.languagePreferences?(status.languagePreferences.asrLanguage || 'unsupported'):'zh'});
+  const {token}=await service.start({mode:'teams',listenOnly:config.listenOnly,input:selected.input?.id,output:selected.output.id,meetingId:id,meetingDir:dir,managed:true,nativeCaptions:true,spokenLanguage:status.languagePreferences?(status.languagePreferences.asrLanguage || 'unsupported'):'zh'});
   const session=service.current;
   if (!session) return readStatus(dir); // stopped during model startup
   let browser;

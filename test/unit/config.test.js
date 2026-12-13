@@ -41,6 +41,14 @@ test('trackMirror: off by default, on only for OPENMEETING_TRACK_MIRROR=1', () =
   }
 });
 
+test('listen-only is opt-in and does not change existing playback defaults',()=>{
+  assert.equal(getConfig({}).listenOnly,false);
+  assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:'1'}).listenOnly,true);
+  for(const value of ['0','true','yes',''])assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:value}).listenOnly,false);
+  assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:'1'}).muteAudio,true);
+  assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:'1',OPENMEETING_MUTE:'0'}).muteAudio,false);
+});
+
 test('langCheckMs / noAudioWarnMs come from OPENMEETING_LANG_CHECK_MS / OPENMEETING_NO_AUDIO_WARN_MS', () => {
   const c = getConfig({ OPENMEETING_LANG_CHECK_MS: '1000', OPENMEETING_NO_AUDIO_WARN_MS: '2500' });
   assert.equal(c.langCheckMs, 1000);

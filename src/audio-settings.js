@@ -15,11 +15,11 @@ export function selectDevices(devices, saved = {}, overrides = {}) {
     const matches=entries.filter((d) => d.name === value?.name && d.channels === value?.channels && d.sampleRate === value?.sampleRate);
     return matches.length === 1 ? matches[0] : undefined;
   };
-  const input = overrides.input !== undefined ? devices.inputs.find((d) => d.id === overrides.input && !d.virtual)
+  const input = overrides.listenOnly ? null : overrides.input !== undefined ? devices.inputs.find((d) => d.id === overrides.input && !d.virtual)
     : match(devices.inputs.filter((d) => !d.virtual), saved.input) || devices.inputs.find((d) => d.id === devices.defaultInput && !d.virtual);
   const output = overrides.output !== undefined ? devices.outputs.find((d) => d.id === overrides.output)
     : match(devices.outputs, saved.output) || devices.outputs.find((d) => d.id === devices.defaultOutput);
-  if (!input || !output || input.id === output.id) throw new Error('audio_device_required: 找不到可用的實體麥克風／播放端，請連接裝置或指定 --input 與 --output');
+  if (!output || (!overrides.listenOnly && (!input || input.id === output.id))) throw new Error('audio_device_required: 找不到可用的實體麥克風／播放端，請連接裝置或指定 --input 與 --output');
   return { input, output, selection:'saved-or-windows-default', teamsDeviceDetected:false };
 }
 export function readAudioSettings(home) {

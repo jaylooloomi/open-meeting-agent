@@ -6,6 +6,17 @@ import path from 'node:path';
 import {runTeamsRecording} from '../../src/teams-recording.js';
 import {writeStatus,readStatus} from '../../src/status.js';
 
+test('listen-only worker never selects or requests a microphone',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'om-listener-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const config={home:dir,repoRoot:dir,meetingsDir:dir,maxDurationMs:20,listenOnly:true};let finish,options;
+  const service={current:null,async start(input){options=input;this.current={finished:new Promise(r=>finish=r)};return {token:'test'};},stop(){this.current.stopping=true;writeStatus(dir,{state:'done'});finish();}};
+  const output={id:2,name:'speaker',channels:2,sampleRate:48000};
+  const result=await runTeamsRecording({config,dir,id:'listener',url:'https://teams.live.com/meet/123',status:{teamsBrowserEnabled:false}},
+    {service,list:async()=>({inputs:[],outputs:[output],defaultInput:-1,defaultOutput:2})});
+  assert.equal(options.listenOnly,true);assert.equal(options.input,undefined);assert.equal(options.output,2);
+  assert.equal(result.deviceMode,'listen-only');assert.equal(result.deviceSelection.input,null);
+});
+
 test('managed worker selects devices, owns duration, preserves session identity and releases signal handlers',async(t)=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'openmeeting-teams-worker-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const config={home:dir,repoRoot:dir,meetingsDir:dir,maxDurationMs:20};const id='test-session';

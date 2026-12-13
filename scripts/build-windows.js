@@ -13,7 +13,7 @@ fs.mkdirSync(path.join(payload,'docs','third-party'),{recursive:true});
 for(const file of ['before-you-do-LICENSE.txt','video-recording.md'])fs.copyFileSync(path.join('docs','third-party',file),path.join(payload,'docs','third-party',file));
 for(const file of ['package.json','package-lock.json','LICENSE','README.md','README.zh-TW.md'])fs.copyFileSync(file,path.join(payload,file));
 fs.mkdirSync(path.join(payload,'docs','releases'),{recursive:true});
-for(const file of ['transcript-review.md','meeting-minutes.schema.json',`releases/v${version}.md`]){
+for(const file of ['transcript-review.md','participant-audio.md','antigravity.md','meeting-minutes.schema.json',`releases/v${version}.md`]){
   fs.copyFileSync(path.join('docs',file),path.join(payload,'docs',file));
 }
 fs.mkdirSync(path.join(payload,'node_modules'),{recursive:true});fs.cpSync('node_modules/playwright-core',path.join(payload,'node_modules/playwright-core'),{recursive:true});

@@ -15,6 +15,12 @@ test('new users use the actual Windows default, not an arbitrary USB or virtual 
   const selected=selectDevices(devices);assert.equal(selected.input.id,20);assert.equal(selected.output.id,23);assert.equal(selected.teamsDeviceDetected,false);
   assert.throws(()=>selectDevices(devices,{}, {input:23}));
 });
+
+test('listen-only selects only a playback endpoint even with no microphone connected',()=>{
+  const selected=selectDevices({...devices,inputs:[],defaultInput:-1},{},{listenOnly:true});
+  assert.equal(selected.input,null);assert.equal(selected.output.id,out.id);
+  assert.throws(()=>selectDevices({...devices,inputs:[],outputs:[]},{},{listenOnly:true}),/audio_device_required/);
+});
 test('confirmed devices survive index changes; unplugged or ambiguous devices fall back to defaults',(t)=>{
   const dir=home(t);saveAudioSettings(dir,usb,out);const saved=readAudioSettings(dir);
   const changed={...devices,inputs:[mic,{...usb,id:99}]};assert.equal(selectDevices(changed,saved).input.id,99);

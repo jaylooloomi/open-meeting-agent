@@ -17,11 +17,13 @@ import { dismissModals, ensureCaptions, getCaptionLanguage, leaveCall, prepareIn
 import { classifyInCall, inCallSignal, STATES } from './meet/state.js';
 import { SEL, TEXT, matchAny, serializableSel } from './meet/selectors.js';
 import { installCaptionObserver } from './page/caption-observer.js';
-import { installAudioCapture, installAudioOutputCapture, installTrackMirror } from './page/audio-capture.js';
+import { installAudioCapture, installAudioOutputCapture, installLocalSendCapture, installTrackMirror } from './page/audio-capture.js';
 import { CaptionAssembler } from './captions/assembler.js';
 import { TranscriptStore } from './transcript/store.js';
 import { attachMeetingPanel, finishPanelReview, requestPanelStop } from './meeting-panel.js';
 import { WavWriter } from './audio/wav-writer.js';
+import { MultiTrackWriter } from './audio/multi-track-writer.js';
+import { configureDevicePermissions } from './device-policy.js';
 import { runTranscribe, sttAvailable } from './stt.js';
 
 /** Terminal status states. */
@@ -283,11 +285,15 @@ export async function runSession(opts) {
       L.warn(`caption payload failed: ${err && err.message}`);
     }
   };
-  const onAudio = (/** @type {string} */ b64) => {
+  const onAudio = (b64, lane = 'system') => {
     try {
-      if (wav && typeof b64 === 'string' && b64) {
-        const pcm = Buffer.from(b64, 'base64');
-        wav.write(recordingEnabled ? pcm : Buffer.alloc(pcm.length));
+      const data = typeof b64 === 'string' ? b64 : b64?.data;
+      if (wav && typeof data === 'string' && data) {
+        const pcm = Buffer.from(data, 'base64');
+        if (!config.listenOnly) {
+          if (!Number.isSafeInteger(b64?.offset) || b64.offset < 0) return;
+          wav.write(lane, recordingEnabled ? pcm : Buffer.alloc(pcm.length), b64.offset);
+        } else wav.write(recordingEnabled ? pcm : Buffer.alloc(pcm.length));
       }
     } catch (err) {
       L.warn(`audio write failed: ${err && err.message}`);
@@ -311,7 +317,10 @@ export async function runSession(opts) {
 
   const ensureAudioCapture = async () => {
     if (!page) return;
-    const r = await withTimeout(page.evaluate(installAudioCapture), 20_000, 'installAudioCapture');
+    const epochMs = joinedAtMs || Date.now();
+    const options = config.listenOnly ? {} : {aligned: true, epochMs};
+    const r = await withTimeout(page.evaluate(installAudioCapture, options), 20_000, 'installAudioCapture');
+    if (!config.listenOnly) await withTimeout(page.evaluate(installAudioCapture, {...options, source:'local', scanMs:500}), 20_000, 'installLocalAudioCapture');
     L.info('audio capture installed', r);
   };
   const ensureCaptionObserver = async () => {
@@ -325,8 +334,9 @@ export async function runSession(opts) {
     const have = await withTimeout(page.evaluate(() => ({
       captions: !!(/** @type {any} */ (window).__omCaptionObserver),
       audio: !!(/** @type {any} */ (window).__omAudioCapture),
+      localAudio: !!window.__omLocalAudioCapture,
     })), 5000, 'hook check');
-    if (!have.audio) {
+    if (!have.audio || (!config.listenOnly && !have.localAudio)) {
       L.warn('audio capture missing (page reloaded?); re-installing');
       await ensureAudioCapture();
     }
@@ -513,9 +523,9 @@ export async function runSession(opts) {
       }
 
       // Camera stays off. The user may unmute the microphone after joining.
-      if (snap.camOn && Date.now() - lastDeviceFix >= 5000) {
+      if ((snap.camOn || (config.listenOnly && snap.micOn)) && Date.now() - lastDeviceFix >= 5000) {
         lastDeviceFix = Date.now();
-        for (const [label, on, selectors] of [['camera', snap.camOn, SEL.camOff]]) {
+        for (const [label, on, selectors] of [['microphone', config.listenOnly && snap.micOn, SEL.micOff], ['camera', snap.camOn, SEL.camOff]]) {
           if (!on) continue;
           L.error(`the bot's ${label} is ON in the call; turning it off`);
           await clickElement(page, { selectors }, { log: sub('incall'), label: `turn off ${label}` });
@@ -675,6 +685,7 @@ export async function runSession(opts) {
     // when Meet decodes audio in its own worklet. The optional receiver-track mirror remains a
     // fallback for pages that render neither a WebAudio output nor native media elements.
     await conn.context.addInitScript(installAudioOutputCapture);
+    if (!config.listenOnly) await conn.context.addInitScript(installLocalSendCapture);
     if (config.trackMirror) {
       await conn.context.addInitScript(installTrackMirror);
       L.info('RTCPeerConnection track mirror enabled (OPENMEETING_TRACK_MIRROR=1)');
@@ -682,21 +693,14 @@ export async function runSession(opts) {
     await page.exposeFunction('__omCaptions', onCaptions);
     await page.exposeFunction('__omAudio', onAudio);
     await page.exposeFunction('__omAudioStatus', onAudioStatus);
-    // Browser.setPermission takes Permissions-API names ('microphone'/'camera'; the
-    // 'audioCapture'/'videoCapture' PermissionType names are rejected). The override is reset
-    // when the CDP session detaches, so the session stays open until the meeting is over.
-    // Permit native microphone acquisition before Meet initializes. Blocking it here
-    // leaves Meet in a device-error state even if permission changes after admission.
-    // joinMeeting mutes the microphone before joining; the in-call loop preserves
-    // the user's later microphone choice. Camera access remains blocked.
+    if (!config.listenOnly) {
+      await page.exposeFunction('__omLocalAudio', data => onAudio(data, 'mic'));
+      await page.exposeFunction('__omLocalAudioStatus', state => setStatus({localAudioCapture:state}));
+    }
     try {
-      permissionSession = await browser.newBrowserCDPSession();
-      for (const [name, setting] of [['microphone', 'granted'], ['camera', 'denied']]) {
-        await permissionSession.send('Browser.setPermission', { permission: { name }, setting, origin: meetingOrigin });
-      }
-      L.info(`microphone available and camera denied for ${meetingOrigin}; joining muted`);
-    } catch (err) {
-      throw new JoinError('join_failed', `could not configure meeting device permissions: ${err && err.message}`);
+      permissionSession = await configureDevicePermissions(browser, conn.context, meetingOrigin, config.listenOnly);
+    } catch (error) {
+      throw new JoinError('join_failed', `could not configure meeting device permissions: ${error.message}`);
     }
 
     let meetingUrl = url, expectedAccount = null;
@@ -739,7 +743,8 @@ export async function runSession(opts) {
 
     store = new TranscriptStore(dir, { code, startedAt });
     assembler = new CaptionAssembler();
-    wav = new WavWriter(path.join(dir, 'audio.wav'));
+    wav = config.listenOnly ? new WavWriter(path.join(dir, 'audio.wav')) : new MultiTrackWriter(dir, {alignSources:true});
+    setStatus({deviceMode:config.listenOnly?'listen-only':'participant',audioSources:config.listenOnly?['remote']:['remote','local-outgoing']});
     try {
       await ensureAudioCapture();
     } catch (err) {
@@ -779,6 +784,7 @@ export async function runSession(opts) {
       await withTimeout(page.evaluate(async () => {
         const cap = /** @type {any} */ (window).__omAudioCapture;
         if (cap && typeof cap.stop === 'function') await cap.stop();
+        await window.__omLocalAudioCapture?.stop();
       }), 3000, 'audio stop').catch((e) => L.debug(`audio stop failed: ${e && e.message}`));
       await sleep(300); // let the last __omAudio chunk arrive
     }

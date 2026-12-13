@@ -3,6 +3,7 @@ import path from 'node:path';
 import {launchChrome, connectChrome} from './chrome.js';
 import {attachMeetingPanel, requestPanelStop} from './meeting-panel.js';
 import {installTeamsCaptionTap} from './teams-captions.js';
+import {configureDevicePermissions} from './device-policy.js';
 
 async function clickVisible(locator) {
   const first=locator.first();
@@ -11,7 +12,7 @@ async function clickVisible(locator) {
 }
 
 async function muteLocalDevices(page, camera=false) {
-  await clickVisible(page.getByRole('button',{name:/^(Mute(?:\s|\()|將麥克風靜音|關閉麥克風)/i}));
+  await clickVisible(page.getByRole('button',{name:/^(Mute(?:\s|\(|$)|將麥克風靜音|關閉麥克風)/i}));
   for(const role of ['switch','checkbox']) {
     const mic=page.getByRole(role,{name:/^(Microphone|Mic|麥克風)$/i}).first();
     if(await mic.isVisible().catch(()=>false)) await mic.setChecked(false,{timeout:1500});
@@ -24,14 +25,15 @@ async function muteLocalDevices(page, camera=false) {
 }
 
 // Limit automation to the requested meeting surface. Never fill sign-in fields.
-export async function configureTeamsPage(page, {displayName, language='cmn-Hant-TW'}={}) {
+export async function configureTeamsPage(page, {displayName, language='cmn-Hant-TW', listenOnly=false}={}) {
   const host=new URL(page.url()).hostname;
   if (host==='login.live.com' || host==='login.microsoftonline.com') return 'needs_login';
   if (!['teams.live.com','teams.microsoft.com','teams.cloud.microsoft'].includes(host)) return 'waiting_page';
   const leave=page.getByRole('button',{name:/^(Leave|離開|掛斷)(\b|$)/i});
   if(await leave.first().isVisible().catch(()=>false)) {
     // Never click a toggle that would turn the microphone on.
-    await muteLocalDevices(page,true);
+    if (!page.__omDevicesPrepared || listenOnly) await muteLocalDevices(page,true);
+    page.__omDevicesPrepared=true;
     if(!await page.locator('[data-tid="closed-caption-text"], [data-tid="closed-captions-renderer"]').count()) {
       if(!await clickVisible(page.locator('#closed-captions-button'))) {
         await clickVisible(page.getByRole('button',{name:/^(More|More actions|更多|其他)(\b|$)/i}));
@@ -69,6 +71,7 @@ export async function configureTeamsPage(page, {displayName, language='cmn-Hant-
     const name=page.getByRole('textbox',{name:/name|姓名|名稱/i}).first();
     if(await name.isVisible().catch(()=>false) && displayName) await name.fill(displayName);
     await muteLocalDevices(page,true);
+    page.__omDevicesPrepared=true;
     await join.click();return 'joining';
   }
   const text=await page.locator('body').innerText({timeout:1500}).catch(()=>'');
@@ -88,6 +91,9 @@ export async function startTeamsBrowser({config,url,onCaption,onState,signal,dir
     const connected=await connectChrome(chrome.cdpUrl);browser=connected.browser;
     if(signal?.aborted){await close();throw new Error('Teams browser cancelled');}
     const {context,page}=connected;
+    if (config.listenOnly) for (const origin of ['https://teams.live.com','https://teams.microsoft.com','https://teams.cloud.microsoft']) {
+      await configureDevicePermissions(browser, context, origin, true);
+    }
     if (dir) {
       try {
         panel = await attachMeetingPanel(page, {
@@ -107,7 +113,7 @@ export async function startTeamsBrowser({config,url,onCaption,onState,signal,dir
     await context.addInitScript(installTeamsCaptionTap);
     const tick=async()=>{
       if(stopped || running)return;running=true;
-      try {onState({state:await configureTeamsPage(page,{displayName:config.displayName,language:config.captionLang}), url:page.url(),captionLanguage:page.__omCaptionLanguage || 'unverified'});}
+      try {onState({state:await configureTeamsPage(page,{displayName:config.displayName,language:config.captionLang,listenOnly:config.listenOnly}), url:page.url(),captionLanguage:page.__omCaptionLanguage || 'unverified'});}
       catch(error){onState({state:'setup_retry',error:error.message});}
       finally{running=false;}
     };

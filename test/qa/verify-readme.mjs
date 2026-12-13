@@ -8,7 +8,7 @@ const root=path.resolve('.'),proof=path.join(root,'test/.tmp/readme-proof');fs.m
 const sources=['README.md','README.zh-TW.md','README.en.md'];
 for(const file of sources){
   const md=fs.readFileSync(file,'utf8');
-  if(file!=='README.en.md') for(const alt of ['MIT license','Latest GitHub release','Windows 10/11 x64','Codex and Claude Code','Interface languages: 繁體中文, English, 日本語, 한국어','Windows installer workflow']) {
+  if(file!=='README.en.md') for(const alt of ['MIT license','Latest GitHub release','Windows 10/11 x64','Codex, Claude Code and Antigravity','Interface languages: 繁體中文, English, 日本語, 한국어','Windows installer workflow']) {
     assert.ok(md.includes(`alt="${alt}"`),`${file} must retain the original badge: ${alt}`);
   }
 

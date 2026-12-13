@@ -5,6 +5,19 @@ import path from 'node:path';
 import os from 'node:os';
 import { MultiTrackWriter } from '../../src/audio/multi-track-writer.js';
 
+test('aligned sources preserve delayed starts and have the same end as the mixed recording',t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'participant-aligned-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const writer=new MultiTrackWriter(dir,{alignSources:true});
+  const data=Buffer.alloc(4);data.writeInt16LE(10000,0);data.writeInt16LE(10000,2);
+  writer.write('system',data,0);writer.write('mic',data,2);writer.close();
+  const source=fs.readFileSync(path.join(dir,'audio-microphone.wav'));
+  assert.deepEqual([0,1,2,3].map(i=>source.readInt16LE(44+i*2)),[0,0,10000,10000]);
+  assert.equal(writer.seconds,4/16000);
+  assert.equal(writer.tracks.system.seconds,writer.seconds);
+  assert.equal(writer.tracks.mic.seconds,writer.seconds);
+});
+
 test('two tracks preserve source audio, align overlapping samples, and retain the final partial packet', (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openmeeting-mix-'));
   t.after(() => fs.rmSync(dir, { recursive:true, force:true }));

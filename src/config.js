@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
  * @property {string} displayName env OPENMEETING_NAME || 'Arthur 的會議記錄'
  * @property {string} captionLang env OPENMEETING_CAPTION_LANG || 'cmn-Hant-TW'
  * @property {boolean} headless  env OPENMEETING_HEADLESS === '1' (tests only; real Meet blocks headless)
+ * @property {boolean} listenOnly explicit OPENMEETING_LISTEN_ONLY=1 denies microphone access
  * @property {boolean} muteAudio env OPENMEETING_MUTE !== '0'
  * @property {boolean} allowAnyHost env OPENMEETING_ALLOW_ANY_HOST === '1' (tests: allow mock server URLs)
  * @property {number} lobbyTimeoutMs OPENMEETING_LOBBY_TIMEOUT_MS
@@ -117,6 +118,7 @@ export function getConfig(env = process.env) {
     captionLang: env.OPENMEETING_CAPTION_LANG || LANGUAGES[savedLanguage.preferences.spokenLanguage].caption,
     headless: env.OPENMEETING_HEADLESS === '1',
     manualStart: env.OPENMEETING_MANUAL_START === '1',
+    listenOnly: env.OPENMEETING_LISTEN_ONLY === '1',
     muteAudio: env.OPENMEETING_MUTE !== '0',
     allowAnyHost: env.OPENMEETING_ALLOW_ANY_HOST === '1',
     trackMirror: env.OPENMEETING_TRACK_MIRROR === '1',

@@ -58,6 +58,26 @@ export function installAudioOutputCapture() {
   };
 }
 
+/** Observe only audio tracks already handed to WebRTC by the meeting. Never requests a device. */
+export function installLocalSendCapture() {
+  if (window.__omLocalSendCapture || typeof RTCPeerConnection === 'undefined') return;
+  const connections = new Set();
+  const state = { connections, tracks: () => [...connections].flatMap(pc => {
+    if (pc.connectionState === 'closed') { connections.delete(pc); return []; }
+    return pc.getSenders().map(sender => sender.track).filter(track => track?.kind === 'audio');
+  }) };
+  Object.defineProperty(window, '__omLocalSendCapture', { value: state, configurable: true });
+  for (const name of ['addTrack', 'addTransceiver', 'setLocalDescription']) {
+    const original = RTCPeerConnection.prototype[name];
+    RTCPeerConnection.prototype[name] = function (...args) {
+      const result = Reflect.apply(original, this, args);
+      connections.add(this);
+      window.__omLocalAudioCapture?.scan();
+      return result;
+    };
+  }
+}
+
 /**
  * Install (once per page) a silent capture of every live remote audio track rendered by
  * `<audio>` / `<video>` elements with a MediaStream `srcObject`, or the page playback outputs.
@@ -91,7 +111,9 @@ export function installAudioOutputCapture() {
  */
 export function installAudioCapture(opts) {
   const o = opts || {};
-  const existing = window.__omAudioCapture;
+  const local = o.source === 'local';
+  const key = local ? '__omLocalAudioCapture' : '__omAudioCapture';
+  const existing = window[key];
   if (existing && existing.ready) return existing.ready;
 
   const targetRate = o.sampleRate || 16000;
@@ -119,7 +141,7 @@ export function installAudioCapture(opts) {
     scan: () => 0,
     stop: async () => {},
   };
-  Object.defineProperty(window, '__omAudioCapture', {
+  Object.defineProperty(window, key, {
     value: st, configurable: true, enumerable: false, writable: true,
   });
 
@@ -216,7 +238,7 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
     sink.connect(ctx.destination);
 
     const onBlock = (f32) => {
-      if (st.stopped || st.tracks.size === 0 || !f32 || !f32.length) return;
+      if (st.stopped || (!o.aligned && st.tracks.size === 0) || !f32 || !f32.length) return;
       const mono = resample(f32);
       if (!mono.length) return;
       const i16 = toInt16(mono);
@@ -270,7 +292,7 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
       }
       const outputStreams = [];
       const outputCapture = window.__omAudioOutputCapture;
-      if (outputCapture) {
+      if (!local && outputCapture) {
         for (const [outputContext, output] of outputCapture.outputs) {
           if (outputContext.state === 'closed') {
             for (const track of output.stream.getTracks()) track.stop();
@@ -286,11 +308,16 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
       }
       let els = [];
       try { els = document.querySelectorAll('audio, video'); } catch (e) { /* ignore */ }
-      const streams = outputStreams.length ? outputStreams : Array.from(els, (el) => el.srcObject);
+      const localTracks = window.__omLocalSendCapture?.tracks() || [];
+      const localIds = new Set(localTracks.map(track => track.id));
+      const streams = local ? [new MediaStream(localTracks)] : outputStreams.length ? outputStreams : Array.from(els, (el) => el.srcObject);
+      for (const [id, item] of st.tracks) {
+        if (local && !localIds.has(id)) { item.source.disconnect(); st.tracks.delete(id); }
+      }
       for (const so of streams) {
         if (!(so instanceof MediaStream)) continue;
         for (const track of so.getAudioTracks()) {
-          if (track.readyState !== 'live' || st.tracks.has(track.id)) continue;
+          if (track.readyState !== 'live' || (!local && localIds.has(track.id)) || st.tracks.has(track.id)) continue;
           try {
             const source = ctx.createMediaStreamSource(new MediaStream([track]));
             source.connect(mixer);
@@ -305,7 +332,7 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
 
     st.flush = () => {
       if (!st.pendingSamples) return 0;
-      const fn = window.__omAudio;
+      const fn = window[local ? '__omLocalAudio' : '__omAudio'];
       if (typeof fn !== 'function') return 0;
       const n = st.pendingSamples;
       const bytes = new Uint8Array(n * 2);
@@ -321,7 +348,12 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
         bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
       }
       st.samples += n;
-      callSafe(fn, btoa(bin));
+      if (o.aligned) {
+        const end = Math.max(st.samples, Math.round((Date.now() - o.epochMs) * targetRate / 1000));
+        const offset = Math.max(st.nextOffset || 0, end - n);
+        st.nextOffset = offset + n;
+        callSafe(fn, { data: btoa(bin), offset });
+      } else callSafe(fn, btoa(bin));
       return n;
     };
 
@@ -336,7 +368,7 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
     });
 
     const report = () => {
-      const fn = window.__omAudioStatus;
+      const fn = window[local ? '__omLocalAudioStatus' : '__omAudioStatus'];
       if (typeof fn === 'function') callSafe(fn, st.status());
     };
 
@@ -352,7 +384,7 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
       st.tracks.clear();
       try { node.disconnect(); } catch (e) { /* ignore */ }
       try { await ctx.close(); } catch (e) { /* ignore */ }
-      if (window.__omAudioCapture === st) delete window.__omAudioCapture;
+      if (window[key] === st) delete window[key];
     };
 
     st.scan();
@@ -364,7 +396,7 @@ registerProcessor('om-capture-processor', OmCaptureProcessor);
     };
   })().catch((e) => {
     // leave nothing half-installed so a later call can retry
-    if (window.__omAudioCapture === st) delete window.__omAudioCapture;
+    if (window[key] === st) delete window[key];
     for (const id of st.timers) clearInterval(id);
     try { if (st.ctx) st.ctx.close(); } catch (e2) { /* ignore */ }
     return { mode: null, sampleRate: targetRate, contextState: 'failed', tracks: 0, error: errText(e) };

@@ -165,6 +165,7 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
   }
   const config = getConfig(env);
   const status = readStatus(dir) || {};
+  config.listenOnly = status.listenOnly ?? config.listenOnly;
   const log = createLogger({ dir, echo: false, level: env.OPENMEETING_DEBUG === '1' ? 'debug' : 'info', prefix: 'worker' });
 
   if (envError) {

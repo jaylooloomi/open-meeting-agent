@@ -9,16 +9,21 @@ import {getConfig} from '../../src/config.js';
 import {readStatus} from '../../src/status.js';
 import {consoleGuard} from '../qa/harness.js';
 
-test('panel controls the real session: manual start, pause, resume, live captions and normal finish',{timeout:90000},async()=>{
+for (const listenOnly of [true,false]) test(`panel controls ${listenOnly?'listener':'participant'} session: manual start, pause, resume, live captions and normal finish`,{timeout:90000},async()=>{
   const home=fs.mkdtempSync(path.join(os.tmpdir(),'panel-session-')), mock=await startMockMeet();
-  const config=getConfig({OPENMEETING_HOME:home,OPENMEETING_HEADLESS:'1',OPENMEETING_ALLOW_ANY_HOST:'1',OPENMEETING_MANUAL_START:'1',OPENMEETING_POLL_MS:'100'});
+  const config=getConfig({OPENMEETING_HOME:home,OPENMEETING_HEADLESS:'1',OPENMEETING_ALLOW_ANY_HOST:'1',OPENMEETING_MANUAL_START:'1',OPENMEETING_POLL_MS:'100',OPENMEETING_LISTEN_ONLY:listenOnly?'1':'0'});
   const dir=path.join(config.meetingsDir,'synthetic-panel');let guard;
   const sample = value => {
     const pcm=Buffer.alloc(512);
     for(let offset=0;offset<pcm.length;offset+=2) pcm.writeInt16LE(value,offset);
     return pcm;
   };
-  const injectAudio = (page,value) => page.evaluate(pcm=>window.__omAudio(pcm),sample(value).toString('base64'));
+  const injectAudio = (page,value) => page.evaluate(({pcm,listenOnly})=>{
+    if(listenOnly)return window.__omAudio(pcm);
+    const offset=Math.max(window.__omAudioCapture.nextOffset || 0,window.__testAudioEnd || 0);
+    window.__testAudioEnd=offset+256;
+    return window.__omAudio({data:pcm,offset});
+  },{pcm:sample(value).toString('base64'),listenOnly});
   try {
     const result=await runSession({config,dir,id:'synthetic-panel',code:'abc-defg-hij',url:mock.urlFor('abc-defg-hij',{scenario:'happy',lobbyMs:100,captionLeadMs:60000,endAfterMs:999999}),hooks:{
       onPage:async page=>{guard=consoleGuard(page);},
@@ -30,7 +35,8 @@ test('panel controls the real session: manual start, pause, resume, live caption
         await page.getByRole('log',{name:'即時逐字稿'}).getByText(/開始後1357/).waitFor({timeout:5000});
         await injectAudio(page, 19752);
         await page.getByRole('button',{name:'暫停記錄',exact:true}).click();
-        await page.getByRole('status').filter({hasText:'已暫停'}).waitFor();
+        await page.getByRole('status').filter({hasText:'未記錄'}).waitFor();
+        assert.equal(readStatus(dir).recordingControl.enabled,false);
         await injectAudio(page, 19753);
         await page.evaluate(()=>window.__omCaptions({ts:Date.now()+1,blocks:[{id:'b',speaker:'測試',text:'暫停不應保存'}]}));
         await page.getByRole('button',{name:'開始記錄',exact:true}).click();
@@ -40,10 +46,10 @@ test('panel controls the real session: manual start, pause, resume, live caption
         await page.getByRole('button',{name:'結束記錄',exact:true}).click();
       },
     }});
-    guard.assertClean(); assert.equal(result.state,'done');assert.equal(result.endReason,'user_stop');
+    guard.assertClean(); assert.equal(result.state,'done',JSON.stringify(result.error));assert.equal(result.endReason,'user_stop');
     const text=fs.readFileSync(path.join(dir,'transcript.md'),'utf8');
     assert.match(text,/開始後1357/);assert.match(text,/恢復後2468/);assert.doesNotMatch(text,/暫停不應保存/);
-    const wav=fs.readFileSync(path.join(dir,'audio.wav'));
+    const wav=fs.readFileSync(path.join(dir,listenOnly?'audio.wav':'audio-system.wav'));
     assert.equal(wav.includes(sample(19751)), false, 'before manual start');
     assert.equal(wav.includes(sample(19752)), true, 'while recording');
     assert.equal(wav.includes(sample(19753)), false, 'while paused');
