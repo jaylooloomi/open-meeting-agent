@@ -94,7 +94,7 @@ npm run setup -- --target codex
 
 ![可編輯的本機郵件草稿，包含會議資訊、決議與待辦](docs/images/open-meeting-agent-v0.3.17/mail-zh-TW.png)
 
-以上皆為 v0.3.14 的實際介面，會議與人物為虛構資料；翻譯及整理內容由測試資料提供，音訊為合成音。截圖展示介面，不代表本次已完成真人通話或辨識準確率驗證。點圖片可放大查看原圖。
+以上皆為 v0.3.17 的實際介面，會議與人物為虛構資料；翻譯及整理內容由測試資料提供，音訊為合成音。截圖展示介面，不代表本次已完成真人通話或辨識準確率驗證。點圖片可放大查看原圖。
 
 ## 如何運作
 
@@ -129,14 +129,14 @@ npm run setup -- --target codex
 
 ## 發布與貢獻
 
-**v0.3.14** 新增可拖曳的會議浮動面板、專用 Chrome 內的控制台分頁，以及 Meet 靜音入會後手動開麥。[發布說明](docs/releases/v0.3.14.md) · [所有版本](https://github.com/jaylooloomi/open-meeting-agent/releases)
+**v0.3.18** 新增自身／遠端分軌收音與純旁聽模式，補上 Antigravity Skill + CLI 使用說明、商用告知授權，並修復嚴格 QA 自檢。[發布說明](docs/releases/v0.3.18.md) · [所有版本](https://github.com/jaylooloomi/open-meeting-agent/releases)
 
 作者 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）歡迎交流、回報問題與參與貢獻。[回報問題](https://github.com/jaylooloomi/open-meeting-agent/issues)。目前原始碼採 [Open Meeting Agent Community License](LICENSE)：對外提供付費服務、轉售軟體或整合到對外散布的商用產品前，須先告知作者；不需等待同意或回覆，也沒有授權費。個人及組織內部使用免告知。先前已發布至 v0.3.17 的版本仍保留 MIT 權利。[授權說明](docs/licensing.md) · [舊版 MIT 文字](LICENSE-MIT-LEGACY)。
 
 
 ### 改名相容性
 
-目前 Windows 正式版：**v0.3.17** — [版本說明](docs/releases/v0.3.17.md)。
+目前 Windows 正式版：**v0.3.18** — [版本說明](docs/releases/v0.3.18.md)。
 
 
 `open-meeting-agent` 曾使用 `open-meet-agent`／Duck Meeting 名稱。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。`open-meet-agent`、`openmeeting` 相容指令、技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。

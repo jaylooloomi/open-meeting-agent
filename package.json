@@ -1,6 +1,6 @@
 {
   "name": "open-meeting-agent",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Local meeting notes for Codex and Claude Code: Google Meet captions and audio, live transcripts, and offline microphone transcription.",
   "type": "module",
   "private": true,

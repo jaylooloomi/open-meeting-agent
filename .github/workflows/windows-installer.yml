@@ -13,6 +13,13 @@ jobs:
           node-version: '24.13.0'
           cache: npm
       - run: npm ci
+      - name: Verify unit suite and strict QA integrity
+        run: |
+          npm test
+          node --test test/qa/integrity.test.js
+          node --test test/qa/product-version.test.js
+      - name: Verify participant tracks and recording controls
+        run: node --test --test-concurrency=1 test/integration/participant-devices.test.js test/integration/panel-session.test.js
       - name: Prepare verified Inno Setup compiler
         shell: pwsh
         run: |

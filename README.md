@@ -94,7 +94,7 @@ Review the draft, adjust its content, then save, copy, or download it. This page
 
 ![Editable local email draft with meeting information, decision and action items](docs/images/open-meeting-agent-v0.3.17/mail-en.png)
 
-All screenshots show the actual v0.3.14 UI with fictional meetings and speakers. Translations and notes are fixture data; the audio is a synthetic tone. They demonstrate the interface, not a new live-call or speech-recognition validation. Click an image to inspect it at full size.
+All screenshots show the actual v0.3.17 UI with fictional meetings and speakers. Translations and notes are fixture data; the audio is a synthetic tone. They demonstrate the interface, not a new live-call or speech-recognition validation. Click an image to inspect it at full size.
 
 ## First local recording
 
@@ -133,14 +133,14 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 
 ## Release and contributing
 
-**v0.3.14** adds a draggable meeting panel, a control-workspace tab in the dedicated Chrome window, and manual microphone access after Meet joins muted. [Release notes](docs/releases/v0.3.14.md) · [All releases](https://github.com/jaylooloomi/open-meeting-agent/releases)
+**v0.3.18** adds aligned local/remote recording tracks and explicit listen-only sessions, documents Antigravity Skill + CLI use, adopts the commercial-use notice license, and repairs strict QA self-checks. [Release notes](docs/releases/v0.3.18.md) · [All releases](https://github.com/jaylooloomi/open-meeting-agent/releases)
 
 Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questions, feedback, and contributions are welcome. [Open an issue](https://github.com/jaylooloomi/open-meeting-agent/issues). Current source revisions use the [Open Meeting Agent Community License](LICENSE): notify the author before offering a paid external service, reselling the software, or distributing it within a commercial product. No approval, reply, or fee is required; personal and internal organizational use do not require notice. Previously published releases through v0.3.17 retain MIT permissions. [License details](docs/licensing.md) · [Legacy MIT text](LICENSE-MIT-LEGACY).
 
 
 ### Rename compatibility
 
-Current Windows release: **v0.3.17** — [release notes](docs/releases/v0.3.17.md).
+Current Windows release: **v0.3.18** — [release notes](docs/releases/v0.3.18.md).
 
 
 `open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The `open-meet-agent` and `openmeeting` CLI aliases, skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
