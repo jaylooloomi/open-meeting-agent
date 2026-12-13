@@ -4,7 +4,7 @@ import {readSummaryPlan} from './summary-plan.js';
 import {readMeetingPreferences,resolveMeetingLanguage} from './meeting-preferences.js';
 import {readMailDraft,saveMailDraft} from './mail-draft.js';
 /**
- * `open-meet-agent <command>` implementations (spec 5.15). bin/openmeeting.js only forwards argv.
+ * `open-meeting-agent <command>` implementations (spec 5.15). bin/openmeeting.js only forwards argv.
  *
  * Machine-readable output is `KEY=VALUE` lines on stdout (MEETING_ID=, MEETING_DIR=, STATE=,
  * RESULT=, TRANSCRIPT=, UTTERANCES=, ERROR=, ...); everything else is short zh-TW text for
@@ -91,9 +91,9 @@ const END_REASON_TEXT = {
   page_closed: '機器人視窗被關閉',
 };
 
-const USAGE = `open-meet-agent — Google Meet 靜音記錄機器人
+const USAGE = `open-meeting-agent — Google Meet 靜音記錄機器人
 
-用法：open-meet-agent <指令> [參數]
+用法：open-meeting-agent <指令> [參數]
 
   preferences get                                  查看 Agent 共用的會議語言預設
 

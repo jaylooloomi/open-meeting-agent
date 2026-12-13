@@ -26,13 +26,13 @@ for(const file of sources){
     assert.ok(fs.existsSync(dest),`broken relative link in ${file}: ${target}`);
   }
 }
-const github=await fetch('https://github.com/jaylooloomi/open-meet-agent');assert.equal(github.status,200);
+const github=await fetch('https://github.com/jaylooloomi/open-meeting-agent');assert.equal(github.status,200);
 const githubHTML=await github.text();
 const styles=[...githubHTML.matchAll(/<link\b[^>]*>/g)].map(m=>m[0]).filter(tag=>/rel=["']stylesheet["']/.test(tag)).join('\n');
 assert.ok(styles.includes('githubassets.com'),'use actual GitHub CSS');
 const rendered={};
 for(const file of sources){
-  const response=await fetch('https://api.github.com/markdown',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify({text:fs.readFileSync(file,'utf8'),mode:'gfm',context:'jaylooloomi/open-meet-agent'})});
+  const response=await fetch('https://api.github.com/markdown',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify({text:fs.readFileSync(file,'utf8'),mode:'gfm',context:'jaylooloomi/open-meeting-agent'})});
   assert.equal(response.status,200);rendered[file]=await response.text();
   fs.writeFileSync(path.join(proof,file+'.html'),rendered[file]);
 }

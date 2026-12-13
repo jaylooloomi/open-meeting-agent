@@ -1,6 +1,6 @@
 {
-  "name": "open-meet-agent",
-  "version": "0.3.16",
+  "name": "open-meeting-agent",
+  "version": "0.3.17",
   "description": "Local meeting notes for Codex and Claude Code: Google Meet captions and audio, live transcripts, and offline microphone transcription.",
   "type": "module",
   "private": true,
@@ -10,6 +10,7 @@
     "node": ">=22"
   },
   "bin": {
+    "open-meeting-agent": "bin/open-meeting-agent.js",
     "open-meet-agent": "bin/open-meet-agent.js",
     "openmeeting": "bin/openmeeting.js"
   },

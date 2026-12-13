@@ -1,16 +1,16 @@
-<h1 align="center">open-meet-agent <img src="docs/images/duck-meeting-icon.svg" alt="open-meet-agent logo" width="36" height="36"></h1>
+<h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="open-meeting-agent logo" width="36" height="36"></h1>
 
 <p align="center"><strong>Record meetings. Let your Agent take notes.</strong><br>
 Paste a meeting link. Follow the conversation. Leave with decisions, action items, and an email draft.</p>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=MIT&amp;color=3b82f6&amp;style=flat" alt="MIT license"></a> <a href="https://github.com/jaylooloomi/open-meet-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meet-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20Code&amp;color=487fa8&amp;style=flat" alt="Codex and Claude Code"></a> <a href="#use-cases"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meet-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=MIT&amp;color=3b82f6&amp;style=flat" alt="MIT license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20Code&amp;color=487fa8&amp;style=flat" alt="Codex and Claude Code"></a> <a href="#use-cases"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meet-agent/releases/latest">Download for Windows x64</a> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p align="center"><a href="#use-cases"><img src="https://img.shields.io/static/v1?label=LOCAL%20CAPTURE&amp;message=AGENT%20NOTES&amp;labelColor=143e39&amp;color=087b68&amp;style=for-the-badge" alt="LOCAL CAPTURE · AGENT NOTES"></a></p>
 
-<p align="center"><img src="docs/images/v0.3.14/workspace-en.png" width="900" alt="open-meet-agent workspace with transcript and meeting notes"><br>
-<sub>Windows app screenshot · v0.3.14 · fictional meeting data</sub></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-en.png" width="900" alt="open-meeting-agent workspace with transcript and meeting notes"><br>
+<sub>Windows app screenshot · v0.3.17 · fictional meeting data</sub></p>
 
 ## Use cases
 
@@ -28,7 +28,7 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
 
 **1. Download and install**
 
-Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meet-agent/releases/latest), download the Windows installer, and select the Agent integration you use.
+Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest), download the Windows installer, and select the Agent integration you use.
 
 **2. Open a new Agent chat**
 
@@ -49,8 +49,8 @@ Sign in, select your account, or wait for host admission when required. Keep the
 <summary><b>Install from source, update, or uninstall</b></summary>
 
 ```powershell
-git clone https://github.com/jaylooloomi/open-meet-agent.git
-cd open-meet-agent
+git clone https://github.com/jaylooloomi/open-meeting-agent.git
+cd open-meeting-agent
 npm install
 npm run setup -- --target codex
 # Use --target claude or --target both for the other integrations.
@@ -64,11 +64,11 @@ See [installation and Agent setup](docs/installation.md) and [verification and r
 
 Read the original and translated text side by side, star an important statement, and review earlier lines without leaving the workspace.
 
-![Live transcript with original text and fixture-supplied translation](docs/images/v0.3.14/live-en.png)
+![Live transcript with original text and fixture-supplied translation](docs/images/open-meeting-agent-v0.3.17/live-en.png)
 
 The meeting window also has a draggable **meeting AI** panel. Expand or collapse it, view recent captions, or end recording; Meet additionally supports pause and resume. The panel controls currently use Chinese labels.
 
-<p align="center"><img src="docs/images/v0.3.14/floating-controls.png" width="320" alt="Actual floating meeting AI panel showing recording status, recent captions, pause and end controls"></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/floating-controls.png" width="320" alt="Actual floating meeting AI panel showing recording status, recent captions, pause and end controls"></p>
 
 ## After the meeting
 
@@ -83,13 +83,13 @@ to their transcript sources, and prepare an email draft.
 
 Check the summary, owners, due dates, and linked source excerpts. A source link is useful evidence, not a guarantee that the original speech recognition was correct.
 
-![Meeting notes with decisions, action items, owners, deadlines and source buttons](docs/images/v0.3.14/notes-en.png)
+![Meeting notes with decisions, action items, owners, deadlines and source buttons](docs/images/open-meeting-agent-v0.3.17/notes-en.png)
 
 **3. Edit the follow-up email**
 
 Review the draft, adjust its content, then save, copy, or download it. This page saves a local draft; creating a message in a mailbox or sending it requires your explicit instruction to an Agent with the necessary tools.
 
-![Editable local email draft with meeting information, decision and action items](docs/images/v0.3.14/mail-en.png)
+![Editable local email draft with meeting information, decision and action items](docs/images/open-meeting-agent-v0.3.17/mail-en.png)
 
 All screenshots show the actual v0.3.14 UI with fictional meetings and speakers. Translations and notes are fixture data; the audio is a synthetic tone. They demonstrate the interface, not a new live-call or speech-recognition validation. Click an image to inspect it at full size.
 
@@ -130,16 +130,16 @@ You paste a meeting link into Codex / Claude Code
 
 ## Release and contributing
 
-**v0.3.14** adds a draggable meeting panel, a control-workspace tab in the dedicated Chrome window, and manual microphone access after Meet joins muted. [Release notes](docs/releases/v0.3.14.md) · [All releases](https://github.com/jaylooloomi/open-meet-agent/releases)
+**v0.3.14** adds a draggable meeting panel, a control-workspace tab in the dedicated Chrome window, and manual microphone access after Meet joins muted. [Release notes](docs/releases/v0.3.14.md) · [All releases](https://github.com/jaylooloomi/open-meeting-agent/releases)
 
-Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questions, feedback, and contributions are welcome. [Open an issue](https://github.com/jaylooloomi/open-meet-agent/issues). Distributed under the [MIT license](LICENSE); retain its copyright and license notice.
+Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questions, feedback, and contributions are welcome. [Open an issue](https://github.com/jaylooloomi/open-meeting-agent/issues). Distributed under the [MIT license](LICENSE); retain its copyright and license notice.
 
 
 ### Rename compatibility
 
-Current Windows release: **v0.3.16** — [release notes](docs/releases/v0.3.16.md).
+Current Windows release: **v0.3.17** — [release notes](docs/releases/v0.3.17.md).
 
 
-`open-meet-agent` was previously named Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The `openmeeting` CLI, skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
+`open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The `open-meet-agent` and `openmeeting` CLI aliases, skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
 
 If an older updater rejects the renamed download URL, download the latest installer from Releases and install over the existing application; do not uninstall or delete its data directory.

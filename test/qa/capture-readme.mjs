@@ -1,4 +1,4 @@
-// Real v0.3.14 UI with isolated fictional records. No private meeting is opened.
+// Real v0.3.17 UI with isolated fictional records. No private meeting is opened.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import {readMailDraft,saveMailDraft} from '../../src/mail-draft.js';
 import {attachMeetingPanel} from '../../src/meeting-panel.js';
 import {writeStatus} from '../../src/status.js';
 
-const output=path.resolve('docs/images/v0.3.14');fs.mkdirSync(output,{recursive:true});
+const output=path.resolve('docs/images/open-meeting-agent-v0.3.17');fs.mkdirSync(output,{recursive:true});
 let app=await fixture(),browser;
 const zh=['先簡化錄音流程，讓使用者貼上會議連結就能開始。','決議：會議切換統一放在左側清單。','我會整理操作流程，Maya 檢查手機版，期限都是十二月八日。','好的，我會檢查手機版並回報結果。'];
 const en=['Let’s simplify recording so people can get started with a meeting link.','Decision: keep meeting selection in the sidebar.','I will document the workflow. Maya will review mobile. Both are due December 8.','Sounds good. I will review the mobile layout and share the results.'];
@@ -88,6 +88,6 @@ try{
   await host.getByRole('status').filter({hasText:'記錄中'}).waitFor();
   await host.screenshot({path:path.join(output,'floating-controls.png')});
   guard.assertClean();panel.dispose();await context.close();
-  console.log(JSON.stringify({version:'0.3.14',files:fs.readdirSync(output),data:'fictional local fixture; translations supplied by fixture; synthetic tone, no private audio',consoleErrors:0},null,2));
+  console.log(JSON.stringify({version:'0.3.17',files:fs.readdirSync(output),data:'fictional local fixture; translations supplied by fixture; synthetic tone, no private audio',consoleErrors:0},null,2));
 }finally{await browser?.close();await app.close();}
 

@@ -451,7 +451,7 @@ function buildIssueMarkdown() {
 }
 function syncIssueGithubLink() {
   if (!issueGithubLink) return;
-  const baseUrl = 'https://github.com/jaylooloomi/open-meet-agent/issues/new';
+  const baseUrl = 'https://github.com/jaylooloomi/open-meeting-agent/issues/new';
   const rawTitle = (issueTitleInput?.value || '').trim();
   const title = rawTitle ? `[問題回報] ${rawTitle}` : `[問題回報] 會議記錄異常 (${activeMeetingId || selected || 'live'})`;
   const body = buildIssueMarkdown();

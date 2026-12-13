@@ -1,16 +1,16 @@
-<h1 align="center">open-meet-agent <img src="docs/images/duck-meeting-icon.svg" alt="open-meet-agent 標誌" width="36" height="36"></h1>
+<h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="open-meeting-agent 標誌" width="36" height="36"></h1>
 
 <p align="center"><strong>記錄會議，交給你已有的 Agent 整理。</strong><br>
 貼上會議連結，掌握即時對話。散會後帶走決議、待辦與郵件草稿。</p>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=MIT&amp;color=3b82f6&amp;style=flat" alt="MIT license"></a> <a href="https://github.com/jaylooloomi/open-meet-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meet-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20Code&amp;color=487fa8&amp;style=flat" alt="Codex and Claude Code"></a> <a href="#使用情境"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meet-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=MIT&amp;color=3b82f6&amp;style=flat" alt="MIT license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20Code&amp;color=487fa8&amp;style=flat" alt="Codex and Claude Code"></a> <a href="#使用情境"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meet-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="README.md">English</a></p>
 
 <p align="center"><a href="#使用情境"><img src="https://img.shields.io/static/v1?label=%E6%9C%AC%E6%A9%9F%E9%8C%84%E9%9F%B3&amp;message=Agent%20%E6%95%B4%E7%90%86&amp;labelColor=143e39&amp;color=087b68&amp;style=for-the-badge" alt="本機錄音 · Agent 整理"></a></p>
 
-<p align="center"><img src="docs/images/v0.3.14/workspace-zh-TW.png" width="900" alt="open-meet-agent 工作台，並排顯示逐字稿與會議紀錄"><br>
-<sub>Windows 實際介面 · v0.3.14 · 虛構會議資料</sub></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-zh-TW.png" width="900" alt="open-meeting-agent 工作台，並排顯示逐字稿與會議紀錄"><br>
+<sub>Windows 實際介面 · v0.3.17 · 虛構會議資料</sub></p>
 
 ## 使用情境
 
@@ -28,7 +28,7 @@
 
 **1. 下載並安裝**
 
-前往 [GitHub 最新 Release](https://github.com/jaylooloomi/open-meet-agent/releases/latest)，下載 Windows 安裝包，選擇你使用的 Agent 整合。
+前往 [GitHub 最新 Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest)，下載 Windows 安裝包，選擇你使用的 Agent 整合。
 
 **2. 開啟新的 Agent 對話**
 
@@ -49,8 +49,8 @@
 <summary><b>從原始碼安裝、更新或解除安裝</b></summary>
 
 ```powershell
-git clone https://github.com/jaylooloomi/open-meet-agent.git
-cd open-meet-agent
+git clone https://github.com/jaylooloomi/open-meeting-agent.git
+cd open-meeting-agent
 npm install
 npm run setup -- --target codex
 # Claude Code 改用 --target claude，兩者都用則選 --target both。
@@ -64,11 +64,11 @@ npm run setup -- --target codex
 
 並列閱讀原文與翻譯、標記重要發言，也可往上查看前面的對話。
 
-![實際即時逐字稿介面，並列原文與測試資料提供的翻譯](docs/images/v0.3.14/live-zh-TW.png)
+![實際即時逐字稿介面，並列原文與測試資料提供的翻譯](docs/images/open-meeting-agent-v0.3.17/live-zh-TW.png)
 
 會議視窗內另有可拖曳的 **meeting AI** 浮動面板，可收合、展開、查看近期字幕及結束記錄；Meet 另支援暫停與繼續。
 
-<p align="center"><img src="docs/images/v0.3.14/floating-controls.png" width="320" alt="實際 meeting AI 浮動面板，顯示記錄狀態、近期字幕、暫停與結束按鈕"></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/floating-controls.png" width="320" alt="實際 meeting AI 浮動面板，顯示記錄狀態、近期字幕、暫停與結束按鈕"></p>
 
 ## 散會後
 
@@ -83,13 +83,13 @@ npm run setup -- --target codex
 
 檢查摘要、負責人、期限及原文來源。來源連結方便追溯，不代表語音辨識一定正確。
 
-![實際會議紀錄，包含摘要、決議、待辦、負責人、期限與來源按鈕](docs/images/v0.3.14/notes-zh-TW.png)
+![實際會議紀錄，包含摘要、決議、待辦、負責人、期限與來源按鈕](docs/images/open-meeting-agent-v0.3.17/notes-zh-TW.png)
 
 **3. 調整後續郵件**
 
 核對草稿、修改內容，再儲存、複製或下載。本頁只保存本機草稿；建立信件或寄送，需要你另外明確授權具備相關工具的 Agent。
 
-![可編輯的本機郵件草稿，包含會議資訊、決議與待辦](docs/images/v0.3.14/mail-zh-TW.png)
+![可編輯的本機郵件草稿，包含會議資訊、決議與待辦](docs/images/open-meeting-agent-v0.3.17/mail-zh-TW.png)
 
 以上皆為 v0.3.14 的實際介面，會議與人物為虛構資料；翻譯及整理內容由測試資料提供，音訊為合成音。截圖展示介面，不代表本次已完成真人通話或辨識準確率驗證。點圖片可放大查看原圖。
 
@@ -126,17 +126,17 @@ npm run setup -- --target codex
 
 ## 發布與貢獻
 
-**v0.3.14** 新增可拖曳的會議浮動面板、專用 Chrome 內的控制台分頁，以及 Meet 靜音入會後手動開麥。[發布說明](docs/releases/v0.3.14.md) · [所有版本](https://github.com/jaylooloomi/open-meet-agent/releases)
+**v0.3.14** 新增可拖曳的會議浮動面板、專用 Chrome 內的控制台分頁，以及 Meet 靜音入會後手動開麥。[發布說明](docs/releases/v0.3.14.md) · [所有版本](https://github.com/jaylooloomi/open-meeting-agent/releases)
 
-作者 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）歡迎交流、回報問題與參與貢獻。[回報問題](https://github.com/jaylooloomi/open-meet-agent/issues)。專案採 [MIT 授權](LICENSE)，使用與散布時請保留版權聲明和授權文字。
+作者 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）歡迎交流、回報問題與參與貢獻。[回報問題](https://github.com/jaylooloomi/open-meeting-agent/issues)。專案採 [MIT 授權](LICENSE)，使用與散布時請保留版權聲明和授權文字。
 
 
 ### 改名相容性
 
-目前 Windows 正式版：**v0.3.16** — [版本說明](docs/releases/v0.3.16.md)。
+目前 Windows 正式版：**v0.3.17** — [版本說明](docs/releases/v0.3.17.md)。
 
 
-`open-meet-agent` 原名 Duck Meeting。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。`openmeeting` 指令、技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。
+`open-meeting-agent` 曾使用 `open-meet-agent`／Duck Meeting 名稱。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。`open-meet-agent`、`openmeeting` 相容指令、技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。
 
 若舊版更新器拒絕改名後的下載網址，請從 Releases 手動下載最新版，直接覆蓋安裝；不用移除程式或刪除資料目錄。
 
