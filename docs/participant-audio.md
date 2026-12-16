@@ -22,12 +22,12 @@ node bin/open-meeting-agent.js join '<會議連結>' --listen-only
 
 亦可設定 `OPENMEETING_LISTEN_ONLY=1`。模式會保存到該場會議的 status，背景 worker 沿用它。旁聽限制瀏覽器麥克風／攝影機權限，並持續關閉會議裝置；想發言需結束旁聽後以一般模式重新加入。Meet 旁聽僅保存遠端混音；Teams 旁聽只開 Windows 播放端，不要求實體麥克風，空白麥克風分軌不代表有收音。
 
-播放音量預設沿用既有設定；Meet 若要聽見瀏覽器播放聲音可設定 `OPENMEETING_MUTE=0`，不影響數位擷取。
+Meet 一般參與模式預設允許播放遠端語音，不帶 `--mute-audio`。`OPENMEETING_MUTE=1` 可刻意靜音；`OPENMEETING_MUTE=0` 可明確允許播放。純旁聽保留預設靜音，可用 `OPENMEETING_MUTE=0` 開啟播放。這些選項不影響數位音軌擷取，也不調整 Windows 音量或播放裝置。
 
 ## English
 
 Normal `join` starts muted and lets the user unmute after admission. Meet keeps the camera off. Local outgoing WebRTC audio and remote playback are saved separately alongside the existing mixed `audio.wav`. No additional microphone request is made for Meet capture. Source files share a timeline with silence padding; pause/manual-start behavior remains unchanged. Teams retains its Windows microphone + playback-loopback capture, which can include other apps on that endpoint.
 
-Use `join <URL> --listen-only` or `OPENMEETING_LISTEN_ONLY=1` for explicit listening restrictions. The meeting snapshots this mode for its worker. Meet records remote audio only; Teams opens only the playback endpoint and does not require a microphone. Leave and rejoin normally to speak. Existing playback defaults remain; `OPENMEETING_MUTE=0` enables audible Meet playback.
+Use `join <URL> --listen-only` or `OPENMEETING_LISTEN_ONLY=1` for explicit listening restrictions. The meeting snapshots this mode for its worker. Meet records remote audio only; Teams opens only the playback endpoint and does not require a microphone. Leave and rejoin normally to speak. Normal Meet participation enables browser playback by default. `OPENMEETING_MUTE=1` explicitly mutes it; `OPENMEETING_MUTE=0` explicitly enables it, including listen-only mode (which retains its silent default). Digital capture is independent of this flag; Windows volume and output devices are never changed.
 
 Validation uses isolated Chrome meetings, synthetic outgoing/remote tones, permission checks, manual start/pause/resume, CLI mode snapshots, and capture-lane tests. Physical hardware and real service meetings still require acceptance testing; tones demonstrate routing, not speech-recognition accuracy.

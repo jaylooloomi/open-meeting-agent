@@ -1,6 +1,6 @@
 // End-to-end sessions (src/session.js → chrome.js → join/incall → captions/audio → transcript)
 // against the local mock Meet (test/mock-meet), in real headless Chrome 151 launched by our own
-// chrome.js (headless adds --mute-audio, the production default).
+// chrome.js (headless alone does not mute remote playback).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

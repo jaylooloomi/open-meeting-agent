@@ -7,6 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { findChrome, launchChrome, connectChrome } from '../../src/chrome.js';
+import { getConfig } from '../../src/config.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TMP = path.resolve(here, '..', '.tmp', 'chrome');
@@ -207,4 +208,21 @@ describe('launchChrome + connectChrome (real Chrome, headless)', { timeout: 120_
       (err) => err.code === 'chrome_not_found' && err.message === 'chrome_not_found',
     );
   });
+});
+
+test('Windows actual Chrome child arguments preserve UI language and playback policy', {skip:process.platform!=='win32',timeout:120000}, async()=>{
+ for(const env of [{},{OPENMEETING_MUTE:'0'},{OPENMEETING_MUTE:'1'},{OPENMEETING_LISTEN_ONLY:'1'},{OPENMEETING_UI_LANG:'en-US'}]){
+  const config=getConfig(env);
+  const chrome=await launchChrome({chromePath:findChrome(),profileDir:path.join(RUN,'policy-'+Math.random().toString(36).slice(2)),headless:true,...(Object.keys(env).length?{muteAudio:config.muteAudio}:{}),uiLanguage:config.uiLanguage,log});
+  launched.push(chrome);
+  try {
+   const pid=chrome.proc.pid;assert.ok(Number.isInteger(pid)&&pid>0);
+   const command=execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',
+    '(Get-CimInstance Win32_Process -Filter "ProcessId='+pid+'").CommandLine'],{encoding:'utf8',windowsHide:true,timeout:30000}).trim();
+   assert.ok(command.includes('--remote-debugging-port='));
+   assert.equal(command.includes('--mute-audio'),config.muteAudio,JSON.stringify(env));
+   assert.ok(command.includes('--lang='+config.uiLanguage),command);
+   console.log('CHROME_POLICY_EVIDENCE '+JSON.stringify({env,pid,muteAudio:command.includes('--mute-audio'),uiLanguage:config.uiLanguage}));
+  } finally {await chrome.close();}
+ }
 });

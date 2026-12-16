@@ -217,7 +217,7 @@ function killTree(proc) {
  * @throws {Error} code 'chrome_not_found' | 'chrome_launch_failed'
  */
 export async function launchChrome({
-  chromePath, profileDir, headless = false, muteAudio = true, uiLanguage='zh-TW', log, startUrl = 'about:blank', extraArgs = [],
+  chromePath, profileDir, headless = false, muteAudio = false, uiLanguage='zh-TW', log, startUrl = 'about:blank', extraArgs = [],
 } = /** @type {any} */ ({})) {
   if (!profileDir) throw new TypeError('launchChrome: profileDir is required');
   const exe = chromePath || findChrome();

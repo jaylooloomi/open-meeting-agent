@@ -984,3 +984,22 @@ test('join reports dedicated profile account hints without claiming verified ide
   assert.equal(result.code,0);assert.deepEqual(JSON.parse(kv(result.out).GOOGLE_ACCOUNT_HINT),[{name:'QA recorder',email:'qa@example.invalid'}]);
   assert.match(result.text,/資料只是提示/);assert.match(result.text,/保持視窗開啟/);
 });
+
+test('join playback policy matches worker for normal and listen-only CLI modes',async()=>{
+ const {workerConfig,applyEnvFile}=await import('../../src/worker.js');
+ for(const listenOnly of [false,true])for(const mute of [undefined,'0','1']){
+  const home=newHome(),calls=[],env=mute===undefined?{}:{OPENMEETING_MUTE:mute};
+  const result=await run(['join','abc-defg-hij',...(listenOnly?['--listen-only']:[])],{home,env,spawnWorker:o=>{calls.push(o);return 424242;}});
+  assert.equal(result.code,0);
+  const options=calls[0],status=readStatus(options.dir),expected=mute===undefined?listenOnly:mute!=='0';
+  assert.equal(options.config.muteAudio,expected);
+  assert.equal(status.listenOnly,listenOnly);
+  // Detached spawn inherits env; WMI receives the same managed env snapshot.
+  assert.equal(workerConfig(options.env,status).muteAudio,expected);
+  const envFile=path.join(options.dir,'worker-env.json');
+  fs.writeFileSync(envFile,JSON.stringify(buildWorkerEnv(options.env)));
+  const freshEnv={OPENMEETING_MUTE:'1',OPENMEETING_LISTEN_ONLY:'1'};applyEnvFile(envFile,freshEnv);
+  assert.equal(workerConfig(freshEnv,status).muteAudio,expected);
+  assert.equal(workerConfig(freshEnv,status).listenOnly,listenOnly);
+ }
+});

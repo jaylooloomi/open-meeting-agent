@@ -14,8 +14,8 @@ const {getConfig}=await import(sourceUrl('config.js'));
 const {runSession}=await import(sourceUrl('session.js'));
 const {MultiTrackWriter}=await import(sourceUrl('audio/multi-track-writer.js'));
 
-async function fixture(t, html='<html><body></body></html>') {
-  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required']});
+async function fixture(t, html='<html><body></body></html>', muteAudio=false) {
+  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required',...(muteAudio?['--mute-audio']:[])]});
   t.after(()=>browser.close());
   const context=await browser.newContext();
   await context.route('**/*',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
@@ -38,7 +38,7 @@ test('participant restores microphone access after listener denial and preserves
   assert.deepEqual(await states(),['granted','denied']);
   await session.detach();
   assert.equal(getConfig({}).listenOnly,false);
-  assert.equal(getConfig({}).muteAudio,true);
+  assert.equal(getConfig({}).muteAudio,false);
   assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:'1'}).listenOnly,true);
 });
 
@@ -54,8 +54,8 @@ test('Teams mutes on entry, retains subsequent user microphone/camera choices, a
   assert.deepEqual(await page.evaluate(()=>[micClicks,camClicks]),[2,2]);
 });
 
-test('local outgoing and remote playback are captured separately without requesting devices, replacing tracks or duplicating local media', {timeout:30000},async t=>{
-  const {context,page}=await fixture(t);
+for(const muteAudio of [false,true]) test(`local and remote capture remain separate with browser playback mute=${muteAudio}`, {timeout:30000},async t=>{
+  const {context,page}=await fixture(t,undefined,muteAudio);
   await context.addInitScript(installAudioOutputCapture);
   await context.addInitScript(installLocalSendCapture);
   const blocks={local:[],remote:[]};

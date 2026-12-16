@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { getConfig } from './config.js';
+import { getConfig, resolveMuteAudio } from './config.js';
 import { readStatus, writeStatus } from './status.js';
 import { createLogger } from './log.js';
 import {enqueueFinishedAgentMeeting} from './agent-summary.js';
@@ -111,6 +111,14 @@ export function redirectStdio(file) {
 /** @param {unknown} err */
 const errText = (err) => String((err && /** @type {any} */ (err).stack) || err);
 
+/** Resolve the persisted meeting mode before applying playback defaults. */
+export function workerConfig(env, status={}) {
+  const config = getConfig(env);
+  config.listenOnly = status.listenOnly ?? config.listenOnly;
+  config.muteAudio = resolveMuteAudio(env, config.listenOnly);
+  return config;
+}
+
 /**
  * Worker main. Never throws; returns the process exit code.
  * @param {string[]} argv
@@ -163,9 +171,8 @@ export async function workerMain(argv, env = process.env, { crashHandlers = fals
       envError = err;
     }
   }
-  const config = getConfig(env);
   const status = readStatus(dir) || {};
-  config.listenOnly = status.listenOnly ?? config.listenOnly;
+  const config = workerConfig(env, status);
   const log = createLogger({ dir, echo: false, level: env.OPENMEETING_DEBUG === '1' ? 'debug' : 'info', prefix: 'worker' });
 
   if (envError) {

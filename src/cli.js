@@ -15,7 +15,7 @@ import {readMailDraft,saveMailDraft} from './mail-draft.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { getConfig } from './config.js';
+import { getConfig, resolveMuteAudio } from './config.js';
 import { accountHint } from './meet/login.js';
 import { parseMeetUrl } from './url.js';
 import {
@@ -772,6 +772,7 @@ function findMeeting(ctx, which) {
 async function cmdJoin(ctx, pos, flags) {
   const { out, err } = ctx;
   const config = {...ctx.config, listenOnly:!!flags['listen-only'] || ctx.config.listenOnly};
+  config.muteAudio = resolveMuteAudio(ctx.env, config.listenOnly);
   const input = pos.join(' ').trim();
   if (!input) {
     err('用法：openmeeting join <Google Meet 連結> [--name 名稱] [--lang 代碼] [--foreground]');

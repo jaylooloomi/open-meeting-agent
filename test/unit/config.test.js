@@ -20,7 +20,7 @@ test('defaults with an empty env', () => {
   assert.equal(c.displayName, 'Arthur Wang');
   assert.equal(c.captionLang, 'cmn-Hant-TW');
   assert.equal(c.headless, false);
-  assert.equal(c.muteAudio, true);
+  assert.equal(c.muteAudio, false);
   assert.equal(c.allowAnyHost, false);
   assert.equal(c.lobbyTimeoutMs, 15 * 60_000);
   assert.equal(c.aloneTimeoutMs, 60_000);
@@ -41,7 +41,7 @@ test('trackMirror: off by default, on only for OPENMEETING_TRACK_MIRROR=1', () =
   }
 });
 
-test('listen-only is opt-in and does not change existing playback defaults',()=>{
+test('listen-only is opt-in and retains silent capture by default',()=>{
   assert.equal(getConfig({}).listenOnly,false);
   assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:'1'}).listenOnly,true);
   for(const value of ['0','true','yes',''])assert.equal(getConfig({OPENMEETING_LISTEN_ONLY:value}).listenOnly,false);
@@ -175,4 +175,11 @@ test('returns a fresh object each call (callers may mutate)', () => {
   const a = getConfig({});
   a.pollMs = 1;
   assert.equal(getConfig({}).pollMs, 1500);
+});
+
+test('participant playback defaults on while explicit mute and listen-only remain available',()=>{
+ for(const listenOnly of [false,true])for(const value of [undefined,'0','1']){
+  const env={OPENMEETING_LISTEN_ONLY:listenOnly?'1':'0',...(value===undefined?{}:{OPENMEETING_MUTE:value})};
+  assert.equal(getConfig(env).muteAudio,value===undefined?listenOnly:value!=='0');
+ }
 });

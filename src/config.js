@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
  * @property {string} captionLang env OPENMEETING_CAPTION_LANG || 'cmn-Hant-TW'
  * @property {boolean} headless  env OPENMEETING_HEADLESS === '1' (tests only; real Meet blocks headless)
  * @property {boolean} listenOnly explicit OPENMEETING_LISTEN_ONLY=1 denies microphone access
- * @property {boolean} muteAudio env OPENMEETING_MUTE !== '0'
+ * @property {boolean} muteAudio participant playback on by default; explicit OPENMEETING_MUTE overrides
  * @property {boolean} allowAnyHost env OPENMEETING_ALLOW_ANY_HOST === '1' (tests: allow mock server URLs)
  * @property {number} lobbyTimeoutMs OPENMEETING_LOBBY_TIMEOUT_MS
  * @property {number} aloneTimeoutMs OPENMEETING_ALONE_TIMEOUT_MS (≤1 participant this long after others were seen → leave)
@@ -91,6 +91,12 @@ function parseMs(raw, fallback) {
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
+/** Explicit mute wins; passive recording keeps its silent default. */
+export function resolveMuteAudio(env, listenOnly=false) {
+  return env.OPENMEETING_MUTE === undefined || env.OPENMEETING_MUTE === ''
+    ? !!listenOnly : env.OPENMEETING_MUTE !== '0';
+}
+
 /**
  * Builds the runtime configuration. Pure apart from reading `env`; returns a fresh object.
  * @param {Record<string, string|undefined>} [env=process.env]
@@ -121,7 +127,7 @@ export function getConfig(env = process.env) {
     headless: env.OPENMEETING_HEADLESS === '1',
     manualStart: env.OPENMEETING_MANUAL_START === '1',
     listenOnly: env.OPENMEETING_LISTEN_ONLY === '1',
-    muteAudio: env.OPENMEETING_MUTE !== '0',
+    muteAudio: resolveMuteAudio(env, env.OPENMEETING_LISTEN_ONLY === '1'),
     allowAnyHost: env.OPENMEETING_ALLOW_ANY_HOST === '1',
     trackMirror: env.OPENMEETING_TRACK_MIRROR === '1',
     lobbyTimeoutMs: timeouts.lobbyTimeoutMs,
