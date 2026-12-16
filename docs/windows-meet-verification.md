@@ -1,6 +1,6 @@
 # Windows Meet verification record
 
-Scope: isolated checkout of `jaylooloomi/open-meeting-agent`, branch `codex/windows-meet-locale-audio`, baseline `v0.3.18` / `7feff7b6328437eac0042bf8d9d57cbf7b6a5fbd`. Package version remains 0.3.18; this is a development branch, not a release. The original checkout, meeting recordings, account preferences and Windows audio settings were not changed.
+Scope: isolated checkout of `jaylooloomi/open-meeting-agent`, branch `codex/windows-meet-locale-audio`, baseline `v0.3.18` / `7feff7b6328437eac0042bf8d9d57cbf7b6a5fbd`. The subsequent release preparation updates the package to 0.3.19; the implementation and offline results below are unchanged. The original checkout, meeting recordings, account preferences and Windows audio settings were not changed.
 
 ## Separate changes
 
