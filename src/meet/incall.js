@@ -27,9 +27,9 @@ const OPTION_SCOPE = ['[role="listbox"] [role="option"]', '[role="option"]'];
  */
 const CAPTION_LANG_LABELS = Object.freeze({
   ...Object.fromEntries(Object.values(LANGUAGES).map(language=>[language.caption,language.meet])),
-  'cmn-Hant-TW': ['Chinese (Mandarin, Traditional)'],
-  'cmn-Hans-CN': ['Chinese (Mandarin, Simplified)'],
-  'en-US': ['English', 'English (United States)'],
+  'cmn-Hant-TW': ['Chinese (Mandarin, Traditional)','Chinese, Mandarin (Traditional)','中文（國語，繁體）','中文 (國語，繁體)','中文（繁體）','繁體中文'],
+  'cmn-Hans-CN': ['Chinese (Mandarin, Simplified)','中文（國語，簡體）','簡體中文'],
+  'en-US': ['English', 'English (United States)','英文','英文（美國）'],
 });
 /** Shape of a caption language code (BCP-47-like: 'en-US', 'cmn-Hant-TW'). */
 const LANG_CODE_RE = /^[a-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$/;
@@ -543,17 +543,17 @@ async function setViaSettings(page, code, L) {
     if (!(await clickElement(page, { selectors: SEL.moreOptions }, { log: L, label: 'more options' }))) {
       throw new Error('"More options" button not found');
     }
-    const settings = SEL.settingsMenuItemText;
+    const settings = SEL.settingsMenuItemTexts;
     const openedSettings = await until(async () => (
-      (await clickElement(page, { texts: [settings], scope: MENU_ITEM_SCOPE }, { log: L, label: 'Settings menu item' }))
-      || (await clickElement(page, { texts: [settings], scope: MENU_ITEM_SCOPE, exact: false }, { log: L, label: 'Settings menu item' }))
+      (await clickElement(page, { texts: settings, scope: MENU_ITEM_SCOPE }, { log: L, label: 'Settings menu item' }))
+      || (await clickElement(page, { texts: settings, scope: MENU_ITEM_SCOPE, exact: false }, { log: L, label: 'Settings menu item' }))
     ), 3000);
     if (!openedSettings) throw new Error('"Settings" menu item not found');
     dialogOpen = true;
 
     const tab = await until(async () => (
       (await clickElement(page, { selectors: SEL.captionsSettingsTab }, { log: L, label: 'Captions tab' }))
-      || (await clickElement(page, { texts: ['Captions'], scope: SETTINGS_TAB_SCOPE }, { log: L, label: 'Captions tab (by text)' }))
+      || (await clickElement(page, { texts: SEL.captionsSettingsTabTexts, scope: SETTINGS_TAB_SCOPE }, { log: L, label: 'Captions tab (by text)' }))
     ), 5000);
     if (!tab) throw new Error('"Captions" settings tab not found');
 

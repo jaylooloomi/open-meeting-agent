@@ -1,3 +1,4 @@
+import {normalizeUiLanguage} from './meet/ui-language.js';
 // Find / launch the real installed Chrome with a dedicated profile and a CDP port,
 // connect Playwright to it over CDP, and shut it down again (spec 5.4).
 //
@@ -71,11 +72,11 @@ export function findChrome(env = process.env) {
  * @param {{ profileDir: string, port: number, headless?: boolean, muteAudio?: boolean, windowSize?: string }} opts
  * @returns {string[]}
  */
-export function chromeArgs({ profileDir, port, headless = false, muteAudio = false, windowSize = '1280,800' }) {
+export function chromeArgs({ profileDir, port, headless = false, muteAudio = false, windowSize = '1280,800', uiLanguage='zh-TW' }) {
   const args = [
     `--user-data-dir=${profileDir}`,
     `--remote-debugging-port=${port}`,
-    '--lang=en-US',
+    `--lang=${normalizeUiLanguage(uiLanguage)}`,
     '--no-first-run',
     '--no-default-browser-check',
     '--autoplay-policy=no-user-gesture-required',
@@ -216,7 +217,7 @@ function killTree(proc) {
  * @throws {Error} code 'chrome_not_found' | 'chrome_launch_failed'
  */
 export async function launchChrome({
-  chromePath, profileDir, headless = false, muteAudio = true, log, startUrl = 'about:blank', extraArgs = [],
+  chromePath, profileDir, headless = false, muteAudio = true, uiLanguage='zh-TW', log, startUrl = 'about:blank', extraArgs = [],
 } = /** @type {any} */ ({})) {
   if (!profileDir) throw new TypeError('launchChrome: profileDir is required');
   const exe = chromePath || findChrome();
@@ -232,7 +233,7 @@ export async function launchChrome({
     throw err;
   }
   const port = await getFreePort();
-  const args = [...chromeArgs({ profileDir: userDataDir, port, headless, muteAudio }), ...extraArgs, startUrl];
+  const args = [...chromeArgs({ profileDir: userDataDir, port, headless, muteAudio, uiLanguage }), ...extraArgs, startUrl];
 
   say(log, 'info', `chrome: launching ${exe} (port ${port}, profile ${userDataDir}, headless=${!!headless})`);
   const proc = spawn(exe, args, { stdio: 'ignore' });

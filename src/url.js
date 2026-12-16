@@ -1,3 +1,4 @@
+import {meetUiLanguage} from './meet/ui-language.js';
 // Google Meet URL parsing / normalization.
 
 const MEET_HOST = 'meet.google.com';
@@ -7,6 +8,8 @@ const CODE_RE = /^[a-z]{3}-[a-z]{4}-[a-z]{3}$/;
 const NON_MEETING_PATHS = new Set(['new', 'landing']);
 const LEADING_WRAP = /^[<([{"'`「『（]+/;
 const TRAILING_WRAP = /[>)\]}"'`.,;:!?。，、；：！？」』）]+$/;
+
+function requestedUiLanguage(value,fallback){try{return meetUiLanguage(value || fallback);}catch{return meetUiLanguage(fallback);}}
 
 function notMeet() {
   return new Error('not_a_meet_url');
@@ -61,7 +64,7 @@ function codeFromSegment(segment) {
  * @param {string[]} segments cleaned, non-empty path segments on meet.google.com
  * @param {string|null} authuser
  */
-function buildMeet(segments, authuser) {
+function buildMeet(segments, authuser, uiLanguage) {
   if (segments.length === 0) throw notMeet();
   if (segments[0] === 'lookup' && segments.length < 2) throw notMeet();
   if (segments.length === 1 && NON_MEETING_PATHS.has(segments[0])) throw notMeet();
@@ -69,7 +72,7 @@ function buildMeet(segments, authuser) {
   if (!code) throw notMeet();
   const qs = new URLSearchParams();
   if (authuser) qs.set('authuser', authuser);
-  qs.set('hl', 'en');
+  qs.set('hl', meetUiLanguage(uiLanguage));
   return { code, url: `https://${MEET_HOST}/${segments.join('/')}?${qs}` };
 }
 
@@ -83,19 +86,19 @@ function buildMeet(segments, authuser) {
  *
  * @param {unknown} input user-supplied link / code
  * @param {{ allowAnyHost?: boolean }} [opts] allowAnyHost: accept non-Meet http(s) hosts
- *   (tests / mock server); their scheme, host, port, path and query are kept, `hl=en` is set.
- * @returns {{ code: string, url: string }} `url` is `https://meet.google.com/<path>?hl=en`
+ *   (tests / mock server); their scheme, host, port, path and query are kept, `hl=zh-TW` is set.
+ * @returns {{ code: string, url: string }} `url` is `https://meet.google.com/<path>?hl=zh-TW`
  *   (only `authuser` is kept from the original query).
  * @throws {Error} `Error('not_a_meet_url')` for empty/garbage input or non-Meet hosts.
  */
-export function parseMeetUrl(input, { allowAnyHost = false } = {}) {
+export function parseMeetUrl(input, { allowAnyHost = false, uiLanguage='zh-TW' } = {}) {
   if (typeof input !== 'string') throw notMeet();
   const trimmed = input.trim();
   if (!trimmed) throw notMeet();
   const candidate = pickCandidate(trimmed, allowAnyHost);
   if (!candidate) throw notMeet();
 
-  if (CODE_RE.test(candidate.toLowerCase())) return buildMeet([candidate.toLowerCase()], null);
+  if (CODE_RE.test(candidate.toLowerCase())) return buildMeet([candidate.toLowerCase()], null, uiLanguage);
 
   const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(candidate);
   /** @type {URL} */
@@ -117,17 +120,17 @@ export function parseMeetUrl(input, { allowAnyHost = false } = {}) {
       segs = segs.slice(1);
     }
     const cleaned = segs.map(cleanSegment).filter(Boolean);
-    return buildMeet(cleaned, u.searchParams.get('authuser'));
+    return buildMeet(cleaned, u.searchParams.get('authuser'), requestedUiLanguage(u.searchParams.get('hl'), uiLanguage));
   }
 
   if (!allowAnyHost) throw notMeet();
 
-  // Any host (tests / mock server): keep scheme, host, port, path, query; drop hash; set hl=en.
+  // Any host (tests / mock server): keep scheme, host, port, path, query; drop hash; set the UI language.
   if (rawSegments.length === 0) throw notMeet();
   const code = codeFromSegment(rawSegments[rawSegments.length - 1]);
   if (!code) throw notMeet();
   u.hash = '';
   u.pathname = u.pathname.replace(/\/+$/, '');
-  u.searchParams.set('hl', 'en');
+  u.searchParams.set('hl', meetUiLanguage(requestedUiLanguage(u.searchParams.get('hl'), uiLanguage)));
   return { code, url: u.toString() };
 }

@@ -1,3 +1,4 @@
+import {normalizeUiLanguage} from './meet/ui-language.js';
 import {readMeetingPreferences,LANGUAGES} from './meeting-preferences.js';
 // Paths + defaults for openmeeting, with environment overrides.
 import fs from 'node:fs';
@@ -116,6 +117,7 @@ export function getConfig(env = process.env) {
     chromePath: env.CHROME_PATH || null,
     displayName: env.OPENMEETING_NAME || DEFAULT_DISPLAY_NAME,
     captionLang: env.OPENMEETING_CAPTION_LANG || LANGUAGES[savedLanguage.preferences.spokenLanguage].caption,
+    uiLanguage: normalizeUiLanguage(env.OPENMEETING_UI_LANG),
     headless: env.OPENMEETING_HEADLESS === '1',
     manualStart: env.OPENMEETING_MANUAL_START === '1',
     listenOnly: env.OPENMEETING_LISTEN_ONLY === '1',

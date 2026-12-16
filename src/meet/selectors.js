@@ -1,7 +1,7 @@
 /**
  * Every Google Meet selector and text matcher lives here, so a Meet UI change is patched in
- * exactly one place. Meet is forced to English (`--lang=en-US` + `?hl=en`), so the text
- * matchers below are English UI strings.
+ * exactly one place. Stable attributes are preferred; label fallbacks support English
+ * and Traditional Chinese interfaces independently of caption recognition language.
  *
  * - `SEL`: CSS selectors. Arrays are tried in order; plain strings are a single selector.
  * - `TEXT`: substring matchers, compared against text normalized with {@link normalizeText}.
@@ -43,21 +43,41 @@ export const TEXT = {
   switchHere: ['Switch here'],
 };
 
+// Meet UI text fallbacks. These do not select the caption recognition language.
+for(const [key,labels] of Object.entries({
+ joinCtas:['立即加入','要求加入','提出加入要求','同時在這裡加入','仍要加入','仍要提出加入要求'],
+ continueWithoutDevices:['不使用麥克風和攝影機繼續','不使用麥克風繼續','不使用攝影機繼續'],
+ lobby:['正在要求加入','正在提出加入要求','等待主持人加入','等待主持人允許你加入','等待主持人允許您加入'],
+ denied:['拒絕你的加入要求','拒絕您的加入要求','你的加入要求遭到拒絕','你的加入要求已遭拒絕','不允許你加入'],
+ deniedFallback:['再次要求加入','再次提出加入要求'],
+ lobbyTimeout:['沒有人回應你的加入要求','沒有人回應您的加入要求'],
+ blocked:['你無法加入這場視訊通話','你無法加入這場會議','無法連線至這場視訊通話'],
+ notFound:['檢查會議代碼','無效的視訊通話名稱','會議代碼已過期','找不到會議'],
+ ended:['你已遭移出會議','你已離開會議','你已退出會議','會議已結束','通話已結束','主持人已結束所有人的會議'],
+ reconnecting:['正在重新連線','網路連線中斷','嘗試重新連線'],
+ dismiss:['知道了','關閉','繼續留在通話中','留在通話中'],
+ alone:['只有你在這裡','只有你在通話中','只有你一個人','沒有其他人在這裡'],
+ switchHere:['切換至這裡','切換到這裡'],
+}))TEXT[key].push(...labels);
+TEXT.deviceInvitation=['Do you want people to hear you in the meeting?','你要讓會議中的其他人聽到你的聲音嗎？','要讓會議中的其他人聽到你的聲音嗎？'];
+
 /** CSS selectors (lists are tried in order). */
 export const SEL = {
-  nameInput: ['input[type="text"][aria-label="Your name"]', 'input[jsname][type="text"]:not([aria-hidden="true"])', 'input[placeholder*="name" i]'],
-  micOff: ['[aria-label*="Turn off microphone"]'],
-  camOff: ['[aria-label*="Turn off camera"]'],
-  leave: ['button[aria-label="Leave call"]', 'button[jsname="CQylAd"]'],
-  captionsTurnOn: ['button[aria-label="Turn on captions"]', 'button[aria-label="Captions and translation"]'],
-  captionsTurnOff: ['button[aria-label="Turn off captions"]'],
+  nameInput: ['input[type="text"][aria-label="Your name"]', 'input[jsname][type="text"]:not([aria-hidden="true"])', 'input[placeholder*="name" i]', '[aria-label*="你的名稱"]','[aria-label*="您的名稱"]'],
+  micOff: ['[aria-label*="Turn off microphone"]', '[aria-label*="關閉麥克風"]'],
+  camOff: ['[aria-label*="Turn off camera"]', '[aria-label*="關閉攝影機"]'],
+  leave: ['button[jsname="CQylAd"]', 'button[aria-label="Leave call"]', '[aria-label*="退出通話"]','[aria-label*="離開通話"]','[aria-label*="離開會議"]'],
+  captionsTurnOn: ['button[aria-label="Turn on captions"]', 'button[aria-label="Captions and translation"]', '[aria-label*="開啟字幕"]','[aria-label*="字幕和翻譯"]'],
+  captionsTurnOff: ['button[aria-label="Turn off captions"]', '[aria-label*="關閉字幕"]'],
   participantTile: '[data-participant-id]',
   selfName: '[data-self-name]',
   avatarCount: '[data-avatar-count]',
-  peopleButton: 'button[aria-label^="People"]',
-  moreOptions: ['button[aria-label="More options"]'],
+  peopleButton: 'button[aria-label^="People"],button[aria-label^="參與者"],button[aria-label^="顯示所有人"]',
+  moreOptions: ['button[aria-label="More options"]', '[aria-label*="更多選項"]'],
   settingsMenuItemText: 'Settings',
-  captionsSettingsTab: ['button[aria-label="Captions"]'],
+  settingsMenuItemTexts:['Settings','設定'],
+  captionsSettingsTabTexts:['Captions','字幕'],
+  captionsSettingsTab: ['button[aria-label="Captions"]', '[role="tab"][aria-label="字幕"]', 'button[aria-label="字幕"]'],
   /**
    * Settings > Captions list item. Function-valued, so it is dropped by serializableSel().
    * @param {string} code caption language code, e.g. 'cmn-Hant-TW'
@@ -67,15 +87,15 @@ export const SEL = {
    * Addition to spec 5.5 (verified Sep-Oct 2026 Meet DOM): while captions are on, the caption
    * bar shows a "Meeting language" combobox; clicking it opens a `[role=listbox]`.
    */
-  captionLangCombobox: ['[role="combobox"][aria-label="Meeting language"]'],
+  captionLangCombobox: ['[role="combobox"][aria-label="Meeting language"]', '[role="combobox"][aria-label="會議語言"]'],
   /**
    * Options of that listbox, as templates: `{code}` stands for the BCP-47 caption language code
    * (`data-value`, e.g. "cmn-Hant-TW"). Plain strings so the list stays serializable; fill it
    * with {@link captionLangOptionSelectors}.
    */
   captionLangOption: ['li[role="option"][data-value="{code}"]', '[role="option"][data-value="{code}"]'],
-  closeDialog: ['button[aria-label="Close dialog"]', 'button[aria-label="Close dialogue"]'],
-  captionRegion: ['[role="region"][aria-label="Captions"]', 'div[role="region"][tabindex="0"]', '.vNKgIf'],
+  closeDialog: ['button[aria-label="Close dialog"]', 'button[aria-label="Close dialogue"]', '[aria-label*="關閉對話方塊"]','[aria-label*="關閉對話框"]'],
+  captionRegion: ['[role="region"][aria-label="Captions"]', 'div[role="region"][tabindex="0"]', '.vNKgIf', '[role="region"][aria-label="字幕"]'],
   captionBlock: '.nMcdL',
   captionSpeaker: '.NWpY1d',
   captionText: '.ygicle',

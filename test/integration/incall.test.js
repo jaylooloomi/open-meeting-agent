@@ -1,10 +1,12 @@
+import {installCaptionObserver} from '../../src/page/caption-observer.js';
+import {serializableSel} from '../../src/meet/selectors.js';
 // ensureCaptions and the prejoin safety rules against small inline pages in headless Chrome.
 // Pages are served from a fake origin via request interception (no network, no server).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
-import { ensureCaptions, getCaptionLanguage, setCaptionLanguage } from '../../src/meet/incall.js';
-import { JoinError, joinMeeting, dismissDevicePrompt } from '../../src/meet/join.js';
+import { ensureCaptions, getCaptionLanguage, setCaptionLanguage, leaveCall } from '../../src/meet/incall.js';
+import { JoinError, joinMeeting, dismissDevicePrompt, takeSnapshot } from '../../src/meet/join.js';
 
 const ORIGIN = 'http://incall-fixtures.test';
 
@@ -33,8 +35,12 @@ after(async () => {
 });
 
 /** Register a page and open it in a fresh tab. @param {string} name @param {string} body */
-async function open(name, body) {
-  PAGES[`/${name}`] = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Meet</title></head><body>${body}</body></html>`;
+async function open(name, body, uiLanguage='en') {
+  if(uiLanguage==='zh-TW'){
+    const labels={'Join now':'立即加入','Turn off microphone':'關閉麥克風','Turn on microphone':'開啟麥克風','Turn off camera':'關閉攝影機','Turn on camera':'開啟攝影機','Leave call':'離開通話','Turn off captions':'關閉字幕','Turn on captions':'開啟字幕','Meeting language':'會議語言','More options':'更多選項','Close dialog':'關閉對話方塊','Captions':'字幕','Settings':'設定','Chinese (Mandarin, Traditional)':'中文（國語，繁體）','Chinese (Mandarin, Simplified)':'中文（國語，簡體）','English':'英文'};
+    for(const [english,chinese] of Object.entries(labels))body=body.replaceAll(english,chinese);
+  }
+  PAGES[`/${name}`] = `<!doctype html><html lang="${uiLanguage}"><head><meta charset="utf-8"><title>Meet</title></head><body>${body}</body></html>`;
   const page = await context.newPage();
   await page.goto(`${ORIGIN}/${name}`);
   return page;
@@ -261,7 +267,7 @@ async function openLangPage(o = {}) {
         };
         $('close').onclick = () => { events.push('close'); $('dlg').style.display = 'none'; $('panel').style.display = 'none'; };
       }
-    </script>`);
+    </script>`,o.uiLanguage);
 }
 
 /** @param {import('playwright-core').Page} page */
@@ -402,4 +408,46 @@ test('setCaptionLanguage: language offered nowhere → false, picker and dialog 
   } finally {
     await page.close();
   }
+});
+
+
+for(const uiLanguage of ['en','zh-TW'])for(const viaSettings of [false,true])test(`localized caption language controls ${uiLanguage} settings=${viaSettings}`,async()=>{
+ const page=await openLangPage({uiLanguage,brokenOption:viaSettings});
+ try{
+  assert.equal(await setCaptionLanguage(page,'cmn-Hant-TW'),true);
+  assert.equal(await getCaptionLanguage(page),'cmn-Hant-TW');
+  assert.equal((await pageState(page)).via,viaSettings?'settings':'combobox');
+  assert.equal(await setCaptionLanguage(page,'en-US'),true);
+  assert.equal(await getCaptionLanguage(page),'en-US');
+ }finally{await page.close();}
+});
+
+for(const uiLanguage of ['en','zh-TW'])test(`localized join microphone captions capture leave ${uiLanguage}`,async()=>{
+ const page=await open('localized-flow-'+uiLanguage,`
+ <div id="pre">
+ <button id="pre-mic" aria-label="Turn off microphone" onclick="this.setAttribute('aria-label','Turn on microphone')">mic</button>
+ <button aria-label="Turn off camera" onclick="this.setAttribute('aria-label','Turn on camera')">cam</button>
+ <button onclick="window.joinedMuted=document.getElementById('pre-mic').getAttribute('aria-label')==='Turn on microphone';document.getElementById('pre').remove();document.getElementById('call').hidden=false;">Join now</button>
+ </div>
+ <div id="call" hidden><div data-participant-id="self">Tester</div>
+ <button id="call-mic" aria-label="Turn on microphone" onclick="this.setAttribute('aria-label',this.getAttribute('aria-label')==='Turn on microphone'?'Turn off microphone':'Turn on microphone')">mic</button>
+ <button jsname="CQylAd" aria-label="Leave call" onclick="document.getElementById('call').remove();document.body.append('You left the meeting')">leave</button>
+ <button id="cc" aria-label="Turn on captions" onclick="const r=document.getElementById('cap');r.hidden=!r.hidden;this.setAttribute('aria-label',r.hidden?'Turn on captions':'Turn off captions')">cc</button>
+ <div id="cap" role="region" aria-label="Captions" hidden><div class="nMcdL"><span class="NWpY1d">第二端</span><div class="ygicle">離線字幕測試</div></div></div>
+ </div>`,uiLanguage);
+ try{
+  await joinMeeting(page,{url:page.url(),displayName:'Tester',meetingOrigin:ORIGIN,pollMs:10,inCallPolls:1,prejoinTimeoutMs:5000});
+  assert.equal(await page.evaluate(()=>window.joinedMuted),true);
+  assert.equal((await takeSnapshot(page)).micOn,false);
+  await page.locator('#call-mic').click();assert.equal((await takeSnapshot(page)).micOn,true);
+  const payloads=[];await page.exposeFunction('__omCaptions',payload=>payloads.push(payload));
+  await page.evaluate(installCaptionObserver,serializableSel());
+  assert.equal(await ensureCaptions(page,{verifyMs:1000}),true);
+  await page.waitForFunction(()=>document.getElementById('cap').hidden===false);
+  await new Promise(resolve=>setTimeout(resolve,350));
+  assert.ok(payloads.some(p=>p.blocks?.some(b=>b.text==='離線字幕測試')));
+  await page.locator('#cc').click();assert.equal((await takeSnapshot(page)).captionsOn,false);
+  assert.equal(await ensureCaptions(page,{verifyMs:1000}),true);
+  await leaveCall(page);assert.match(await page.locator('body').innerText(),/You left the meeting/);
+ }finally{await page.close();}
 });

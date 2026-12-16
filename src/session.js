@@ -632,6 +632,7 @@ export async function runSession(opts) {
       profileDir: config.profileDir,
       headless: config.headless,
       muteAudio: config.muteAudio,
+      uiLanguage:new URL(url).searchParams.get('hl') || config.uiLanguage,
       log: sub('chrome'),
     });
     const conn = await connectChrome(chrome.cdpUrl);

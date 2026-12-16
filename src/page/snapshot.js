@@ -30,7 +30,7 @@
  */
 export function collectSnapshot(SEL_SERIALIZABLE, TEXT) {
   const MAX_TEXT = 20000;
-  const PREVIEW_TILE_TEXT = 'Backgrounds and effects';
+  const PREVIEW_TILE_TEXT = ['Backgrounds and effects','背景和效果','背景與效果'];
 
   /** @type {any} */ let sel = SEL_SERIALIZABLE;
   /** @type {any} */ let text = TEXT;
@@ -136,8 +136,7 @@ export function collectSnapshot(SEL_SERIALIZABLE, TEXT) {
 
   // --- participant tiles (self preview excluded; nested tiles counted once) ---
   const tiles = queryAll(sel.participantTile).filter((el) => isVisible(el)
-    && !norm(el.textContent).includes(PREVIEW_TILE_TEXT)
-    && !el.querySelector(`[aria-label*="${PREVIEW_TILE_TEXT}"]`));
+    && !PREVIEW_TILE_TEXT.some(text=>norm(el.textContent).includes(text) || el.querySelector(`[aria-label*="${text}"]`)));
   const tileSet = new Set(tiles);
   const participantTiles = tiles.filter((el) => {
     for (let p = el.parentElement; p; p = p.parentElement) if (tileSet.has(p)) return false;

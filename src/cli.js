@@ -710,9 +710,9 @@ function workerOutTail(dir) {
  * @param {{ profileDir: string, chromeArgs: (o: any) => string[] }} o
  * @returns {string[]}
  */
-export function loginArgs({ profileDir, chromeArgs }) {
+export function loginArgs({ profileDir, chromeArgs, uiLanguage='zh-TW' }) {
   return [
-    ...chromeArgs({ profileDir, port: 0, headless: false, muteAudio: false })
+    ...chromeArgs({ profileDir, port: 0, headless: false, muteAudio: false, uiLanguage })
       .filter((a) => !a.startsWith('--remote-debugging-port')),
     LOGIN_URL,
   ];
@@ -781,7 +781,7 @@ async function cmdJoin(ctx, pos, flags) {
   let parsed;
   const teamsUrl = parseTeamsUrl(input);
   try {
-    parsed = teamsUrl ? {url:teamsUrl,code:'teams-audio'} : parseMeetUrl(input, { allowAnyHost: config.allowAnyHost });
+    parsed = teamsUrl ? {url:teamsUrl,code:'teams-audio'} : parseMeetUrl(input, { allowAnyHost: config.allowAnyHost, uiLanguage:config.uiLanguage });
   } catch {
     err(`這不是有效的 Google Meet 連結：${input}`);
     err('請貼上像 https://meet.google.com/abc-defg-hij 這樣的連結或會議代碼。');
@@ -1070,7 +1070,7 @@ async function cmdLogin(ctx) {
   out('  3. 建議到 https://myaccount.google.com/language 把該帳號的語言設成 English (United States)，讓 Meet 介面文字穩定。');
   out('  4. 完成後直接關閉這個 Chrome 視窗，這個指令就會結束。');
   out(`PROFILE_DIR=${config.profileDir}`);
-  const child = spawn(exe, loginArgs({ profileDir: config.profileDir, chromeArgs }), { stdio: 'ignore', windowsHide: false });
+  const child = spawn(exe, loginArgs({ profileDir: config.profileDir, chromeArgs, uiLanguage:config.uiLanguage }), { stdio: 'ignore', windowsHide: false });
   const code = await new Promise((resolve) => {
     child.once('error', (e) => {
       err(`無法啟動 Chrome：${e.message}`);

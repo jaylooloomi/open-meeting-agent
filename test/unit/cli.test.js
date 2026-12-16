@@ -215,7 +215,7 @@ test('join: creates the meeting dir + status, spawns the worker, prints MEETING_
   assert.equal(o.DISPLAY_NAME, 'Arthur Bot');
   assert.equal(calls.length, 1);
   assert.equal(calls[0].dir, o.MEETING_DIR);
-  assert.equal(calls[0].url, 'https://meet.google.com/abc-defg-hij?hl=en');
+  assert.equal(calls[0].url, 'https://meet.google.com/abc-defg-hij?hl=zh-TW');
   assert.equal(calls[0].captionLang, 'en-US');
   assert.equal(calls[0].displayName, 'Arthur Bot');
   const st = readStatus(o.MEETING_DIR);
@@ -244,7 +244,7 @@ test('join: mock-server URLs need OPENMEETING_ALLOW_ANY_HOST=1', async () => {
   const calls = [];
   const r = await run(['join', url], { home, env: { OPENMEETING_ALLOW_ANY_HOST: '1' }, spawnWorker: (o) => { calls.push(o); return 7; } });
   assert.equal(r.code, 0);
-  assert.equal(calls[0].url, 'http://127.0.0.1:5555/abc-defg-hij?scenario=happy&hl=en');
+  assert.equal(calls[0].url, 'http://127.0.0.1:5555/abc-defg-hij?scenario=happy&hl=zh-TW');
 });
 
 test('join: a worker that cannot be spawned → status failed/crashed, exit 1', async () => {
@@ -570,7 +570,7 @@ test('leave: unknown meeting → exit 1', async () => {
 test('loginArgs: bot profile at accounts.google.com, no remote debugging / headless / mute', () => {
   const args = loginArgs({ profileDir: 'D:\\x\\chrome-profile', chromeArgs });
   assert.ok(args.includes('--user-data-dir=D:\\x\\chrome-profile'));
-  assert.ok(args.includes('--lang=en-US'));
+  assert.ok(args.includes('--lang=zh-TW'));
   assert.equal(args.at(-1), 'https://accounts.google.com/');
   assert.ok(!args.some((a) => a.startsWith('--remote-debugging')), 'no CDP port');
   assert.ok(!args.some((a) => a.startsWith('--headless') || a === '--mute-audio' || a === '--enable-automation'));

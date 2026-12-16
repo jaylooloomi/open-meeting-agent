@@ -16,7 +16,7 @@ function requiredFlags(profileDir, port, windowSize = '1280,800') {
   return [
     `--user-data-dir=${profileDir}`,
     `--remote-debugging-port=${port}`,
-    '--lang=en-US',
+    '--lang=zh-TW',
     '--no-first-run',
     '--no-default-browser-check',
     '--autoplay-policy=no-user-gesture-required',

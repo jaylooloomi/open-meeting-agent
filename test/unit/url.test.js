@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseMeetUrl } from '../../src/url.js';
 
-const MEET = 'https://meet.google.com/abc-defg-hij?hl=en';
+const MEET = 'https://meet.google.com/abc-defg-hij?hl=zh-TW';
 
 /** @param {unknown} input @param {object} [opts] */
 function throwsNotMeet(input, opts) {
@@ -41,14 +41,14 @@ test('extra query and hash are dropped', () => {
   assert.deepEqual(parseMeetUrl('https://meet.google.com/abc-defg-hij#x'), { code: 'abc-defg-hij', url: MEET });
 });
 
-test('authuser is kept, pli dropped, hl=en appended', () => {
+test('authuser is kept, pli dropped, hl=zh-TW appended', () => {
   assert.deepEqual(parseMeetUrl('meet.google.com/abc-defg-hij?authuser=1&pli=1'), {
     code: 'abc-defg-hij',
-    url: 'https://meet.google.com/abc-defg-hij?authuser=1&hl=en',
+    url: 'https://meet.google.com/abc-defg-hij?authuser=1&hl=zh-TW',
   });
 });
 
-test('existing hl is replaced by hl=en', () => {
+test('existing Traditional Chinese UI language is preserved', () => {
   assert.deepEqual(parseMeetUrl('https://meet.google.com/abc-defg-hij?hl=zh-TW'), {
     code: 'abc-defg-hij',
     url: MEET,
@@ -95,22 +95,22 @@ test('wrapping brackets/quotes and trailing punctuation are stripped', () => {
 test('lookup paths', () => {
   assert.deepEqual(parseMeetUrl('https://meet.google.com/lookup/AbCdEf1234'), {
     code: 'abcdef1234',
-    url: 'https://meet.google.com/lookup/abcdef1234?hl=en',
+    url: 'https://meet.google.com/lookup/abcdef1234?hl=zh-TW',
   });
   assert.deepEqual(parseMeetUrl('meet.google.com/lookup/abcdef1234/?authuser=0&pli=1'), {
     code: 'abcdef1234',
-    url: 'https://meet.google.com/lookup/abcdef1234?authuser=0&hl=en',
+    url: 'https://meet.google.com/lookup/abcdef1234?authuser=0&hl=zh-TW',
   });
 });
 
 test('non-standard code path: code is the sanitized last segment', () => {
   assert.deepEqual(parseMeetUrl('https://meet.google.com/abcdefghij'), {
     code: 'abcdefghij',
-    url: 'https://meet.google.com/abcdefghij?hl=en',
+    url: 'https://meet.google.com/abcdefghij?hl=zh-TW',
   });
   assert.deepEqual(parseMeetUrl('https://meet.google.com/My_Room.1'), {
     code: 'myroom1',
-    url: 'https://meet.google.com/my_room1?hl=en',
+    url: 'https://meet.google.com/my_room1?hl=zh-TW',
   });
 });
 
@@ -160,28 +160,28 @@ test('empty and garbage input throws not_a_meet_url', () => {
   throwsNotMeet('://meet');
 });
 
-test('allowAnyHost keeps host/scheme/port and appends hl=en', () => {
+test('allowAnyHost keeps host/scheme/port and appends hl=zh-TW', () => {
   assert.deepEqual(parseMeetUrl('http://127.0.0.1:5555/abc-defg-hij', { allowAnyHost: true }), {
     code: 'abc-defg-hij',
-    url: 'http://127.0.0.1:5555/abc-defg-hij?hl=en',
+    url: 'http://127.0.0.1:5555/abc-defg-hij?hl=zh-TW',
   });
   assert.deepEqual(parseMeetUrl('  http://localhost:8080/abc-defg-hij/  ', { allowAnyHost: true }), {
     code: 'abc-defg-hij',
-    url: 'http://localhost:8080/abc-defg-hij?hl=en',
+    url: 'http://localhost:8080/abc-defg-hij?hl=zh-TW',
   });
 });
 
 test('allowAnyHost keeps the mock server query (e.g. scenario) and drops the hash', () => {
   assert.deepEqual(
     parseMeetUrl('http://127.0.0.1:5555/abc-defg-hij?scenario=happy&hl=de#x', { allowAnyHost: true }),
-    { code: 'abc-defg-hij', url: 'http://127.0.0.1:5555/abc-defg-hij?scenario=happy&hl=en' },
+    { code: 'abc-defg-hij', url: 'http://127.0.0.1:5555/abc-defg-hij?scenario=happy&hl=zh-TW' },
   );
 });
 
 test('allowAnyHost still normalizes real meet URLs the meet way', () => {
   assert.deepEqual(parseMeetUrl('meet.google.com/abc-defg-hij?authuser=1&pli=1', { allowAnyHost: true }), {
     code: 'abc-defg-hij',
-    url: 'https://meet.google.com/abc-defg-hij?authuser=1&hl=en',
+    url: 'https://meet.google.com/abc-defg-hij?authuser=1&hl=zh-TW',
   });
   assert.deepEqual(parseMeetUrl('abc-defg-hij', { allowAnyHost: true }), { code: 'abc-defg-hij', url: MEET });
 });

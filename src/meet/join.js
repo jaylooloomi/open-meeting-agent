@@ -221,7 +221,7 @@ export async function dismissDevicePrompt(page, { log } = {}) {
   let button;
   try {
     const dialog = page.locator('[role="dialog"], [role="alertdialog"]')
-      .filter({ hasText: 'Do you want people to hear you in the meeting?' });
+      .filter({ hasText: new RegExp(TEXT.deviceInvitation.map(text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')) });
     const close = dialog.locator(SEL.closeDialog.join(',')).first();
     if (!(await close.isVisible())) return false;
     button = await close.elementHandle();
