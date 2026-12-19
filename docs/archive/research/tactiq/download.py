@@ -1,6 +1,6 @@
 import urllib.request,pathlib,re,json,html,hashlib,datetime
 from html.parser import HTMLParser
-root=pathlib.Path('research/tactiq'); ua={'User-Agent':'Mozilla/5.0'}
+root=pathlib.Path('docs/archive/research/tactiq'); ua={'User-Agent':'Mozilla/5.0'}
 class Text(HTMLParser):
  def __init__(self):super().__init__();self.out=[];self.skip=0
  def handle_starttag(self,t,a):

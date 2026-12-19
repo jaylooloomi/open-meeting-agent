@@ -27,9 +27,9 @@ C:\Users\User\AppData\Local\Google\Chrome\User Data\Profile 3\Extensions\fggkacc
 從專案根目錄執行（需要網路；inspect.py 的擴充功能路徑目前對應本機）：
 
 ```powershell
-.venv-stt\Scripts\python.exe research/tactiq/inspect.py
-.venv-stt\Scripts\python.exe research/tactiq/download.py
-.venv-stt\Scripts\python.exe research/tactiq/index-evidence.py
+.venv-stt\Scripts\python.exe docs/archive/research/tactiq/inspect.py
+.venv-stt\Scripts\python.exe docs/archive/research/tactiq/download.py
+.venv-stt\Scripts\python.exe docs/archive/research/tactiq/index-evidence.py
 ```
 
 這些操作不加入會議、不上傳錄音，也不啟動正式擷取。既有自主會議 PoC 的未提交檔案原樣保留。

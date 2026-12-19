@@ -27,3 +27,7 @@ google-calendar-client.json
 google-calendar-token.json*
 cue-preferences.json*
 summary-cli.json*
+
+# Local agent run state
+.agent-pipeline/
+.local/

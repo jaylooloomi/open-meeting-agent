@@ -20,7 +20,7 @@
 - 預期：清空舊逐字稿／計數／進入Meet連結，顯示空態。
 - 實際：標頭已是尚無會議，但仍顯示DELETED_PRIVATE_TEXT與1段發言。空清單分支提早return，沒有清除既有畫面。
 - Console／Page Error：[]；無Runtime Error。這是資料／隱私呈現缺陷。
-- [失敗截圖](docs/qa/evidence/BUG-001/failure.png)、[assertion](docs/qa/evidence/BUG-001/failure.txt)、[console完整內容](docs/qa/evidence/BUG-001/console.json)。
+- [失敗截圖](evidence/BUG-001/failure.png)、[assertion](evidence/BUG-001/failure.txt)、[console完整內容](evidence/BUG-001/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/E2E-03_deleting_the_last_meeting_removes_private_content_from_the_viewer/trace.zip`。
 
 ## BUG-002 — 無效深層連結默默改顯示另一場會議，URL仍指向不存在ID
@@ -33,7 +33,7 @@
 - 預期：顯示找不到會議，或明確fallback並同步URL為latest。
 - 實際：UI顯示UNRELATED_LATEST，URL仍?id=missing；分享／重新整理時目標與畫面不一致。
 - Console／Page Error：[]；無Runtime Error。
-- [失敗截圖](docs/qa/evidence/BUG-002/failure.png)、[assertion](docs/qa/evidence/BUG-002/failure.txt)、[console完整內容](docs/qa/evidence/BUG-002/console.json)。
+- [失敗截圖](evidence/BUG-002/failure.png)、[assertion](evidence/BUG-002/failure.txt)、[console完整內容](evidence/BUG-002/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/E2E-05_unknown_deep_link_cannot_silently_display_latest_under_a_stale_URL/trace.zip`。
 
 ## BUG-003 — 開始Teams收音會移除source=teams，重新整理回到麥克風模式
@@ -46,7 +46,7 @@
 - 預期：模式保持Teams，且會議ID與來源query並存。
 - 實際：microphone-started以?id=...取代所有query；reload後來源值為microphone而非teams。
 - Console／Page Error：[]；無Runtime Error。
-- [失敗截圖](docs/qa/evidence/BUG-003/failure.png)、[assertion](docs/qa/evidence/BUG-003/failure.txt)、[console完整內容](docs/qa/evidence/BUG-003/console.json)。
+- [失敗截圖](evidence/BUG-003/failure.png)、[assertion](evidence/BUG-003/failure.txt)、[console完整內容](evidence/BUG-003/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/E2E-17_Teams_mode_query_survives_start_stop_and_reload/trace.zip`。
 
 ## BUG-004 — 故障注入與字面零console規則衝突
@@ -57,7 +57,7 @@
 - 預期：依本次字面規則：即使UI有錯誤提示，也不得存在任何console.error。
 - 實際：UI確實顯示錯誤且恢復案例會恢復；Chromium自己輸出Failed to load resource，strict guard按要求判Failed。沒有發現未捕獲JS Runtime Error或framework error，不能把這些資源錯誤謊稱產品崩潰。
 - Console／Page Error：Failed to load resource: the server responded with a status of 500 (Internal Server Error)；斷線為net::ERR_TIMED_OUT。
-- [失敗截圖](docs/qa/evidence/BUG-004/failure.png)、[assertion](docs/qa/evidence/BUG-004/failure.txt)、[console完整內容](docs/qa/evidence/BUG-004/console.json)。
+- [失敗截圖](evidence/BUG-004/failure.png)、[assertion](evidence/BUG-004/failure.txt)、[console完整內容](evidence/BUG-004/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/E2E-04_poll_HTTP_500_visible_error_and_strict_console/trace.zip`。
 
 ## BUG-005 — 沒有任何Teams裝置仍宣稱雙路收音已就緒
@@ -70,7 +70,7 @@
 - 預期：明確顯示沒有可用裝置，不宣稱可以開始雙路收音。
 - 實際：兩個select都空，但訊息仍為Windows雙路收音已就緒。點開始後另外擋下，未送出start；錯誤在就緒提示不是後端裝置驗證。
 - Console／Page Error：[]；無Runtime Error。
-- [失敗截圖](docs/qa/evidence/BUG-005/failure.png)、[assertion](docs/qa/evidence/BUG-005/failure.txt)、[console完整內容](docs/qa/evidence/BUG-005/console.json)。
+- [失敗截圖](evidence/BUG-005/failure.png)、[assertion](evidence/BUG-005/failure.txt)、[console完整內容](evidence/BUG-005/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/FE-06_empty_Teams_devices_do_not_claim_capture_readiness/trace.zip`。
 
 ## BUG-006 — Teams裝置請求的過期回應覆寫麥克風模式提示
@@ -83,7 +83,7 @@
 - 預期：過期回應不得覆寫新來源狀態。
 - 實際：來源已為microphone，仍顯示Windows雙路收音已就緒；devices await後沒有檢查請求世代或當前mode。
 - Console／Page Error：[]；無Runtime Error。
-- [失敗截圖](docs/qa/evidence/BUG-006/failure.png)、[assertion](docs/qa/evidence/BUG-006/failure.txt)、[console完整內容](docs/qa/evidence/BUG-006/console.json)。
+- [失敗截圖](evidence/BUG-006/failure.png)、[assertion](evidence/BUG-006/failure.txt)、[console完整內容](evidence/BUG-006/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/FE-08_outdated_Teams_response_cannot_overwrite_current_microphone_feedback/trace.zip`。
 
 ## BUG-008 — Teams必要裝置載入期間開始按鈕仍可點擊
@@ -96,7 +96,7 @@
 - 預期：載入必要裝置期間開始按鈕disabled，待裝置有效才啟用。
 - 實際：有正在讀取提示，但開始按鈕enabled；點擊只會得到尚未選擇裝置錯誤。不是重複提交或後端安全漏洞。
 - Console／Page Error：[]；無Runtime Error。
-- [失敗截圖](docs/qa/evidence/BUG-008/failure.png)、[assertion](docs/qa/evidence/BUG-008/failure.txt)、[console完整內容](docs/qa/evidence/BUG-008/console.json)。
+- [失敗截圖](evidence/BUG-008/failure.png)、[assertion](evidence/BUG-008/failure.txt)、[console完整內容](evidence/BUG-008/console.json)。
 - 原始trace：`D:/git/openmeeting/test/.tmp/qa/confirmed-bugs/E2E-15_pending_Teams_device_request_blocks_unsafe_start_and_shows_loading/trace.zip`。
 
 ## 修復與驗收建議（未實作）
@@ -112,7 +112,7 @@
 - 嚴重度P2；案例BE-07。原始碼：src/live-server.js:64-69（JSON.parse後直接destructure，未檢查plain object）。
 - 同源POST `/api/microphone/start`，application/json，分別送 `[]`、`"text"`、`123`、`true`。
 - 預期400且不呼叫start；實際4個隔離案例均200並呼叫預設收音。這不是跨Origin繞過；現有Origin防護仍通過。
-- 這是後端契約缺陷，無前端截圖或Console；[完整assertion](docs/qa/evidence/BUG-009/failure.txt)，各body的JSON回應在同目錄invalid-start-*.json。
+- 這是後端契約缺陷，無前端截圖或Console；[完整assertion](evidence/BUG-009/failure.txt)，各body的JSON回應在同目錄invalid-start-*.json。
 - 測試使用隔離service，沒有實際啟動麥克風／ASR或存取私人錄音。產品保持未修改，規格測試skip標記BUG-009，重現模式會失敗。
 
 ## 最終重現核對
@@ -137,7 +137,7 @@ BUG-004 保持開放為驗收限制：Chromium 在 HTTP 400/401/403/500 或連�
 
 ## 修復後故障注入複核
 
-另外啟用 16 個 BUG-004 案例實跑，16 個均在功能斷言完成後由嚴格 console guard 判定失敗（退出 1）；所有錯誤都是 Chromium `Failed to load resource`，沒有 pageerror 或其他錯誤種類。這是預期限制重現，不與兩輪正常回歸的成功混算。[當次分類與完整診斷](docs/qa/reports/repaired-fault-confirmation.json)、[原始 log](docs/qa/reports/repaired-fault-confirmation.txt)。
+另外啟用 16 個 BUG-004 案例實跑，16 個均在功能斷言完成後由嚴格 console guard 判定失敗（退出 1）；所有錯誤都是 Chromium `Failed to load resource`，沒有 pageerror 或其他錯誤種類。這是預期限制重現，不與兩輪正常回歸的成功混算。[當次分類與完整診斷](reports/repaired-fault-confirmation.json)、[原始 log](reports/repaired-fault-confirmation.txt)。
 
 ## BUG-010 — 多帳號登入後 Meet 仍使用原預設帳號
 

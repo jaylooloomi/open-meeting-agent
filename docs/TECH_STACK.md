@@ -43,7 +43,7 @@ flowchart TD
 | 會議整理 | 所屬 Codex／Claude Code Agent | [agent-summary.js](../src/agent-summary.js)、[Codex 技能](../codex/skills/openmeeting/SKILL.md)、[Claude 範本](../plugin/skills/meet/SKILL.md.tmpl)；Agent 讀取本場來源後產生摘要與草稿，不使用 Ollama 摘要後端 |
 | 持久化 | 本機檔案：JSON、JSONL、Markdown、WAV | [config.js](../src/config.js)、[workspace-data.js](../src/workspace-data.js)；沒有 SQL／NoSQL 資料庫，也沒有獨立雲端儲存後端 |
 | Windows 發佈 | Inno Setup、PowerShell、VBScript、內含 Node.js 24.13.0 | [build-windows.js](../scripts/build-windows.js)、[windows.iss](../installer/windows.iss)、[installer](../installer)；安裝、更新、解除安裝、Agent 整合與 GitHub Release 校驗下載 |
-| 測試 | Node.js Test Runner／assert、Playwright、Python unittest | [unit](../test/unit)、[qa](../test/qa)、[integration](../test/integration)、[STT](../stt)；單元、API、瀏覽器、音訊及安裝驗證，詳見 [測試報告](../TEST_SUMMARY.md) |
+| 測試 | Node.js Test Runner／assert、Playwright、Python unittest | [unit](../test/unit)、[qa](../test/qa)、[integration](../test/integration)、[STT](../stt)；單元、API、瀏覽器、音訊及安裝驗證，詳見 [測試報告](qa/TEST_SUMMARY.md) |
 
 JavaScript 執行階段唯一直接 npm 依賴是 playwright-core；語音辨識依賴另由 Python 環境管理，見 [requirements.txt](../stt/requirements.txt) 與 [requirements-live.txt](../stt/requirements-live.txt)。上表列出的固定 Python 版本來自這兩個檔案；模型檔案須另外準備，不隨小型安裝包完整內附。
 
@@ -66,4 +66,4 @@ JavaScript 執行階段唯一直接 npm 依賴是 playwright-core；語音辨識
 
 ## 驗收限制
 
-完整技術組件存在，不等於所有真人會議情境都通過。目前已知整場 ZIP 匯出的音訊可能損壞，應另行保留原始 WAV；既有跳過案例及測試範圍見 [BUG_REPORT.md](../BUG_REPORT.md) 與 [v0.3.3 QA 報告](qa/reports/release-0.3.3.md)。
+完整技術組件存在，不等於所有真人會議情境都通過。目前已知整場 ZIP 匯出的音訊可能損壞，應另行保留原始 WAV；既有跳過案例及測試範圍見 [docs/qa/BUG_REPORT.md](qa/BUG_REPORT.md) 與 [v0.3.3 QA 報告](qa/reports/release-0.3.3.md)。

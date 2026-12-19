@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 
 const root=path.resolve('.'),proof=path.join(root,'test/.tmp/readme-proof');fs.mkdirSync(proof,{recursive:true});
-const sources=['README.md','README.zh-TW.md','README.en.md'];
+const sources=['README.md','README.zh-TW.md'];
 for(const file of sources){
   const md=fs.readFileSync(file,'utf8');
   if(file!=='README.en.md') for(const alt of ['Community license','Latest GitHub release','Windows 10/11 x64','Codex, Claude Code and Antigravity','Interface languages: 繁體中文, English, 日本語, 한국어','Windows installer workflow']) {

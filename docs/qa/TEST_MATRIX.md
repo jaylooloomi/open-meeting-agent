@@ -128,7 +128,7 @@ Phase 2建立時間：任何新測試程式撰寫之前。判定依使用者合�
 | [x] NATIVE-11 | Backend | chooser 返回非會議首頁，拒絕不可信 host 與帳號索引猜測 |
 | [x] NATIVE-12 | FE-E2E | 未登入時在原生登入頁按 Enter 可接續，不讀取欄位值 |
 
-證據分開保存：早期 Google 唯讀檢查為零加入點擊；2026-10-26 後續使用者實際選帳號、主持人放行與約 121.7 秒錄音成功，字幕及錄音轉錄均含 1357。Google Meet／Arthur 仍有錯字，完整測試句未通過。見 [去識別真人結果](docs/qa/reports/native-account-live-validation.json)，不得把受控案例數當真人測試數。
+證據分開保存：早期 Google 唯讀檢查為零加入點擊；2026-10-26 後續使用者實際選帳號、主持人放行與約 121.7 秒錄音成功，字幕及錄音轉錄均含 1357。Google Meet／Arthur 仍有錯字，完整測試句未通過。見 [去識別真人結果](reports/native-account-live-validation.json)，不得把受控案例數當真人測試數。
 
 
 ## Workspace reference follow-up — 2026-10-30
@@ -304,7 +304,7 @@ These are interface-localization tests; they do not establish Japanese/Korean AS
 - [x] VIDEO-NATIVE: real synthetic encoding/decoding, nonzero muxed tone, accelerated >120s media, own-window pixel verification and owner-crash process cleanup.
 - [x] VIDEO-API: exact identity, origin, unsupported actions, no arbitrary/synthetic arguments, byte ranges and traversal rejection.
 - [x] VIDEO-UI: explicit selection/start, loading/double-submit guard, failure feedback, phone/desktop and both themes, real browser video playback and transcript offset seek.
-- [x] VIDEO-REGRESSION: 540 unit cases, 22 feature cases and 27 core/native/video/scroll cases passed; evidence and outstanding native acceptance listed in [report](docs/qa/reports/video-recording-20261103.md).
+- [x] VIDEO-REGRESSION: 540 unit cases, 22 feature cases and 27 core/native/video/scroll cases passed; evidence and outstanding native acceptance listed in [report](reports/video-recording-20261103.md).
 - Manual acceptance outstanding: actual Meet/Teams participants and screen sharing, long real-time capture, minimized/covered/mixed-DPI behavior. Synthetic tests do not mark these passed.
 
 ## 會議語言預設（方案 1）
@@ -315,7 +315,7 @@ These are interface-localization tests; they do not establish Japanese/Korean AS
 - [x] LANG-PLATFORM / Integration：Meet／Teams 德日韓字幕設定讀回，權限不足不誤報成功。
 - [x] LANG-ASR / Backend：本機多語模型使用正確語系、不下載、缺模型不走中文。
 
-驗收與重跑：[完整報告](docs/qa/reports/meeting-language-defaults-20261103.md)。真人語音準確度尚未驗證。
+驗收與重跑：[完整報告](reports/meeting-language-defaults-20261103.md)。真人語音準確度尚未驗證。
 
 
 ## 會議模板與後續追蹤

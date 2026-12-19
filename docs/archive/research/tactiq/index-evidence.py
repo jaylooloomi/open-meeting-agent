@@ -1,5 +1,5 @@
 import pathlib,re,json,urllib.request,hashlib,html
-root=pathlib.Path('research/tactiq'); ext=pathlib.Path(r'C:\Users\User\AppData\Local\Google\Chrome\User Data\Profile 3\Extensions\fggkaccpbmombhnjkjokndojfgagejfb\3.1.7320_0'); evidence=[]
+root=pathlib.Path('docs/archive/research/tactiq'); ext=pathlib.Path(r'C:\Users\User\AppData\Local\Google\Chrome\User Data\Profile 3\Extensions\fggkaccpbmombhnjkjokndojfgagejfb\3.1.7320_0'); evidence=[]
 terms={'background.js':['tactiq-rtc-meet-main','world:"MAIN"'],'googlemeet.inline.js':['captions_v2','messageVersion','RTCDataChannel.prototype.send','BTranscriptMessage','notePacket','channelReopened'],'msteams.inline.js':['main-channel','recognitionResults','msteamscalling.deref','startClosedCaption()','remoteUserEventsReceived','lightproxy.teams.microsoft.com','timestampAudioSent','closed-captions-button']}
 for name,items in terms.items():
  s=(ext/name).read_text(encoding='utf8')

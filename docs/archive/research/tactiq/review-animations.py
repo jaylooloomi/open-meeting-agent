@@ -1,6 +1,6 @@
 import pathlib,re,html,hashlib,json,urllib.request
 from PIL import Image,ImageOps,ImageDraw
-root=pathlib.Path('research/tactiq');s=(root/'official/9535734-how-to-use-tactiq-with-google-meet-meetings.html').read_text(encoding='utf8');out=[];tiles=[]
+root=pathlib.Path('docs/archive/research/tactiq');s=(root/'official/9535734-how-to-use-tactiq-with-google-meet-meetings.html').read_text(encoding='utf8');out=[];tiles=[]
 for i,u in enumerate(re.findall(r'<img[^>]+src="([^"]+\.gif[^\"]*)"',s),1):
  u=html.unescape(u);p=root/'official/assets'/(hashlib.sha256(u.encode()).hexdigest()[:16]+'.gif')
  if not p.exists():p.write_bytes(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())

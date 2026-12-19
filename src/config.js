@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 /**
  * @typedef {object} Config
  * @property {string} repoRoot   directory containing openmeeting's package.json (code location; never overridden)
- * @property {string} home       runtime data root: env OPENMEETING_HOME || repoRoot
+ * @property {string} home       runtime data root: env OPENMEETING_HOME || installed dataRoot || repoRoot/.local
  * @property {string} meetingsDir home/meetings
  * @property {string} profileDir env OPENMEETING_PROFILE || home/chrome-profile
  * @property {string|null} chromePath env CHROME_PATH || null (auto-detected in chrome.js)
@@ -102,10 +102,21 @@ export function resolveMuteAudio(env, listenOnly=false) {
  * @param {Record<string, string|undefined>} [env=process.env]
  * @returns {Config}
  */
+/**
+ * Data root for a source checkout: <repo>/.local, except older checkouts that
+ * already keep meetings in the repo root and have no .local yet.
+ * @param {string} repoRoot
+ */
+export function sourceCheckoutHome(repoRoot) {
+  const local = path.join(repoRoot, '.local');
+  if (!fs.existsSync(local) && fs.existsSync(path.join(repoRoot, 'meetings'))) return repoRoot;
+  return local;
+}
+
 export function getConfig(env = process.env) {
   let installedHome, installedPort;
   try { const installed = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'installation.json'), 'utf8')); installedHome = installed.dataRoot; installedPort = installed.port; } catch { /* source checkouts keep their existing data root */ }
-  const home = env.OPENMEETING_HOME ? path.resolve(env.OPENMEETING_HOME) : typeof installedHome === 'string' && path.isAbsolute(installedHome) ? installedHome : REPO_ROOT;
+  const home = env.OPENMEETING_HOME ? path.resolve(env.OPENMEETING_HOME) : typeof installedHome === 'string' && path.isAbsolute(installedHome) ? installedHome : sourceCheckoutHome(REPO_ROOT);
   /** @type {Record<string, number>} */
   const timeouts = {};
   for (const [key, def] of Object.entries(TIMEOUT_DEFAULTS)) {

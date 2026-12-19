@@ -5,6 +5,6 @@ for name,terms in {'msteams.inline.js':['msteamscalling','recognitionResults','f
  for term in terms:
   print('\nTERM',term)
   for m in list(re.finditer(re.escape(term),s))[:2]: print(s[max(0,m.start()-250):m.end()+1800])
-for p in pathlib.Path('research/tactiq/official').glob('*.html'):
+for p in pathlib.Path('docs/archive/research/tactiq/official').glob('*.html'):
  s=p.read_text(encoding="utf8");print(p.name, 'iframes',re.findall(r'<iframe[^>]*',s), 'video',re.findall(r'<video[^>]*',s))
 

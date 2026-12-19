@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { getConfig } from '../../src/config.js';
+import { getConfig, sourceCheckoutHome } from '../../src/config.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -13,9 +14,10 @@ test('repo root fixture sanity: contains package.json', () => {
 
 test('defaults with an empty env', () => {
   const c = getConfig({});
-  assert.equal(c.home, REPO_ROOT);
-  assert.equal(c.meetingsDir, path.join(REPO_ROOT, 'meetings'));
-  assert.equal(c.profileDir, path.join(REPO_ROOT, 'chrome-profile'));
+  const home = sourceCheckoutHome(REPO_ROOT);
+  assert.equal(c.home, home);
+  assert.equal(c.meetingsDir, path.join(home, 'meetings'));
+  assert.equal(c.profileDir, path.join(home, 'chrome-profile'));
   assert.equal(c.chromePath, null);
   assert.equal(c.displayName, 'Arthur Wang');
   assert.equal(c.captionLang, 'cmn-Hant-TW');
@@ -27,7 +29,7 @@ test('defaults with an empty env', () => {
   assert.equal(c.noOneTimeoutMs, 15 * 60_000);
   assert.equal(c.maxDurationMs, 4 * 3600_000);
   assert.equal(c.pollMs, 1500);
-  assert.equal(c.sttVenv, path.join(REPO_ROOT, '.venv-stt'));
+  assert.equal(c.sttVenv, path.join(home, '.venv-stt'));
   assert.equal(c.trackMirror, false);
   assert.equal(c.langCheckMs, 60_000);
   assert.equal(c.noAudioWarnMs, 60_000);
@@ -111,7 +113,7 @@ test('boolean flags only flip on their exact values', () => {
 
 test('empty-string env values fall back to defaults', () => {
   const c = getConfig({ OPENMEETING_HOME: '', OPENMEETING_NAME: '', CHROME_PATH: '', OPENMEETING_CAPTION_LANG: '' });
-  assert.equal(c.home, REPO_ROOT);
+  assert.equal(c.home, sourceCheckoutHome(REPO_ROOT));
   assert.equal(c.displayName, 'Arthur Wang');
   assert.equal(c.chromePath, null);
   assert.equal(c.captionLang, 'cmn-Hant-TW');
@@ -182,4 +184,15 @@ test('participant playback defaults on while explicit mute and listen-only remai
   const env={OPENMEETING_LISTEN_ONLY:listenOnly?'1':'0',...(value===undefined?{}:{OPENMEETING_MUTE:value})};
   assert.equal(getConfig(env).muteAudio,value===undefined?listenOnly:value!=='0');
  }
+});
+
+test('source checkout keeps legacy root data until .local exists', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'om-home-'));
+  try {
+    assert.equal(sourceCheckoutHome(root), path.join(root, '.local'));
+    fs.mkdirSync(path.join(root, 'meetings'));
+    assert.equal(sourceCheckoutHome(root), root);
+    fs.mkdirSync(path.join(root, '.local'));
+    assert.equal(sourceCheckoutHome(root), path.join(root, '.local'));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });

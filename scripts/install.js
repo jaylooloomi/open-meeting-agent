@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { installPlugin, renderSkillFile, runClaude as defaultRunClaude } from './install-plugin.js';
-import { getConfig } from '../src/config.js';
+import { getConfig, sourceCheckoutHome } from '../src/config.js';
 import { setupAudio } from '../src/setup-audio.js';
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -98,7 +98,7 @@ export async function main(argv, deps = {}) {
     // Check Claude before any writes so a missing optional host does not cause a partial install.
     if (claude && runClaude(['--version']).status !== 0) throw new Error('Claude Code CLI not found. Install it, or use --target codex.');
     if (!options.skipAudio) {
-      const config={...getConfig(env),repoRoot,home:path.resolve(env.OPENMEETING_HOME || repoRoot)};
+      const config={...getConfig(env),repoRoot,home:env.OPENMEETING_HOME?path.resolve(env.OPENMEETING_HOME):sourceCheckoutHome(repoRoot)};
       config.sttVenv=path.join(config.home,'.venv-stt');
       io.log('正在準備本機音訊套件與模型；首次安裝需要連網下載。');
       await (deps.setupAudio || setupAudio)(config,{log:(line)=>io.log(line)});

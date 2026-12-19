@@ -15,7 +15,7 @@ Node 24, Chrome 151 installed, Python 3.12 available via `uv`, Docker NOT requir
 Non-goals (v1): speaking in meetings, Zoom/Teams, calendar auto-join, multiple concurrent
 meetings, a separate summarization pipeline (Claude in the session writes the summary).
 
-## 2. Key facts this design relies on (from research, Oct 2026)
+## 2. Key facts this design relies on (from docs/archive/research, Oct 2026)
 
 - The Google Meet REST API cannot join meetings or stream audio; Meet's own transcripts are
   paid-only and have **no Chinese**. → a browser bot is the only free way in.

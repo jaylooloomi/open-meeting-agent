@@ -1,5 +1,5 @@
 import urllib.request,pathlib,re,json,hashlib
-root=pathlib.Path('research/tactiq'); ext=pathlib.Path(r'C:\Users\User\AppData\Local\Google\Chrome\User Data\Profile 3\Extensions\fggkaccpbmombhnjkjokndojfgagejfb\3.1.7320_0')
+root=pathlib.Path('docs/archive/research/tactiq'); ext=pathlib.Path(r'C:\Users\User\AppData\Local\Google\Chrome\User Data\Profile 3\Extensions\fggkaccpbmombhnjkjokndojfgagejfb\3.1.7320_0')
 urls={'google-meet':'https://help.tactiq.io/en/articles/9535734-how-to-use-tactiq-with-google-meet-meetings','teams':'https://help.tactiq.io/en/articles/9560779-how-to-use-tactiq-with-microsoft-teams-meetings','mcp':'https://help.tactiq.io/en/articles/14883619-connecting-tactiq-mcp-server'}
 for name,url in urls.items():
  data=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})).read(); (root/'official'/f'{name}.html').write_bytes(data)

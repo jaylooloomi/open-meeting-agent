@@ -74,7 +74,7 @@ test('dry-run has no filesystem or Claude side effects', async (t) => {
 test('default setup prepares audio; skip and dry-run do not; failed preparation leaves integrations untouched',async(t)=>{
   for(const args of [[],['--skip-audio'],['--dry-run']]) {
     const f=fixture(t);let prepared=0;
-    assert.equal(await main(args,{...f.deps,setupAudio:async(config)=>{prepared++;assert.equal(config.home,f.repo);}}),0);
+    assert.equal(await main(args,{...f.deps,setupAudio:async(config)=>{prepared++;assert.equal(config.home,path.join(f.repo,'.local'));}}),0);
     assert.equal(prepared,args.length?0:1);
   }
   const f=fixture(t);

@@ -61,4 +61,4 @@ test/qa/meet-account.test.js 現在測試 Google 原生流程，不再測已移�
 
 最新單輪完整離線回歸 699 例：676 通過、23 略過、0 失敗，所有程序退出碼 0。23 略過包含 16 項 BUG-004 故障注入嚴格 console 限制及 7 項 opt-in 音訊／裝置／模型案例，不算通過。上述選測表為先前階段，不能相加作為獨立案例總數。
 
-[完整結果與原始輸出](qa/reports/native-release-results.json)、[最新測試總報告](../TEST_SUMMARY.md)。
+[完整結果與原始輸出](qa/reports/native-release-results.json)、[最新測試總報告](qa/TEST_SUMMARY.md)。
