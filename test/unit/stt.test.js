@@ -14,7 +14,7 @@ import {
   runTranscribe,
   TRANSCRIBE_SCRIPT,
   REQUIREMENTS_FILE,
-} from '../../src/stt.js';
+} from '../../src/capture/stt.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TMP = path.join(REPO, 'test', '.tmp', 'stt', 'unit');

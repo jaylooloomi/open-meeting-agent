@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
-import {launchChrome,connectChrome} from '../../src/chrome.js';
-import {installTeamsCaptionTap} from '../../src/teams-captions.js';
-import {configureTeamsPage} from '../../src/teams-browser.js';
+import {launchChrome,connectChrome} from '../../src/capture/chrome.js';
+import {installTeamsCaptionTap} from '../../src/platforms/teams/captions.js';
+import {configureTeamsPage} from '../../src/platforms/teams/browser.js';
 
 test('real Chrome receives local/remote channel captions and V2 events without breaking originals', {timeout:60000},async t=>{
   const root=path.resolve('test/.tmp/teams-native-'+randomUUID());

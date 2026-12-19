@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { installPlugin, renderSkillFile, runClaude as defaultRunClaude } from './install-plugin.js';
-import { getConfig, sourceCheckoutHome } from '../src/config.js';
-import { setupAudio } from '../src/setup-audio.js';
+import { getConfig, sourceCheckoutHome } from '../src/cli/config.js';
+import { setupAudio } from '../src/capture/setup-audio.js';
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MANAGED_BY = 'openmeeting-installer-v1';

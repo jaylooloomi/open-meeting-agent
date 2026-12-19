@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,fixture,record,defer} from './harness.js';
-import {readVideo} from '../../src/video-recording.js';
-import {VideoService,videoRuntime} from '../../src/video-recording.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
-import {writeStatus} from '../../src/status.js';
+import {readVideo} from '../../src/capture/video-recording.js';
+import {VideoService,videoRuntime} from '../../src/capture/video-recording.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
+import {writeStatus} from '../../src/cli/status.js';
 
 test('VIDEO API origin exact identity input and media range boundaries',async t=>{
  const app=await fixture();t.after(()=>app.close());const dir=app.seed('video-api',{state:'done'});

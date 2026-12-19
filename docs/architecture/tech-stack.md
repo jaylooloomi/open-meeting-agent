@@ -30,18 +30,18 @@ flowchart TD
 
 | 層級 | 技術 | 實際用途與程式入口 |
 | --- | --- | --- |
-| 前端 | 原生 HTML、CSS、JavaScript | [index.html](../../src/live/index.html)、[app.js](../../src/live/app.js)、[workspace.js](../../src/live/workspace.js)；不使用 React、Vue、前端打包框架或全域 Store 套件 |
-| UI 與狀態 | DOM、CustomEvent、瀏覽器 localStorage | [theme.js](../../src/live/theme.js)、[i18n.js](../../src/live/i18n.js)、[locales.js](../../src/live/locales.js)；深淺色、中英日韓介面與使用偏好。會議來源資料由本機 API 讀取 |
-| 本機後端 | Node.js ≥22、ES Modules、原生 node:http | [cli.js](../../src/cli.js)、[live-server.js](../../src/live-server.js)、[session.js](../../src/session.js)；API、工作生命週期與靜態頁面，不使用 Express 或 NestJS |
-| 瀏覽器自動化 | playwright-core ^1.63.0、Google Chrome | [chrome.js](../../src/chrome.js)、[meet](../../src/meet)、[teams-browser.js](../../src/teams-browser.js)；登入／選帳號接續、入會、字幕與會議狀態監控。平台頁面變更可能影響自動化 |
-| 瀏覽器音訊 | Web Audio API、AudioWorklet、PCM、WebRTC／媒體音軌 | [audio-capture.js](../../src/page/audio-capture.js)、[pcm-worklet.js](../../src/live/pcm-worklet.js)；音訊擷取與處理。實際採用路徑依平台、頁面權限與設定而定 |
+| 前端 | 原生 HTML、CSS、JavaScript | [index.html](../../src/workspace/web/index.html)、[app.js](../../src/workspace/web/app.js)、[workspace.js](../../src/workspace/web/workspace.js)；不使用 React、Vue、前端打包框架或全域 Store 套件 |
+| UI 與狀態 | DOM、CustomEvent、瀏覽器 localStorage | [theme.js](../../src/workspace/web/theme.js)、[i18n.js](../../src/workspace/web/i18n.js)、[locales.js](../../src/workspace/web/locales.js)；深淺色、中英日韓介面與使用偏好。會議來源資料由本機 API 讀取 |
+| 本機後端 | Node.js ≥22、ES Modules、原生 node:http | [cli.js](../../src/cli/cli.js)、[live-server.js](../../src/workspace/server.js)、[session.js](../../src/capture/session.js)；API、工作生命週期與靜態頁面，不使用 Express 或 NestJS |
+| 瀏覽器自動化 | playwright-core ^1.63.0、Google Chrome | [chrome.js](../../src/capture/chrome.js)、[meet](../../src/platforms/meet)、[teams-browser.js](../../src/platforms/teams/browser.js)；登入／選帳號接續、入會、字幕與會議狀態監控。平台頁面變更可能影響自動化 |
+| 瀏覽器音訊 | Web Audio API、AudioWorklet、PCM、WebRTC／媒體音軌 | [audio-capture.js](../../src/capture/page/audio-capture.js)、[pcm-worklet.js](../../src/workspace/web/pcm-worklet.js)；音訊擷取與處理。實際採用路徑依平台、頁面權限與設定而定 |
 | Windows 收音 | Python、PyAudioWPatch、WASAPI Loopback | [windows_audio.py](../../stt/windows_audio.py)；麥克風與播放裝置回送音訊。回送音訊可能包含該裝置上其他應用播放的聲音 |
 | 即時語音流程 | Python、NumPy、VAD、說話者特徵、sherpa-onnx 1.13.7 | [live.py](../../stt/live.py)；PCM 分段、語音活動偵測與發言者區分。特徵分群不等於確認真人身分 |
 | 中文 ASR | Paraformer INT8 ONNX，透過 sherpa-onnx CPU 推論 | [paraformer.py](../../stt/paraformer.py)；本機辨識，不把每段音訊送到雲端 ASR |
-| 錄音轉錄／備援 | faster-whisper 1.2.1、PyAV、OpenCC | [transcribe.py](../../stt/transcribe.py)、[stt.js](../../src/stt.js)；錄音轉錄、多語模型能力與繁簡轉換。支援範圍取決於模型、設定與實測，不代表每條即時路徑都具備相同語言能力 |
-| 翻譯 | Google Translate 網路文字端點 | [live-server.js](../../src/live-server.js) 的 /api/translate；啟用時將文字送到 translate.googleapis.com。不是本機翻譯模型，也不是具 SLA 的正式付費 API 整合 |
-| 會議整理 | 所屬 Codex／Claude Code Agent | [agent-summary.js](../../src/agent-summary.js)、[Codex 技能](../../integrations/skill/openmeeting/SKILL.md)、[Claude 範本](../../integrations/claude-code/skills/meet/SKILL.md.tmpl)；Agent 讀取本場來源後產生摘要與草稿，不使用 Ollama 摘要後端 |
-| 持久化 | 本機檔案：JSON、JSONL、Markdown、WAV | [config.js](../../src/config.js)、[workspace-data.js](../../src/workspace-data.js)；沒有 SQL／NoSQL 資料庫，也沒有獨立雲端儲存後端 |
+| 錄音轉錄／備援 | faster-whisper 1.2.1、PyAV、OpenCC | [transcribe.py](../../stt/transcribe.py)、[stt.js](../../src/capture/stt.js)；錄音轉錄、多語模型能力與繁簡轉換。支援範圍取決於模型、設定與實測，不代表每條即時路徑都具備相同語言能力 |
+| 翻譯 | Google Translate 網路文字端點 | [live-server.js](../../src/workspace/server.js) 的 /api/translate；啟用時將文字送到 translate.googleapis.com。不是本機翻譯模型，也不是具 SLA 的正式付費 API 整合 |
+| 會議整理 | 所屬 Codex／Claude Code Agent | [agent-summary.js](../../src/notes/agent-summary.js)、[Codex 技能](../../integrations/skill/openmeeting/SKILL.md)、[Claude 範本](../../integrations/claude-code/skills/meet/SKILL.md.tmpl)；Agent 讀取本場來源後產生摘要與草稿，不使用 Ollama 摘要後端 |
+| 持久化 | 本機檔案：JSON、JSONL、Markdown、WAV | [config.js](../../src/cli/config.js)、[workspace-data.js](../../src/workspace/data.js)；沒有 SQL／NoSQL 資料庫，也沒有獨立雲端儲存後端 |
 | Windows 發佈 | Inno Setup、PowerShell、VBScript、內含 Node.js 24.13.0 | [build-windows.js](../../scripts/build-windows.js)、[windows.iss](../../installer/windows.iss)、[installer](../../installer)；安裝、更新、解除安裝、Agent 整合與 GitHub Release 校驗下載 |
 | 測試 | Node.js Test Runner／assert、Playwright、Python unittest | [unit](../../test/unit)、[qa](../../test/qa)、[integration](../../test/integration)、[STT](../../stt)；單元、API、瀏覽器、音訊及安裝驗證，詳見 [測試報告](../qa/TEST_SUMMARY.md) |
 

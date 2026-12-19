@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {browserCase} from './harness.js';
-import {getCaptionLanguage,setCaptionLanguage} from '../../src/meet/incall.js';
-import {configureTeamsPage} from '../../src/teams-browser.js';
+import {getCaptionLanguage,setCaptionLanguage} from '../../src/platforms/meet/incall.js';
+import {configureTeamsPage} from '../../src/platforms/teams/browser.js';
 
 for(const [code,label] of [['de-DE','German'],['ja-JP','Japanese'],['ko-KR','Korean']])for(const dataValue of [true,false])test(`LANG Meet ${code} ${dataValue?'data code':'label fallback'} verified readback`,{timeout:20000},t=>browserCase(t,async({page})=>{
  const html=`<button id="language-combo" role="combobox" aria-label="Meeting language" aria-controls="languages" onclick="document.getElementById('languages').hidden=false">English</button><ul role="listbox" id="languages" hidden><li role="option" ${dataValue?'data-value="'+code+'"':''} onclick="document.getElementById('language-combo').textContent=this.textContent;this.setAttribute('aria-selected','true');this.parentElement.hidden=true">${label}</li></ul>`;

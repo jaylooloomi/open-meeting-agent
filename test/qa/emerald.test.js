@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fixture,browserCase,record} from './harness.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 
 function seed(app){const dir=app.seed('emerald',{state:'done',source:'meet',title:'產品設計週會',joinedAt:'2026-10-30T01:00:00Z'},[record('Review the recording flow.','Emma','2026-10-30T01:00:02Z')]);
  fs.writeFileSync(path.join(dir,'summary.md'),'# 產品設計週會\n\n## 會議摘要\n\n保留原文。\n\n## 重要決議\n\n1. 簡化流程\n\n## 行動事項\n\n| 事項 | 負責人 | 期限 |\n| --- | --- | --- |\n| 驗證新版 | Emma | 未指定 |\n');

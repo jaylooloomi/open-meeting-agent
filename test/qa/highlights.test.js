@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fixture,browserCase,record} from './harness.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 
 test('HL-API exact session, origin checks, idempotency and AI export uses only active highlights',async t=>{
  const app=await fixture();t.after(()=>app.close());const at=new Date().toISOString();const dir=app.seed('highlights',{state:'in_call',joinedAt:at},[record('重要測試 1357','講者',at)]);

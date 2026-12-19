@@ -15,9 +15,9 @@ Source implementation on `codex/meeting-video`. This document does not imply tha
 
 ## Architecture and data
 
-`src/video-recording.js` owns recording state, cross-server lock, bounded encoder arguments, segment timelines, disk checks and finalization. `scripts/video-worker.py` launches the encoder suspended, assigns it to a Windows kill-on-close Job Object, then resumes. Owner death/EOF triggers graceful stop; a stuck encoder is killed after 15 seconds. It never invokes a shell for encoder arguments.
+`src/capture/video-recording.js` owns recording state, cross-server lock, bounded encoder arguments, segment timelines, disk checks and finalization. `scripts/video-worker.py` launches the encoder suspended, assigns it to a Windows kill-on-close Job Object, then resumes. Owner death/EOF triggers graceful stop; a stuck encoder is killed after 15 seconds. It never invokes a shell for encoder arguments.
 
-`src/live/video.js` provides optional controls and player; the meeting worker's audio/caption logic is not replaced. This is local recording/encoding, with no LLM or cloud recording API and no additional AI token cost.
+`src/workspace/web/video.js` provides optional controls and player; the meeting worker's audio/caption logic is not replaced. This is local recording/encoding, with no LLM or cloud recording API and no additional AI token cost.
 
 Per meeting:
 

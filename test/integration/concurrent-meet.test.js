@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {main} from '../../src/cli.js';
-import {listMeetings} from '../../src/status.js';
+import {main} from '../../src/cli/cli.js';
+import {listMeetings} from '../../src/cli/status.js';
 import {startMockMeet} from '../mock-meet/server.js';
 
 test('Three Chrome workers isolate audio and subtitles and finalize when each host ends the call',{timeout:120000},async t=>{

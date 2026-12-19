@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fixture,consoleGuard,record} from './harness.js';
 import {chromium} from 'playwright-core';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 const output=path.resolve(process.argv[2]||'docs/design/visual-audit/iteration-01');fs.mkdirSync(output,{recursive:true});
 const app=await fixture();let browser;
 const starts='2026-10-30T01:00:00.000Z';

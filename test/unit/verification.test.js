@@ -1,12 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluateMeetingEvidence as check} from '../../src/verification.js';
+import {evaluateMeetingEvidence as check} from '../../src/notes/verification.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 const evidence={markers:['Google Meet','1357'],captionText:'Google Meet 確認代碼 1357',recordingText:'google meet，1357',audioSeconds:25,audioPeak:2000,environment:'google-live',joined:true,inputType:'synthetic',captureRoute:'local-injected'};
 
 test('real platform captions plus local injection cannot count as remote recording',()=>{

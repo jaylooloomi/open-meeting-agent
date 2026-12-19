@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { captureLeaseExpired } from '../../src/microphone.js';
+import { captureLeaseExpired } from '../../src/capture/microphone.js';
 
 test('detached managed Teams does not depend on a browser or assistant heartbeat',()=>{
   assert.equal(captureLeaseExpired({mode:'teams',managed:true,ready:true,clientReady:true,lastClient:0},999999),false);

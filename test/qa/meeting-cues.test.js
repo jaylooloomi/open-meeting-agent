@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record,defer} from './harness.js';
-import {WavWriter} from '../../src/audio/wav-writer.js';
-import {matchesCue,saveCuePreferences} from '../../src/meeting-cues.js';
+import {WavWriter} from '../../src/capture/audio/wav-writer.js';
+import {matchesCue,saveCuePreferences} from '../../src/workspace/meeting-cues.js';
 
 test('direct questions detect names and ignore self or third-person mentions',()=>{
  const names=['Arthur Wang','小王'];

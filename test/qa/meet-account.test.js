@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spec} from './harness.js';
-import {selectMeetingAccount,bindAccountUrl,verifyMeetingAccount,nativeAccountChooserUrl,visibleGoogleDisplayName} from '../../src/meet/account.js';
-import {joinMeeting} from '../../src/meet/join.js';
+import {selectMeetingAccount,bindAccountUrl,verifyMeetingAccount,nativeAccountChooserUrl,visibleGoogleDisplayName} from '../../src/platforms/meet/account.js';
+import {joinMeeting} from '../../src/platforms/meet/join.js';
 const url='https://meet.google.com/abc-defg-hij?hl=en',chosen='b@example.invalid';
 const bridge='https://meet.google.com/landing?authuser=1';
 const avatar=value=>`<a role="button" aria-label="Google Account: Selected B (${value})">Account</a>`;

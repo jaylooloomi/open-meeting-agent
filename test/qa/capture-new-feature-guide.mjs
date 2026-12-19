@@ -1,4 +1,4 @@
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {chromium} from 'playwright-core';import {fixture,record,consoleGuard} from '../qa/harness.js';import {actionItems,setActionItem} from '../../src/workspace-actions.js';
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {chromium} from 'playwright-core';import {fixture,record,consoleGuard} from '../qa/harness.js';import {actionItems,setActionItem} from '../../src/workspace/actions.js';
 const out=path.resolve('docs/design/new-features-guide-20261104');fs.mkdirSync(out,{recursive:true});const app=await fixture();const b=await chromium.launch({channel:'chrome',headless:true});
 const quotes=[['Emma Chen','本週先完成登入流程驗收，Ryan在十一月六日前整理驗收清單。'],['Ryan Yu','手機版相容性還沒驗證，請Tiffany在十一月七日前測試。'],['Tiffany Chang','上線日期尚未決定，客戶還沒有確認驗收窗口。']];const records=quotes.map(([speaker,text],i)=>record(text,speaker,`2026-11-04T01:0${i+1}:00.000Z`));
 function seed(id,title,source,owner,task,due,completed=false){

@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { CaptionAssembler, joinText, mergeVisible } from '../../src/captions/assembler.js';
+import { CaptionAssembler, joinText, mergeVisible } from '../../src/capture/captions/assembler.js';
 
 /** @param {string|number} id @param {string} speaker @param {string} text */
 const B = (id, speaker, text) => ({ id, speaker, text });

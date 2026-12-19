@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {catchUpWindow,CatchUpService,cueClip} from '../../src/meeting-tools.js';
-import {WavWriter} from '../../src/audio/wav-writer.js';
+import {catchUpWindow,CatchUpService,cueClip} from '../../src/workspace/meeting-tools.js';
+import {WavWriter} from '../../src/capture/audio/wav-writer.js';
 
 function temp(t){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'duck-tools-'));

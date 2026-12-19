@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {main} from '../../src/cli.js';
-import {getConfig,withMeetingProfile} from '../../src/config.js';
-import {listMeetings,writeStatus} from '../../src/status.js';
+import {main} from '../../src/cli/cli.js';
+import {getConfig,withMeetingProfile} from '../../src/cli/config.js';
+import {listMeetings,writeStatus} from '../../src/cli/status.js';
 
 const urls=['abc-defg-hij','klm-nopq-rst','uvw-xyza-bcd','def-ghij-klm'].map(code=>'https://meet.google.com/'+code);
 test('Reserve up to three independent recording profiles and require an exact ID to stop',async t=>{

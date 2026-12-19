@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {alignParagraphs,importantDifferences,similarity,splitUnits} from '../../src/transcript/alignment.js';
+import {alignParagraphs,importantDifferences,similarity,splitUnits} from '../../src/notes/transcript/alignment.js';
 
 const seg = (text,start = 0) => ({text,start,end:start + 5});
 test('alignment handles split captions, preserves order and does not align unrelated text',()=>{

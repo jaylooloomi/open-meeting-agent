@@ -20,9 +20,9 @@
 
 ## 實作範圍
 
-`src/teams-captions.js` 為自行實作的頁面 init script 與來源路由，未載入 Tactiq bundle。監看本機／遠端 `main-channel` 的 recognitionResults；可取得 calling service 時訂閱 V2 事件，原始呼叫與回傳值保持。
+`src/platforms/teams/captions.js` 為自行實作的頁面 init script 與來源路由，未載入 Tactiq bundle。監看本機／遠端 `main-channel` 的 recognitionResults；可取得 calling service 時訂閱 V2 事件，原始呼叫與回傳值保持。
 
-`src/teams-browser.js` 使用 Playwright 控制允許的 Teams 主機 UI。沒有攔截登入憑證、重播權杖或呼叫私有 oncommand 端點。登入表單由使用者操作。平台內部物件與字幕格式不是穩定官方 API，真人驗證及失效回報仍必要。
+`src/platforms/teams/browser.js` 使用 Playwright 控制允許的 Teams 主機 UI。沒有攔截登入憑證、重播權杖或呼叫私有 oncommand 端點。登入表單由使用者操作。平台內部物件與字幕格式不是穩定官方 API，真人驗證及失效回報仍必要。
 
 錄音仍是 Windows 麥克風與整個播放裝置，尚未做到 Teams 專屬媒體隔離。其他應用的音樂仍可能進入 WAV／ASR；原生字幕也無法修復錄音。不要把平台文字成功當成兩路音檔成功。
 

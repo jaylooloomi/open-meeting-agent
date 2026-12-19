@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
-import {AudioPreparation} from '../../src/audio-preparation.js';
+import {AudioPreparation} from '../../src/capture/audio-preparation.js';
 import {fixture,consoleGuard,devices} from './harness.js';
 
 async function browserFor(t){const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});t.after(()=>browser.close());const context=await browser.newContext();await context.addInitScript(()=>{const capture=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);globalThis.qaPermissionRequests=0;navigator.mediaDevices.getUserMedia=(...a)=>{qaPermissionRequests++;return capture(...a);};});return context;}

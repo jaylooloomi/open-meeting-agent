@@ -13,7 +13,7 @@
 | 側欄主操作 | 桌面新增與教學38px，手機均36px |
 | 保留的用途差異 | X34px/圖示19px；播放、音量、時間膠囊與導航分頁仍保留各自用途尺寸 |
 
-元件基準定義於 src/live/emerald.css 的 Shared component baseline 區塊。新增 test/qa/component-consistency.test.js，覆蓋390/1440淺深色、段落閱讀寬度/名稱、兩組郵件按鈕、disabled一致與水平溢出。
+元件基準定義於 src/workspace/web/emerald.css 的 Shared component baseline 區塊。新增 test/qa/component-consistency.test.js，覆蓋390/1440淺深色、段落閱讀寬度/名稱、兩組郵件按鈕、disabled一致與水平溢出。
 
 本資料夾保存16張修正後實際截圖及inventory.json；修正前證據位於 ../style-audit-20261105/。全程採用隔離虛構會議，未修改正式會議資料。
 

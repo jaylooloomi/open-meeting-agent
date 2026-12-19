@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fixture,browserCase,record} from './harness.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
-import {audioInfo,compareSources} from '../../src/workspace-data.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
+import {audioInfo,compareSources} from '../../src/workspace/data.js';
 const base='2026-10-30T01:00:00.000Z';
 const at=seconds=>new Date(Date.parse(base)+seconds*1000).toISOString();
 function seedWorkspace(app){

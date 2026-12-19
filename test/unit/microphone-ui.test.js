@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
-import { startLiveServer } from '../../src/live-server.js';
-import { writeStatus } from '../../src/status.js';
+import { startLiveServer } from '../../src/workspace/server.js';
+import { writeStatus } from '../../src/cli/status.js';
 
 test('browser microphone sends ordered PCM and stops tracks; API rejects cross-origin writes', { timeout:30000 }, async (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'openmeeting-mic-ui-'));

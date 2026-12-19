@@ -1,4 +1,4 @@
-// Real headless Chrome tests for src/page/audio-capture.js.
+// Real headless Chrome tests for src/capture/page/audio-capture.js.
 // Playwright's headless launch adds --mute-audio, which is exactly the production condition:
 // nothing is audible, yet the capture must still receive real samples.
 import { test, before, after } from 'node:test';
@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
 
-import { installAudioCapture, installAudioOutputCapture, installTrackMirror } from '../../src/page/audio-capture.js';
-import { WavWriter } from '../../src/audio/wav-writer.js';
+import { installAudioCapture, installAudioOutputCapture, installTrackMirror } from '../../src/capture/page/audio-capture.js';
+import { WavWriter } from '../../src/capture/audio/wav-writer.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.resolve(HERE, '..', 'fixtures', 'audio');

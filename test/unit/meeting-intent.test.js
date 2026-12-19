@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseMeetingIntent } from '../../src/meeting-intent.js';
+import { parseMeetingIntent } from '../../src/cli/meeting-intent.js';
 
 test('meeting prototype routes Meet to the silent browser adapter', () => {
   const intent = parseMeetingIntent('/meeting https://meet.google.com/abc-defg-hij');

@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import {spawn} from 'node:child_process';
-import { startLiveServer } from '../../src/live-server.js';
-import { CaptionAssembler } from '../../src/captions/assembler.js';
+import { startLiveServer } from '../../src/workspace/server.js';
+import { CaptionAssembler } from '../../src/capture/captions/assembler.js';
 
 test('HTTP start cannot override the worker identity, filesystem destination or capture lease',async(t)=>{
   let received;

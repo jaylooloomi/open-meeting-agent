@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {chromium} from 'playwright-core';
-import {accountHint, waitForGoogleLogin} from '../../src/meet/login.js';
-import {joinMeeting} from '../../src/meet/join.js';
+import {accountHint, waitForGoogleLogin} from '../../src/platforms/meet/login.js';
+import {joinMeeting} from '../../src/platforms/meet/join.js';
 import {consoleGuard} from './harness.js';
 
 const target='https://meet.google.com/abc-defg-hij?hl=en';

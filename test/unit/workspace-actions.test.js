@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {actionItems,setActionItem,storageInfo} from '../../src/workspace-actions.js';
+import {actionItems,setActionItem,storageInfo} from '../../src/workspace/actions.js';
 
 const markdown='# Test\n\n## 重要決議\n\n1. Keep originals\n\n## 行動方案\n\n| 事項 | 負責人 | 期限 |\n| --- | --- | --- |\n| Review \\| sample | Emma | 未指定 |\n| Review \\| sample | Emma | 未指定 |\n';
 test('action overlay persists exact duplicate rows independently without rewriting notes',t=>{

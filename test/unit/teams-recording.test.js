@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {runTeamsRecording} from '../../src/teams-recording.js';
-import {writeStatus,readStatus} from '../../src/status.js';
+import {runTeamsRecording} from '../../src/platforms/teams/recording.js';
+import {writeStatus,readStatus} from '../../src/cli/status.js';
 
 test('listen-only worker never selects or requests a microphone',async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'om-listener-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

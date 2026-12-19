@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
-import { installCaptionObserver } from '../../src/page/caption-observer.js';
-import { CaptionAssembler } from '../../src/captions/assembler.js';
+import { installCaptionObserver } from '../../src/capture/page/caption-observer.js';
+import { CaptionAssembler } from '../../src/capture/captions/assembler.js';
 
 // Use the shared selectors when another module already provides them; otherwise fall back to the
 // spec's caption selector lists. The observer itself only uses what is passed in.
-const selectorsUrl = new URL('../../src/meet/selectors.js', import.meta.url);
+const selectorsUrl = new URL('../../src/platforms/meet/selectors.js', import.meta.url);
 const INLINE_SEL = {
   captionRegion: ['[role="region"][aria-label="Captions"]', 'div[role="region"][tabindex="0"]', '.vNKgIf'],
   captionBlock: '.nMcdL',

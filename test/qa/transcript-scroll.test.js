@@ -25,7 +25,7 @@ for(const theme of ['light','dark'])test(`NOTES long summary scrolls with visibl
  await panel.evaluate(()=>document.getElementById('summary-body').scrollTop=0);await panel.getByText('第 1 條會議摘要內容。',{exact:true}).hover();await page.mouse.wheel(0,400);await page.waitForFunction(()=>document.getElementById('summary-body').scrollTop>0);
  await last.scrollIntoViewIfNeeded();assert.ok(await panel.evaluate(()=>{const b=document.getElementById('summary-body');return b.scrollTop+b.clientHeight>=b.scrollHeight-5;}));assert.ok(await page.getByRole('button',{name:'摘要',exact:true}).isVisible());
 },{viewport:{width:1920,height:930}}));
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 for(const [width,height] of [[1920,930],[1280,720]])for(const theme of ['light','dark'])test(`WORKSPACE bottom player and notes stay inside clip ${width}x${height} ${theme}`,{timeout:25000},t=>browserCase(t,async({page,app})=>{
  const folder=app.seed('bottom',{state:'done',title:'完整會議錄音與下方內容驗證'},Array.from({length:40},(_,i)=>record(`第 ${i+1} 段測試內容。`)));
  const pcm=Buffer.alloc(32000*10);fs.writeFileSync(path.join(folder,'audio.wav'),Buffer.concat([createWavHeader({dataBytes:pcm.length}),pcm]));fs.writeFileSync(path.join(folder,'summary.md'),'## 會議摘要\n\n'+Array.from({length:40},(_,i)=>`第 ${i+1} 條摘要。`).join('\n\n'));

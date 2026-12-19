@@ -11,9 +11,9 @@ test('VISUAL-ASSETS locally served variable fonts are complete and licensed',asy
   const response=await fetch(app.url+'/fonts/'+name+'-variable.ttf');
   assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/font\/ttf/);
   const actual=Buffer.from(await response.arrayBuffer());
-  assert.deepEqual(actual,fs.readFileSync('src/live/fonts/'+name+'-variable.ttf'));
+  assert.deepEqual(actual,fs.readFileSync('src/workspace/web/fonts/'+name+'-variable.ttf'));
   assert.equal(actual.readUInt32BE(0),0x00010000);
-  const license=fs.readFileSync('src/live/fonts/'+(name==='inter'?'Inter':'Roboto')+'-OFL.txt','utf8');
+  const license=fs.readFileSync('src/workspace/web/fonts/'+(name==='inter'?'Inter':'Roboto')+'-OFL.txt','utf8');
   assert.match(license,/SIL OPEN FONT LICENSE/);
  }
 });

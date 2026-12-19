@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record} from './harness.js';
-import {CatchUpService} from '../../src/meeting-tools.js';
-import {configureTeamsPage,readTeamsParticipantCount} from '../../src/teams-browser.js';
+import {CatchUpService} from '../../src/workspace/meeting-tools.js';
+import {configureTeamsPage,readTeamsParticipantCount} from '../../src/platforms/teams/browser.js';
 
 test('Manual batch start accepts Google Meet links from the workbench',{timeout:30000},async t=>{
   const calls=[];

@@ -9,9 +9,9 @@ import {
   main, parseArgs, loginArgs, reconcileStatus,
   psQuote, quoteWinArg, buildWorkerCommandLine, buildWmiLaunchScript, encodePowerShell, buildWorkerEnv,
   parseWmiCreateOutput, parseWmiError, runPowerShell, chooseLauncher, launchWorker, waitForWorkerStart, WORKER_ENV_FILE,
-} from '../../src/cli.js';
-import { chromeArgs } from '../../src/chrome.js';
-import { readStatus, writeStatus } from '../../src/status.js';
+} from '../../src/cli/cli.js';
+import { chromeArgs } from '../../src/capture/chrome.js';
+import { readStatus, writeStatus } from '../../src/cli/status.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ROOT = path.join(REPO, 'test', '.tmp', 'cli-unit');
@@ -608,14 +608,14 @@ test('transcribe: missing audio.wav or STT env → exit 1', async () => {
 // --- worker entry --------------------------------------------------------------------------------
 
 test('worker: parseWorkerArgs handles --k=v and --k v', async () => {
-  const { parseWorkerArgs } = await import('../../src/worker.js');
+  const { parseWorkerArgs } = await import('../../src/cli/worker.js');
   assert.deepEqual(parseWorkerArgs(['--dir=D:/m/x y', '--name', 'A 的 Bot', '--lang=en-US', '--url=http://h/abc-defg-hij?a=1&hl=en']), {
     dir: 'D:/m/x y', name: 'A 的 Bot', lang: 'en-US', url: 'http://h/abc-defg-hij?a=1&hl=en',
   });
 });
 
 test('worker: no --dir → exit 2; dir without status.json → failed/crashed, exit 1', async () => {
-  const { workerMain } = await import('../../src/worker.js');
+  const { workerMain } = await import('../../src/cli/worker.js');
   const home = newHome();
   const saved = process.stderr.write;
   process.stderr.write = () => true;
@@ -634,14 +634,14 @@ test('worker: no --dir → exit 2; dir without status.json → failed/crashed, e
 });
 
 test('worker: parseWorkerArgs reads --env-file', async () => {
-  const { parseWorkerArgs } = await import('../../src/worker.js');
+  const { parseWorkerArgs } = await import('../../src/cli/worker.js');
   assert.deepEqual(parseWorkerArgs(['--dir=D:\\m\\a b', '--env-file=D:\\m\\a b\\worker-env.json', '--lang=en-US']), {
     dir: 'D:\\m\\a b', 'env-file': 'D:\\m\\a b\\worker-env.json', lang: 'en-US',
   });
 });
 
 test('worker: applyEnvFile mirrors the parent: managed keys replaced, others untouched, unmanaged keys ignored', async () => {
-  const { applyEnvFile } = await import('../../src/worker.js');
+  const { applyEnvFile } = await import('../../src/cli/worker.js');
   const home = newHome();
   const file = path.join(home, 'worker-env.json');
   fs.writeFileSync(file, JSON.stringify({
@@ -655,7 +655,7 @@ test('worker: applyEnvFile mirrors the parent: managed keys replaced, others unt
 });
 
 test('worker: redirectStdio appends stdout/stderr/console output to a file and restores', async () => {
-  const { redirectStdio } = await import('../../src/worker.js');
+  const { redirectStdio } = await import('../../src/cli/worker.js');
   const home = newHome();
   const file = path.join(home, 'worker.out');
   fs.writeFileSync(file, 'before\n');
@@ -675,7 +675,7 @@ test('worker: redirectStdio appends stdout/stderr/console output to a file and r
 });
 
 test('worker: --env-file is loaded before the config is built; the worker records its pid early', async () => {
-  const { workerMain } = await import('../../src/worker.js');
+  const { workerMain } = await import('../../src/cli/worker.js');
   const home = newHome();
   const dir = path.join(home, 'meetings', '20261004-220000-abc-defg-hij');
   fs.mkdirSync(dir, { recursive: true });
@@ -693,7 +693,7 @@ test('worker: --env-file is loaded before the config is built; the worker record
 });
 
 test('worker: an unreadable --env-file → failed/crashed, exit 1 (never runs with the wrong environment)', async () => {
-  const { workerMain } = await import('../../src/worker.js');
+  const { workerMain } = await import('../../src/cli/worker.js');
   const home = newHome();
   const dir = fakeMeeting(home, '20261004-220000-abc-defg-hij', { state: 'starting' });
   assert.equal(await workerMain([`--dir=${dir}`, `--env-file=${path.join(dir, 'missing.json')}`], {}), 1);
@@ -704,7 +704,7 @@ test('worker: an unreadable --env-file → failed/crashed, exit 1 (never runs wi
 });
 
 test('worker: a meeting already marked failed (join gave up on it) is not started', async () => {
-  const { workerMain } = await import('../../src/worker.js');
+  const { workerMain } = await import('../../src/cli/worker.js');
   const home = newHome();
   const dir = fakeMeeting(home, '20261004-220000-abc-defg-hij', {
     state: 'failed', error: { code: 'crashed', message: 'the bot process did not report in' },
@@ -716,7 +716,7 @@ test('worker: a meeting already marked failed (join gave up on it) is not starte
 });
 
 test('worker: a late WMI-launched worker (--env-file) exits when join already fell back to a spawn', async () => {
-  const { workerMain } = await import('../../src/worker.js');
+  const { workerMain } = await import('../../src/cli/worker.js');
   const home = newHome();
   // (a closed local port and headless, so a worker that wrongly starts never reaches the network)
   const dir = fakeMeeting(home, '20261004-220000-abc-defg-hij', {
@@ -874,7 +874,7 @@ test('launchWorker: WMI success → { pid, launcher: wmi }, env file written, st
   assert.equal(calls.length, 1);
   assert.equal(calls[0].opts.timeoutMs, 30_000);
   const expectedLine = buildWorkerCommandLine({
-    nodePath: 'C:\\n\\node.exe', workerPath: path.join('D:\\git\\open meeting', 'src', 'worker.js'),
+    nodePath: 'C:\\n\\node.exe', workerPath: path.join('D:\\git\\open meeting', 'src', 'cli', 'worker.js'),
     dir, envFile: path.join(dir, WORKER_ENV_FILE), captionLang: 'cmn-Hant-TW',
   });
   assert.ok(calls[0].script.includes(`CommandLine=${psQuote(expectedLine)}`), calls[0].script);
@@ -986,7 +986,7 @@ test('join reports dedicated profile account hints without claiming verified ide
 });
 
 test('join playback policy matches worker for normal and listen-only CLI modes',async()=>{
- const {workerConfig,applyEnvFile}=await import('../../src/worker.js');
+ const {workerConfig,applyEnvFile}=await import('../../src/cli/worker.js');
  for(const listenOnly of [false,true])for(const mute of [undefined,'0','1']){
   const home=newHome(),calls=[],env=mute===undefined?{}:{OPENMEETING_MUTE:mute};
   const result=await run(['join','abc-defg-hij',...(listenOnly?['--listen-only']:[])],{home,env,spawnWorker:o=>{calls.push(o);return 424242;}});

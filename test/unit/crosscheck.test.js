@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {compareTranscripts, renderCrosscheck, writeCrosscheck} from '../../src/transcript/crosscheck.js';
+import {compareTranscripts, renderCrosscheck, writeCrosscheck} from '../../src/notes/transcript/crosscheck.js';
 
 const segment = (text, start = 0) => ({text, start, end: start + 1});
 test('crosscheck finds wording despite punctuation without claiming truth or speaker alignment', () => {

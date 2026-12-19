@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {TIMEOUT_DEFAULTS} from '../../src/config.js';
-import {createAttendanceTimeout} from '../../src/attendance-timeout.js';
+import {TIMEOUT_DEFAULTS} from '../../src/cli/config.js';
+import {createAttendanceTimeout} from '../../src/capture/attendance-timeout.js';
 
 test('an initially empty call gets the full 15-minute arrival window',()=>{
   const update=createAttendanceTimeout(TIMEOUT_DEFAULTS);

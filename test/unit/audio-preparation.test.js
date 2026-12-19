@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {AudioPreparation} from '../../src/audio-preparation.js';
-import {MicrophoneService} from '../../src/microphone.js';
+import {AudioPreparation} from '../../src/capture/audio-preparation.js';
+import {MicrophoneService} from '../../src/capture/microphone.js';
 
 function config(t){const home=fs.mkdtempSync(path.join(os.tmpdir(),'audio-preparation-'));t.after(()=>fs.rmSync(home,{recursive:true,force:true}));return {home,repoRoot:home,meetingsDir:path.join(home,'meetings')};}
 test('fresh installation prepares once, reports real byte progress and verifies selected-language models',async t=>{

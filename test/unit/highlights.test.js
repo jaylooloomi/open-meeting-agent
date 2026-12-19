@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {highlightKey,readHighlights,updateHighlight,renderHighlightsMarkdown} from '../../src/highlights.js';
+import {highlightKey,readHighlights,updateHighlight,renderHighlightsMarkdown} from '../../src/notes/highlights.js';
 
 test('highlights retain source snapshots, survive revisions and cancellations without changing transcript',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'meeting-highlights-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

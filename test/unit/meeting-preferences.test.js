@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {readMeetingPreferences,saveMeetingPreferences,resolveMeetingLanguage,DEFAULT_PREFERENCES} from '../../src/meeting-preferences.js';
-import {getConfig} from '../../src/config.js';
-import {main} from '../../src/cli.js';
-import {readStatus,writeStatus} from '../../src/status.js';
+import {readMeetingPreferences,saveMeetingPreferences,resolveMeetingLanguage,DEFAULT_PREFERENCES} from '../../src/workspace/meeting-preferences.js';
+import {getConfig} from '../../src/cli/config.js';
+import {main} from '../../src/cli/cli.js';
+import {readStatus,writeStatus} from '../../src/cli/status.js';
 
 function home(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'duck-language-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;}
 test('PREF schema atomic revision, conflicts and corrupted data remain explicit',t=>{

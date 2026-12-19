@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {getConfig} from '../../src/config.js';
-import {chromeArgs} from '../../src/chrome.js';
-import {parseMeetUrl} from '../../src/url.js';
+import {getConfig} from '../../src/cli/config.js';
+import {chromeArgs} from '../../src/capture/chrome.js';
+import {parseMeetUrl} from '../../src/cli/url.js';
 test('Meet UI language defaults to Traditional Chinese independently of caption recognition',()=>{
  const config=getConfig({OPENMEETING_CAPTION_LANG:'en-US'});
  assert.equal(config.uiLanguage,'zh-TW');assert.equal(config.captionLang,'en-US');

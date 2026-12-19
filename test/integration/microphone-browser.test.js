@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
-import { startLiveServer } from '../../src/live-server.js';
-import { MicrophoneService } from '../../src/microphone.js';
-import { readLiveMeeting } from '../../src/live-server.js';
-import { sttPython } from '../../src/stt.js';
+import { startLiveServer } from '../../src/workspace/server.js';
+import { MicrophoneService } from '../../src/capture/microphone.js';
+import { readLiveMeeting } from '../../src/workspace/server.js';
+import { sttPython } from '../../src/capture/stt.js';
 
 // A real Chromium audio graph and real offline models, not a stubbed transcription API.
 test('two people remain stable through the browser microphone, gain/noise changes and a short turn', {

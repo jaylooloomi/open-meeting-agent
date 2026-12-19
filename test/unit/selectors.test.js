@@ -1,9 +1,9 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { SEL, TEXT, normalizeText, matchAny, serializableSel, captionLangOptionSelectors, fillLangCode } from '../../src/meet/selectors.js';
+import { SEL, TEXT, normalizeText, matchAny, serializableSel, captionLangOptionSelectors, fillLangCode } from '../../src/platforms/meet/selectors.js';
 
 // The contract from spec 5.5, copied so any drift is caught here. Deliberate deviations (see
-// src/meet/selectors.js): 'Switch here' is NOT a join CTA (it would kick the account's other
+// src/platforms/meet/selectors.js): 'Switch here' is NOT a join CTA (it would kick the account's other
 // device out of the call), 'Ask to join again' is a weak denial marker checked after the
 // lobby-timeout texts, extra end-screen wordings, and the new alone / switchHere lists.
 const SPEC_TEXT = {

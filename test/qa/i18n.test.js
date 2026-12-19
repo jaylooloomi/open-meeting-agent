@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 import assert from 'node:assert/strict';
 import {browserCase,record} from './harness.js';
 const copy={

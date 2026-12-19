@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record} from './harness.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 
 for(const width of [1920,390])test(`AUDIO real playback gain reaches 150 percent and survives seeking and track changes ${width}`,{timeout:25000},t=>browserCase(t,async({page,app})=>{
  const folder=app.seed('gain',{state:'done'},[record('音量增益測試')]),pcm=Buffer.alloc(16000*2*12);

@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFile,spawn} from 'node:child_process';
 import {promisify} from 'node:util';
-import {VideoService,videoArgs,segmentTimeline,safeVideoFile,videoRuntime,readVideo} from '../../src/video-recording.js';
-import {writeStatus} from '../../src/status.js';
-import {isProcessAlive} from '../../src/status.js';
+import {VideoService,videoArgs,segmentTimeline,safeVideoFile,videoRuntime,readVideo} from '../../src/capture/video-recording.js';
+import {writeStatus} from '../../src/cli/status.js';
+import {isProcessAlive} from '../../src/cli/status.js';
 
 const nativeReady=process.platform==='win32'&&!!videoRuntime(path.resolve('.'))&&fs.existsSync(path.resolve('.venv-stt/Scripts/python.exe'));
 test('VIDEO real synthetic FFmpeg segments exceed short-clip limits and decode',{timeout:30000,skip:!nativeReady?'Optional Windows FFmpeg/Python runtime unavailable':false},async t=>{

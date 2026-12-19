@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { runTranscribe, sttAvailable } from '../../src/stt.js';
+import { runTranscribe, sttAvailable } from '../../src/capture/stt.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TMP = path.join(REPO, 'test', '.tmp', 'stt', 'integration');
@@ -20,7 +20,7 @@ const KEYWORDS = ['上線', '星期五', '測試', '大家好'];
 const MODEL = process.env.OPENMEETING_STT_TEST_MODEL || 'large-v3-turbo';
 
 // Same home as getConfig() defaults (repo root) unless OPENMEETING_HOME is set; built inline so this
-// test does not depend on src/config.js.
+// test does not depend on src/cli/config.js.
 const home = process.env.OPENMEETING_HOME ? path.resolve(process.env.OPENMEETING_HOME) : REPO;
 const config = { home, sttVenv: path.join(home, '.venv-stt') };
 

@@ -6,8 +6,8 @@ import {randomUUID,createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
-import {getConfig} from '../src/config.js';
-import {launchChrome,connectChrome} from '../src/chrome.js';
+import {getConfig} from '../src/cli/config.js';
+import {launchChrome,connectChrome} from '../src/capture/chrome.js';
 
 const runFile=promisify(execFile);
 export const SYNTHETIC_TEXT='這是自動化會議測試。我正在使用 Google Meet。確認代碼是一三五七。';

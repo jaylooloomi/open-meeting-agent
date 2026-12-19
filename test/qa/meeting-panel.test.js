@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record} from './harness.js';
-import {attachMeetingPanel,requestPanelStop} from '../../src/meeting-panel.js';
-import {writeStatus} from '../../src/status.js';
+import {attachMeetingPanel,requestPanelStop} from '../../src/workspace/meeting-panel.js';
+import {writeStatus} from '../../src/cli/status.js';
 
 for(const viewport of [{width:1920,height:1080},{width:390,height:844}])test(`PANEL-01 controls, safe live text and collapse ${viewport.width}`,{timeout:25000},t=>browserCase(t,async({page,app})=>{
   const dir=app.seed('panel',{state:'in_call',recordingControl:{enabled:false},stats:{audioSeconds:4,audioPeak:0,captionsOn:true}},[record('<script>window.pwned=true</script>')]);

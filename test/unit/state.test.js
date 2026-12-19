@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, classifyInCall, inCallSignal, STATES } from '../../src/meet/state.js';
-import { TEXT } from '../../src/meet/selectors.js';
+import { classify, classifyInCall, inCallSignal, STATES } from '../../src/platforms/meet/state.js';
+import { TEXT } from '../../src/platforms/meet/selectors.js';
 
 const MEET = 'https://meet.google.com';
 const MEET_URL = `${MEET}/abc-defg-hij?hl=en`;

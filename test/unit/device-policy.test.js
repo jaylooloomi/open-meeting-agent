@@ -5,9 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const sourceUrl=name=>process.env.OPENMEETING_TEST_RUNTIME?pathToFileURL(path.join(process.env.OPENMEETING_TEST_RUNTIME,'src',name)).href:new URL('../../src/'+name,import.meta.url).href;
-const {configureDevicePermissions}=await import(sourceUrl('device-policy.js'));
-const {main}=await import(sourceUrl('cli.js'));
-const {readStatus}=await import(sourceUrl('status.js'));
+const {configureDevicePermissions}=await import(sourceUrl('capture/device-policy.js'));
+const {main}=await import(sourceUrl('cli/cli.js'));
+const {readStatus}=await import(sourceUrl('cli/status.js'));
 
 test('permission failures do not silently block participant devices; listener falls back to explicit denial',async()=>{
   let denied=0;

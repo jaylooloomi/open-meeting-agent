@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
-import { MicrophoneService } from '../../src/microphone.js';
-import { startLiveServer, readLiveMeeting } from '../../src/live-server.js';
-import { sttPython } from '../../src/stt.js';
+import { MicrophoneService } from '../../src/capture/microphone.js';
+import { startLiveServer, readLiveMeeting } from '../../src/workspace/server.js';
+import { sttPython } from '../../src/capture/stt.js';
 
 test('Teams browser controls capture two actual WASAPI lanes with stable local/remote speakers', {
   skip:process.env.OPENMEETING_TEAMS_NATIVE_TEST !== '1', timeout:180000,

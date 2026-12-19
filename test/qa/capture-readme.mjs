@@ -4,10 +4,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 import {fixture,record,consoleGuard} from './harness.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
-import {readMailDraft,saveMailDraft} from '../../src/mail-draft.js';
-import {attachMeetingPanel} from '../../src/meeting-panel.js';
-import {writeStatus} from '../../src/status.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
+import {readMailDraft,saveMailDraft} from '../../src/notes/mail-draft.js';
+import {attachMeetingPanel} from '../../src/workspace/meeting-panel.js';
+import {writeStatus} from '../../src/cli/status.js';
 
 const output=path.resolve('docs/images/open-meeting-agent-v0.3.17');fs.mkdirSync(output,{recursive:true});
 let app=await fixture(),browser;

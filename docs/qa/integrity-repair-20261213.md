@@ -19,15 +19,15 @@ Before any edit, each mismatched file was compared byte-for-byte (normalizing CR
 | File | Latest already-merged commit |
 | --- | --- |
 | `integrations/skill/openmeeting/agents/openai.yaml` | `d258014` |
-| `src/live-server.js` | `13cc032` |
-| `src/live/app.js` | `d258014` |
-| `src/live/index.html` | `d258014` |
-| `src/live/microphone.js` | `13cc032` |
-| `src/live/style.css` | `d258014` |
-| `src/setup-audio.js` | `13cc032` |
+| `src/workspace/server.js` | `13cc032` |
+| `src/workspace/web/app.js` | `d258014` |
+| `src/workspace/web/index.html` | `d258014` |
+| `src/workspace/web/microphone.js` | `13cc032` |
+| `src/workspace/web/style.css` | `d258014` |
+| `src/capture/setup-audio.js` | `13cc032` |
 | `stt/setup_live.py` | `13cc032` |
-| `src/live/emerald.css` | `d258014` |
-| `src/live/locales.js` | `d258014` |
+| `src/workspace/web/emerald.css` | `d258014` |
+| `src/workspace/web/locales.js` | `d258014` |
 | `installer/update.js` | `d258014` |
 | `installer/update.ps1` | `d258014` |
 | `installer/windows.iss` | `d258014` |

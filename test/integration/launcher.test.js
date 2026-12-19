@@ -11,8 +11,8 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { startMockMeet } from '../mock-meet/server.js';
-import { readStatus, isProcessAlive, listMeetings } from '../../src/status.js';
-import { encodePowerShell, psQuote, WORKER_ENV_FILE } from '../../src/cli.js';
+import { readStatus, isProcessAlive, listMeetings } from '../../src/cli/status.js';
+import { encodePowerShell, psQuote, WORKER_ENV_FILE } from '../../src/cli/cli.js';
 
 const WIN = process.platform === 'win32';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');

@@ -4,7 +4,7 @@
 /docs/design/** -text whitespace=cr-at-eol
 
 # Preserve upstream fonts and their original license text.
-/src/live/fonts/** -text whitespace=-blank-at-eol,cr-at-eol
+/src/workspace/web/fonts/** -text whitespace=-blank-at-eol,cr-at-eol
 *.png -text
 *.jpg -text
 *.ttf -text

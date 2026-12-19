@@ -7,9 +7,9 @@ test('canonical product, CLI and installer identity preserve upgrade compatibili
  const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));
  assert.equal(pkg.name,'open-meeting-agent');assert.equal(pkg.bin['open-meeting-agent'],'bin/open-meeting-agent.js');assert.equal(pkg.bin['open-meet-agent'],'bin/open-meet-agent.js');assert.equal(pkg.bin.openmeeting,'bin/openmeeting.js');
  const run=name=>spawnSync(process.execPath,[`bin/${name}.js`,'--help'],{encoding:'utf8'});
- const current=run('open-meeting-agent'),legacy=run('openmeeting');assert.equal(current.status,0);assert.match(current.stdout,/^open-meeting-agent/);assert.equal(current.stdout,legacy.stdout);const former=run('open-meet-agent');assert.equal(former.status,0);assert.equal(former.stdout,current.stdout);
+ const current=run('open-meeting-agent'),legacy=run('openmeeting');assert.equal(current.status,0);assert.match(current.stdout,/^openmeeting /);assert.equal(current.stdout,legacy.stdout);const former=run('open-meet-agent');assert.equal(former.status,0);assert.equal(former.stdout,current.stdout);
  const installer=fs.readFileSync('installer/windows.iss','utf8');assert.match(installer,/AppName=Open Meeting Agent/);assert.match(installer,/UsePreviousGroup=no/);assert.ok(installer.includes('[InstallDelete]'));assert.match(installer,/47E58D5A-13C9-41D9-B74B-52D4DD83FEE4/);assert.ok(installer.includes('DefaultDirName={localappdata}\\Programs\\DuckMeeting'));assert.match(installer,/OutputBaseFilename=OpenMeetingAgent-/);
- assert.match(fs.readFileSync('src/live/index.html','utf8'),/class="brand-title">Open Meeting Agent</);
+ assert.match(fs.readFileSync('src/workspace/web/index.html','utf8'),/class="brand-title">Open Meeting Agent</);
 });
 test('updater supports renamed and historical assets while rejecting unrelated repositories',()=>{
  assert.equal(repository,'jaylooloomi/open-meeting-agent');

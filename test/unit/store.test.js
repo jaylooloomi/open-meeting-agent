@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, rmSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TranscriptStore, renderTranscriptMd } from '../../src/transcript/store.js';
+import { TranscriptStore, renderTranscriptMd } from '../../src/notes/transcript/store.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '.tmp', 'store');
 let n = 0;

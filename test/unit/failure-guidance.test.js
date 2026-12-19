@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {meetingFailureGuidance} from '../../src/meet/failure-guidance.js';
+import {meetingFailureGuidance} from '../../src/platforms/meet/failure-guidance.js';
 
 test('blocked is not diagnosed as anonymous or solved merely by repeated attempts',()=>{
   const info=meetingFailureGuidance('blocked');

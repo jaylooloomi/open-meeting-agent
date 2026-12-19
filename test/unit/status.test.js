@@ -13,11 +13,11 @@ import {
   resolveMeeting,
   listMeetings,
   isProcessAlive,
-} from '../../src/status.js';
+} from '../../src/cli/status.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TMP_ROOT = path.resolve(HERE, '..', '.tmp', 'core', `status-${process.pid}-${Date.now()}`);
-const STATUS_MODULE = pathToFileURL(path.resolve(HERE, '..', '..', 'src', 'status.js')).href;
+const STATUS_MODULE = pathToFileURL(path.resolve(HERE, '..', '..', 'src', 'cli', 'status.js')).href;
 
 let seq = 0;
 /** @returns {string} a fresh empty directory */

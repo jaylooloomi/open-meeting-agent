@@ -15,7 +15,7 @@
 **修復狀態：已修復，對應案例已通過針對性驗證。** 空清單分支清除逐字稿、計數、Meet href 與同步時間，並重設內容簽章，讓同一份內容重新出現時可再次渲染。FE-03、E2E-03 已啟用。
 
 - 嚴重度：P1；案例：FE-03、E2E-03。
-- 修復前原始碼定位（歷史證據）：`src/live/app.js:40-43`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/app.js:40-43`。
 - 重現：載入包含一段逐字稿的會議；刪除測試會議目錄或令/api/meetings回傳[]；等待UI顯示「尚無會議」。
 - 預期：清空舊逐字稿／計數／進入Meet連結，顯示空態。
 - 實際：標頭已是尚無會議，但仍顯示DELETED_PRIVATE_TEXT與1段發言。空清單分支提早return，沒有清除既有畫面。
@@ -28,7 +28,7 @@
 **修復狀態：已修復，對應案例已通過針對性驗證。** 不存在的 id 回退 latest 時同步網址，保留其餘 query 參數。E2E-05 已啟用。
 
 - 嚴重度：P2；案例：E2E-05。
-- 修復前原始碼定位（歷史證據）：`src/live/app.js:35-37`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/app.js:35-37`。
 - 重現：先建立qa-first；開啟/?id=missing。
 - 預期：顯示找不到會議，或明確fallback並同步URL為latest。
 - 實際：UI顯示UNRELATED_LATEST，URL仍?id=missing；分享／重新整理時目標與畫面不一致。
@@ -41,7 +41,7 @@
 **修復狀態：已修復，對應案例已通過針對性驗證。** 使用 URL.searchParams 更新 id，不覆蓋 source=teams 或其他 query。E2E-17 已啟用。
 
 - 嚴重度：P2；案例：E2E-17。
-- 修復前原始碼定位（歷史證據）：`src/live/app.js:5-7；src/live/microphone.js:120`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/app.js:5-7；src/live/microphone.js:120`。
 - 重現：開啟/?source=teams；選擇裝置並開始；結束；重新整理。
 - 預期：模式保持Teams，且會議ID與來源query並存。
 - 實際：microphone-started以?id=...取代所有query；reload後來源值為microphone而非teams。
@@ -52,7 +52,7 @@
 ## BUG-004 — 故障注入與字面零console規則衝突
 
 - 嚴重度：驗收限制／非已證實Runtime缺陷；案例：FE-04、E2E-04、E2E-10、E2E-16。
-- 修復前原始碼定位（歷史證據）：`src/live/app.js:29,67；src/live/microphone.js:7-9,15,49-50`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/app.js:29,67；src/live/microphone.js:7-9,15,49-50`。
 - 重現：Playwright route對API回傳400/401/403/500，或abort timedout；同時監聽所有console.error與pageerror。
 - 預期：依本次字面規則：即使UI有錯誤提示，也不得存在任何console.error。
 - 實際：UI確實顯示錯誤且恢復案例會恢復；Chromium自己輸出Failed to load resource，strict guard按要求判Failed。沒有發現未捕獲JS Runtime Error或framework error，不能把這些資源錯誤謊稱產品崩潰。
@@ -65,7 +65,7 @@
 **修復狀態：已修復，對應案例已通過針對性驗證。** 缺少任一必要裝置時顯示明確提示，禁止開始；錯誤或格式不符的裝置回應也不會被當成就緒。FE-06、E2E-14 已啟用。
 
 - 嚴重度：P2；案例：FE-06。
-- 修復前原始碼定位（歷史證據）：`src/live/microphone.js:17-22`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/microphone.js:17-22`。
 - 重現：裝置API回傳inputs=[]、outputs=[]、defaultInput/defaultOutput=null；開啟Teams來源。
 - 預期：明確顯示沒有可用裝置，不宣稱可以開始雙路收音。
 - 實際：兩個select都空，但訊息仍為Windows雙路收音已就緒。點開始後另外擋下，未送出start；錯誤在就緒提示不是後端裝置驗證。
@@ -78,7 +78,7 @@
 **修復狀態：已修復，對應案例已通過針對性驗證。** 裝置查詢綁定遞增 generation 與來源模式，忽略過期成功／失敗回應，切回麥克風恢復對應提示。FE-08 已啟用。
 
 - 嚴重度：P2；案例：FE-08。
-- 修復前原始碼定位（歷史證據）：`src/live/microphone.js:11-22,110-114`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/microphone.js:11-22,110-114`。
 - 重現：進入麥克風模式；切Teams並延遲裝置回應；切回microphone；放行舊Teams回應。
 - 預期：過期回應不得覆寫新來源狀態。
 - 實際：來源已為microphone，仍顯示Windows雙路收音已就緒；devices await後沒有檢查請求世代或當前mode。
@@ -91,7 +91,7 @@
 **修復狀態：已修復，對應案例已通過針對性驗證。** Teams 裝置讀取中禁用開始；完成後僅在必要裝置齊全且未啟動／錄製／停止中才允許開始。E2E-15 已啟用。
 
 - 嚴重度：P3；案例：E2E-15。
-- 修復前原始碼定位（歷史證據）：`src/live/microphone.js:11-15,110-114；src/live/index.html:16`。
+- 修復前原始碼定位（歷史證據）：`src/workspace/web/microphone.js:11-15,110-114；src/live/index.html:16`。
 - 重現：延遲/api/audio-devices回應；開啟/?source=teams；在裝置仍載入時觀察開始按鈕。
 - 預期：載入必要裝置期間開始按鈕disabled，待裝置有效才啟用。
 - 實際：有正在讀取提示，但開始按鈕enabled；點擊只會得到尚未選擇裝置錯誤。不是重複提交或後端安全漏洞。
@@ -127,13 +127,13 @@ BUG-004 保持開放為驗收限制：Chromium 在 HTTP 400/401/403/500 或連�
 
 ### 修復後定位
 
-- BUG-001：`src/live/app.js:46`。
-- BUG-002：`src/live/app.js:41`。
-- BUG-003：`src/live/app.js:5`。
-- BUG-005：`src/live/microphone.js:30`。
-- BUG-006：`src/live/microphone.js:15`。
-- BUG-008：`src/live/microphone.js:8`。
-- BUG-009：`src/live-server.js:64`。
+- BUG-001：`src/workspace/web/app.js:46`。
+- BUG-002：`src/workspace/web/app.js:41`。
+- BUG-003：`src/workspace/web/app.js:5`。
+- BUG-005：`src/workspace/web/microphone.js:30`。
+- BUG-006：`src/workspace/web/microphone.js:15`。
+- BUG-008：`src/workspace/web/microphone.js:8`。
+- BUG-009：`src/workspace/server.js:64`。
 
 ## 修復後故障注入複核
 
@@ -170,7 +170,7 @@ These resolved items do not waive historical BUG-004 skips. See docs/qa/reports/
 
 ## Emerald style migration — resolved regressions (2026-10-30)
 
-- **EM-01, recording feedback hidden (resolved):** the first theme hid `.activity`, suppressing speaker/stopped/stale/count feedback. Moved the existing live status nodes into the meeting metadata line and explicitly kept them visible. Affected FE-01/FE-03/E2E-01/E2E-06 checks pass after correction. Locations: `src/live/index.html`, final activity rule in `src/live/emerald.css`.
+- **EM-01, recording feedback hidden (resolved):** the first theme hid `.activity`, suppressing speaker/stopped/stale/count feedback. Moved the existing live status nodes into the meeting metadata line and explicitly kept them visible. Affected FE-01/FE-03/E2E-01/E2E-06 checks pass after correction. Locations: `src/workspace/web/index.html`, final activity rule in `src/workspace/web/emerald.css`.
 - **EM-02, search accessible name polluted (resolved):** a CSS-generated decorative suffix became part of the search label. Removed the pseudo text and set explicit searchbox accessible labels. Actual semantic fill and Ctrl/Cmd focus tests now pass.
 - **EM-03, outdated test contracts (updated):** source-platform icons need the non-sensitive `source` list field; the whitelist test was updated while continuing to forbid token/pid leakage. Search is now persistent, so tests focus the real searchbox instead of a removed expand-search affordance. The current geometry check targets the newly selected 1280×800 design.
 - **EM-04, state-file/revision safeguards (resolved):** null/corrupt action state falls back safely; action writes require a current summary revision and known row key, persist atomically and preserve source Markdown. Duplicate rows and nested action headings have executable unit coverage.
@@ -189,7 +189,7 @@ Known BUG-004 skips remain unchanged and are not counted as passes. No new live-
 
 ## BUG-ZIP-001 — Existing full-session ZIP audio CRC corruption (P1)
 
-Status: confirmed, not changed in this release scope. `src/live-server.js:122` enqueues a subarray of a reusable read buffer, then reads the next chunk before asynchronous writes finish. A 320044-byte synthetic WAV exported through `/api/export` fails `zipfile.ZipFile.testzip()` at audio.wav; its leading RIFF header can be overwritten. This predates the source-link integration.
+Status: confirmed, not changed in this release scope. `src/workspace/server.js:122` enqueues a subarray of a reusable read buffer, then reads the next chunk before asynchronous writes finish. A 320044-byte synthetic WAV exported through `/api/export` fails `zipfile.ZipFile.testzip()` at audio.wav; its leading RIFF header can be overwritten. This predates the source-link integration.
 
 Independent reproduction used the isolated 8793 synthetic preview, saved to ignored `test/.tmp/source-export.zip`; CRC validation returned `20261031-linked-source-demo/audio.wav`. Original WAV and notes remain intact. Until fixed, retain/backup original WAV files directly rather than relying on ZIP audio. The full unit/QA suite does not assert ZIP audio CRC, so its passing count does not establish ZIP integrity.
 

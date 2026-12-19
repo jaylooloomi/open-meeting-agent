@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { startMockMeet } from '../mock-meet/server.js';
-import { readStatus, isProcessAlive, listMeetings } from '../../src/status.js';
+import { readStatus, isProcessAlive, listMeetings } from '../../src/cli/status.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BIN = path.join(REPO, 'bin', 'openmeeting.js');

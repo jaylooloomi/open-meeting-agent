@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {startMockMeet} from '../mock-meet/server.js';
-import {runSession} from '../../src/session.js';
-import {getConfig} from '../../src/config.js';
-import {readStatus} from '../../src/status.js';
+import {runSession} from '../../src/capture/session.js';
+import {getConfig} from '../../src/cli/config.js';
+import {readStatus} from '../../src/cli/status.js';
 import {consoleGuard} from '../qa/harness.js';
 
 for (const listenOnly of [true,false]) test(`panel controls ${listenOnly?'listener':'participant'} session: manual start, pause, resume, live captions and normal finish`,{timeout:90000},async()=>{

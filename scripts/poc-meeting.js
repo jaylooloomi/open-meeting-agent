@@ -5,13 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { parseMeetingIntent } from '../src/meeting-intent.js';
+import { parseMeetingIntent } from '../src/cli/meeting-intent.js';
 import { startMockMeet } from '../test/mock-meet/server.js';
 import { HAPPY_EXPECTED } from '../test/mock-meet/timeline.js';
-import { getConfig } from '../src/config.js';
-import { runSession } from '../src/session.js';
-import { createMeetingDir, newMeetingId } from '../src/status.js';
-import { parseMeetUrl } from '../src/url.js';
+import { getConfig } from '../src/cli/config.js';
+import { runSession } from '../src/capture/session.js';
+import { createMeetingDir, newMeetingId } from '../src/cli/status.js';
+import { parseMeetUrl } from '../src/cli/url.js';
 
 const args = process.argv.slice(2);
 if (args[0] !== '--mock' || !['happy','signin','denied'].includes(args[1]) || args.length !== 3) {

@@ -7,10 +7,10 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
-import { collectSnapshot } from '../../src/page/snapshot.js';
-import { SEL, TEXT, serializableSel } from '../../src/meet/selectors.js';
-import { classify } from '../../src/meet/state.js';
-import {clickElement} from '../../src/meet/join.js';
+import { collectSnapshot } from '../../src/capture/page/snapshot.js';
+import { SEL, TEXT, serializableSel } from '../../src/platforms/meet/selectors.js';
+import { classify } from '../../src/platforms/meet/state.js';
+import {clickElement} from '../../src/platforms/meet/join.js';
 
 const FIXTURES = fileURLToPath(new URL('../fixtures/snapshot/', import.meta.url));
 const ORIGIN = 'http://meet-fixtures.test';

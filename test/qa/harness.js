@@ -3,9 +3,9 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {chromium} from 'playwright-core';
-import {startLiveServer} from '../../src/live-server.js';
-import {writeStatus} from '../../src/status.js';
-import {CueService} from '../../src/meeting-cues.js';
+import {startLiveServer} from '../../src/workspace/server.js';
+import {writeStatus} from '../../src/cli/status.js';
+import {CueService} from '../../src/workspace/meeting-cues.js';
 
 export const runRoot=path.resolve(process.env.QA_OUTPUT || 'test/.tmp/qa/manual');
 fs.mkdirSync(runRoot,{recursive:true});

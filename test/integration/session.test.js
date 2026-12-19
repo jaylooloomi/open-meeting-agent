@@ -1,4 +1,4 @@
-// End-to-end sessions (src/session.js → chrome.js → join/incall → captions/audio → transcript)
+// End-to-end sessions (src/capture/session.js → chrome.js → join/incall → captions/audio → transcript)
 // against the local mock Meet (test/mock-meet), in real headless Chrome 151 launched by our own
 // chrome.js (headless alone does not mute remote playback).
 import { test, before, after } from 'node:test';
@@ -8,10 +8,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startMockMeet } from '../mock-meet/server.js';
 import { HAPPY_EXPECTED } from '../mock-meet/timeline.js';
-import { runSession } from '../../src/session.js';
-import { getConfig } from '../../src/config.js';
-import { createMeetingDir, newMeetingId, readStatus } from '../../src/status.js';
-import { parseMeetUrl } from '../../src/url.js';
+import { runSession } from '../../src/capture/session.js';
+import { getConfig } from '../../src/cli/config.js';
+import { createMeetingDir, newMeetingId, readStatus } from '../../src/cli/status.js';
+import { parseMeetUrl } from '../../src/cli/url.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ROOT = fs.mkdtempSync(path.join(REPO, 'test', '.tmp', 'integ-session-'));

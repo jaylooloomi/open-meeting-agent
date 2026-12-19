@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { MicrophoneService } from '../../src/microphone.js';
-import { readLiveMeeting } from '../../src/live-server.js';
+import { MicrophoneService } from '../../src/capture/microphone.js';
+import { readLiveMeeting } from '../../src/workspace/server.js';
 
 test('an interrupted recognizer preserves failed status, an error and a closed WAV', {
   skip:!process.env.OPENMEETING_MIC_TEST_PCM, timeout:100000,

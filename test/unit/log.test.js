@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createLogger } from '../../src/log.js';
+import { createLogger } from '../../src/cli/log.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TMP_ROOT = path.resolve(HERE, '..', '.tmp', 'core', `log-${process.pid}-${Date.now()}`);

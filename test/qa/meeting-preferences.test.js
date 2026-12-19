@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,fixture,record,defer} from './harness.js';
-import {readMeetingPreferences,DEFAULT_PREFERENCES,saveMeetingPreferences} from '../../src/meeting-preferences.js';
+import {readMeetingPreferences,DEFAULT_PREFERENCES,saveMeetingPreferences} from '../../src/workspace/meeting-preferences.js';
 
 test('PREF API shares data home and rejects CSRF, invalid schema and stale revision',async t=>{
  const app=await fixture();t.after(()=>app.close());const get=()=>fetch(app.url+'/api/meeting-preferences');const put=(input,origin=app.url)=>fetch(app.url+'/api/meeting-preferences',{method:'PUT',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(input)});

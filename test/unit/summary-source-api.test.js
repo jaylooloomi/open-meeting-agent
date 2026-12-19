@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {startLiveServer,buildAiPromptPackage} from '../../src/live-server.js';
+import {startLiveServer,buildAiPromptPackage} from '../../src/workspace/server.js';
 
 test('source API requires same origin, exact meeting, current revisions and original record',async t=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'duck-source-api-')),id='demo',dir=path.join(root,id);fs.mkdirSync(dir);

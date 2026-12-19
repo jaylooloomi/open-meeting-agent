@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {TeamsCaptionRouter} from '../../src/teams-captions.js';
-import {TranscriptStore} from '../../src/transcript/store.js';
+import {TeamsCaptionRouter} from '../../src/platforms/teams/captions.js';
+import {TranscriptStore} from '../../src/notes/transcript/store.js';
 
 function setup(t) {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'om-teams-caption-'));

@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFile,spawn} from 'node:child_process';
 import {promisify} from 'node:util';
-import {VideoService,videoArgs,segmentTimeline,safeVideoFile,videoRuntime,readVideo} from '../../src/video-recording.js';
-import {writeStatus} from '../../src/status.js';
+import {VideoService,videoArgs,segmentTimeline,safeVideoFile,videoRuntime,readVideo} from '../../src/capture/video-recording.js';
+import {writeStatus} from '../../src/cli/status.js';
 
 test('VIDEO bounded native argv, no shell or arbitrary desktop source',()=>{
  const args=videoArgs('123','C:/space & safe');assert.ok(args.includes('hwnd=123'));assert.ok(args.includes('-an'));assert.ok(!args.includes('desktop'));assert.ok(!args.includes('24'));assert.ok(args.includes('14400'));

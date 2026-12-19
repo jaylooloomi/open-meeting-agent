@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { chromeArgs, findChrome } from '../../src/chrome.js';
+import { chromeArgs, findChrome } from '../../src/capture/chrome.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TMP = path.resolve(here, '..', '.tmp', 'chrome', 'unit');

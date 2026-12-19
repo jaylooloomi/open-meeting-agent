@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {browserCase,defer,fixture,record} from './harness.js';
-import {SummaryCliService} from '../../src/summary-cli.js';
-import {writeStatus} from '../../src/status.js';
-import {readMailDraft,saveMailDraft} from '../../src/mail-draft.js';
+import {SummaryCliService} from '../../src/notes/summary-cli.js';
+import {writeStatus} from '../../src/cli/status.js';
+import {readMailDraft,saveMailDraft} from '../../src/notes/mail-draft.js';
 
 const meetingRecords=[
   record('團隊同意先試用新版工作台。','Ryan','2026-11-10T03:00:10Z'),

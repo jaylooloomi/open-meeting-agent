@@ -6,8 +6,8 @@ import http from 'node:http';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { findChrome, launchChrome, connectChrome } from '../../src/chrome.js';
-import { getConfig } from '../../src/config.js';
+import { findChrome, launchChrome, connectChrome } from '../../src/capture/chrome.js';
+import { getConfig } from '../../src/cli/config.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TMP = path.resolve(here, '..', '.tmp', 'chrome');

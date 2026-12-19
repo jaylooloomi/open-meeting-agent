@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record} from './harness.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 for(const language of ['en','ko'])for(const width of [1440,1280,390])for(const theme of ['light','dark'])test(`I18N-LAYOUT ${language} ${width} ${theme}`,{timeout:20000},t=>browserCase(t,async({page,app,dir})=>{
  const base='2026-10-30T01:00:00Z',folder=app.seed('layout',{title:'展示會議',state:'done',startedAt:base,summaryJob:{state:'ready',provider:'agent'}},[record('Original transcript remains unchanged.','Emma',base)]);
  fs.writeFileSync(path.join(folder,'summary.md'),'# 展示會議\n\n## 會議摘要\n\n這是測試資料。\n');fs.writeFileSync(path.join(folder,'audio.wav'),Buffer.concat([createWavHeader({dataBytes:32000}),Buffer.alloc(32000)]));

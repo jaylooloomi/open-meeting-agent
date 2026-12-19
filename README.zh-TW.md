@@ -150,12 +150,31 @@ npm run setup -- --target codex
 作者 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）歡迎交流、回報問題與參與貢獻。[回報問題](https://github.com/jaylooloomi/open-meeting-agent/issues)。目前原始碼採 [Open Meeting Agent Community License](LICENSE)：對外提供付費服務、轉售軟體或整合到對外散布的商用產品前，須先告知作者；不需等待同意或回覆，也沒有授權費。個人及組織內部使用免告知。先前已發布至 v0.3.17 的版本仍保留 MIT 權利。[授權說明](docs/licensing.md) · [舊版 MIT 文字](LICENSE-MIT-LEGACY)。
 
 
+### 專案結構
+
+| 資料夾 | 內容 |
+| --- | --- |
+| `bin/openmeeting.js` | CLI 進入點（`openmeeting <指令>`） |
+| `src/cli/` | 指令、背景 worker、設定與會議狀態 |
+| `src/capture/` | Chrome、音訊、麥克風、錄影與語音辨識收音 |
+| `src/platforms/` | Google Meet（`meet/`）與 Microsoft Teams（`teams/`）專屬處理 |
+| `src/notes/` | 逐字稿、摘要、待辦、重點標記與郵件草稿 |
+| `src/workspace/` | 本機工作台伺服器；瀏覽器介面在 `web/` |
+| `stt/` | Python 語音辨識 |
+| `integrations/` | Agent 整合：`skill/`（Codex、Antigravity）與 `claude-code/` |
+| `installer/` | Windows 安裝程式 |
+| `scripts/` | 建置、安裝與驗證腳本 |
+| `test/` | `unit/`、`integration/`、`qa/`（瀏覽器）測試 |
+| `docs/` | `guides/`、`architecture/`、`qa/`、`releases/`；歷史資料在 `archive/` |
+
+從原始碼執行時，會議紀錄與設定存放在 `.local/`（不進 Git）。
+
 ### 改名相容性
 
 目前 Windows 正式版：**v0.3.19** — [版本說明](docs/releases/v0.3.19.md)。
 
 
-`open-meeting-agent` 曾使用 `open-meet-agent`／Duck Meeting 名稱。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。`open-meet-agent`、`openmeeting` 相容指令、技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。
+`open-meeting-agent` 曾使用 `open-meet-agent`／Duck Meeting 名稱。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。CLI 指令統一為 `openmeeting`，`open-meeting-agent`、`open-meet-agent` 仍可作為別名使用；技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。
 
 若舊版更新器拒絕改名後的下載網址，請從 Releases 手動下載最新版，直接覆蓋安裝；不用移除程式或刪除資料目錄。
 

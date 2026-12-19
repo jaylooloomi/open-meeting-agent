@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseMeetUrl } from '../../src/url.js';
+import { parseMeetUrl } from '../../src/cli/url.js';
 
 const MEET = 'https://meet.google.com/abc-defg-hij?hl=zh-TW';
 

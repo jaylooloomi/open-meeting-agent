@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { MultiTrackWriter } from '../../src/audio/multi-track-writer.js';
+import { MultiTrackWriter } from '../../src/capture/audio/multi-track-writer.js';
 
 test('aligned sources preserve delayed starts and have the same end as the mixed recording',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'participant-aligned-'));

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { WavWriter, createWavHeader } from '../../src/audio/wav-writer.js';
+import { WavWriter, createWavHeader } from '../../src/capture/audio/wav-writer.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TMP = path.join(ROOT, 'test', '.tmp', 'audio', 'wav-writer');

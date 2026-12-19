@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {summaryItems,setSummarySource} from '../../src/summary-items.js';
-import {saveMailDraft,readMailDraft} from '../../src/mail-draft.js';
+import {summaryItems,setSummarySource} from '../../src/notes/summary-items.js';
+import {saveMailDraft,readMailDraft} from '../../src/notes/mail-draft.js';
 
 const markdown='# Demo\n\n## 決議\n1. Keep originals\n1. Keep originals\n\n## 行動方案\n| 事項 | 負責人 | 期限 |\n| --- | --- | --- |\n| Review | 未指定 | 未指定 |\n\n## Other\nNot selectable';
 const records=[{text:'Keep originals.',speaker:'Demo',t0:'2026-10-31T00:00:02Z'},{text:'Review it.',speaker:'Demo'}];

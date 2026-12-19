@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {evaluateMeetingEvidence} from '../src/verification.js';
+import {evaluateMeetingEvidence} from '../src/notes/verification.js';
 
 const args=process.argv.slice(2);
 if(args.length!==2 || args[0]!=='--manifest') {

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {compareTranscripts} from '../../src/transcript/crosscheck.js';
-import {createMinutesDraft,validateMinutes,renderMinutes,writeMinutes} from '../../src/transcript/minutes.js';
+import {compareTranscripts} from '../../src/notes/transcript/crosscheck.js';
+import {createMinutesDraft,validateMinutes,renderMinutes,writeMinutes} from '../../src/notes/transcript/minutes.js';
 
 const status={id:'synthetic-meeting',state:'done',joinedAt:'2026-10-26T06:00:00Z',endedAt:'2026-10-26T06:01:00Z',stats:{audioSeconds:60}};
 const cc=[{speaker:'甲',text:'建議下週上線，負責人未定。',source:'captions'}];
@@ -55,8 +55,8 @@ test('report files keep raw transcripts, reject active meetings, and never overw
 });
 
 test('CLI crosscheck and report require a finished exact meeting and preserve the workspace summary', async () => {
-  const {main} = await import('../../src/cli.js');
-  const {getConfig} = await import('../../src/config.js');
+  const {main} = await import('../../src/cli/cli.js');
+  const {getConfig} = await import('../../src/cli/config.js');
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'minutes-cli-'));
   const env = {OPENMEETING_HOME:home};
   const dir = path.join(getConfig(env).meetingsDir, status.id);

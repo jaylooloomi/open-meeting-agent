@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {browserCase,record} from './harness.js';
-import {requestAgentSummary} from '../../src/agent-summary.js';
-import {writeStatus} from '../../src/status.js';
+import {requestAgentSummary} from '../../src/notes/agent-summary.js';
+import {writeStatus} from '../../src/cli/status.js';
 
 test('AGENT-01 waiting handoff is visible without pretend progress; actual agent notes appear',{timeout:20000},t=>browserCase(t,async({page,app})=>{
   const dir=app.seed('agent-summary',{state:'done'},[record('待核對的會議內容')]);requestAgentSummary(dir);

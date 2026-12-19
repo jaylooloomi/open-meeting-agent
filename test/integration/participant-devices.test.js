@@ -7,12 +7,12 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {startMockMeet} from '../mock-meet/server.js';
 const sourceUrl=name=>process.env.OPENMEETING_TEST_RUNTIME?pathToFileURL(path.join(process.env.OPENMEETING_TEST_RUNTIME,'src',name)).href:new URL('../../src/'+name,import.meta.url).href;
-const {configureDevicePermissions}=await import(sourceUrl('device-policy.js'));
-const {configureTeamsPage}=await import(sourceUrl('teams-browser.js'));
-const {installAudioOutputCapture,installAudioCapture,installLocalSendCapture}=await import(sourceUrl('page/audio-capture.js'));
-const {getConfig}=await import(sourceUrl('config.js'));
-const {runSession}=await import(sourceUrl('session.js'));
-const {MultiTrackWriter}=await import(sourceUrl('audio/multi-track-writer.js'));
+const {configureDevicePermissions}=await import(sourceUrl('capture/device-policy.js'));
+const {configureTeamsPage}=await import(sourceUrl('platforms/teams/browser.js'));
+const {installAudioOutputCapture,installAudioCapture,installLocalSendCapture}=await import(sourceUrl('capture/page/audio-capture.js'));
+const {getConfig}=await import(sourceUrl('cli/config.js'));
+const {runSession}=await import(sourceUrl('capture/session.js'));
+const {MultiTrackWriter}=await import(sourceUrl('capture/audio/multi-track-writer.js'));
 
 async function fixture(t, html='<html><body></body></html>', muteAudio=false) {
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required',...(muteAudio?['--mute-audio']:[])]});

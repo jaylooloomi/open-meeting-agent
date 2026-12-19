@@ -154,11 +154,30 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questions, feedback, and contributions are welcome. [Open an issue](https://github.com/jaylooloomi/open-meeting-agent/issues). Current source revisions use the [Open Meeting Agent Community License](LICENSE): notify the author before offering a paid external service, reselling the software, or distributing it within a commercial product. No approval, reply, or fee is required; personal and internal organizational use do not require notice. Previously published releases through v0.3.17 retain MIT permissions. [License details](docs/licensing.md) · [Legacy MIT text](LICENSE-MIT-LEGACY).
 
 
+### Project structure
+
+| Folder | Contents |
+| --- | --- |
+| `bin/openmeeting.js` | CLI entry point (`openmeeting <command>`) |
+| `src/cli/` | Commands, background worker, configuration and meeting status |
+| `src/capture/` | Chrome, audio, microphone, video and speech-recognition capture |
+| `src/platforms/` | Google Meet (`meet/`) and Microsoft Teams (`teams/`) specifics |
+| `src/notes/` | Transcripts, summaries, tasks, highlights and email drafts |
+| `src/workspace/` | Local workspace server; the browser UI is in `web/` |
+| `stt/` | Python speech recognition |
+| `integrations/` | Agent integrations: `skill/` (Codex, Antigravity) and `claude-code/` |
+| `installer/` | Windows installer |
+| `scripts/` | Build, install and verification scripts |
+| `test/` | `unit/`, `integration/`, `qa/` (browser) tests |
+| `docs/` | `guides/`, `architecture/`, `qa/`, `releases/`; historical material in `archive/` |
+
+When run from a source checkout, meetings and settings are stored in `.local/` (not tracked by Git).
+
 ### Rename compatibility
 
 Current Windows release: **v0.3.19** — [release notes](docs/releases/v0.3.19.md).
 
 
-`open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The `open-meet-agent` and `openmeeting` CLI aliases, skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
+`open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The CLI command is `openmeeting`; `open-meeting-agent` and `open-meet-agent` remain as aliases. Skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
 
 If an older updater rejects the renamed download URL, download the latest installer from Releases and install over the existing application; do not uninstall or delete its data directory.

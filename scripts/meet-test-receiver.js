@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {joinMeeting} from '../src/meet/join.js';
-import {prepareInCall,leaveCall} from '../src/meet/incall.js';
-import {installAudioOutputCapture,installAudioCapture} from '../src/page/audio-capture.js';
-import {installCaptionObserver} from '../src/page/caption-observer.js';
-import {serializableSel} from '../src/meet/selectors.js';
-import {CaptionAssembler} from '../src/captions/assembler.js';
-import {WavWriter} from '../src/audio/wav-writer.js';
+import {joinMeeting} from '../src/platforms/meet/join.js';
+import {prepareInCall,leaveCall} from '../src/platforms/meet/incall.js';
+import {installAudioOutputCapture,installAudioCapture} from '../src/capture/page/audio-capture.js';
+import {installCaptionObserver} from '../src/capture/page/caption-observer.js';
+import {serializableSel} from '../src/platforms/meet/selectors.js';
+import {CaptionAssembler} from '../src/capture/captions/assembler.js';
+import {WavWriter} from '../src/capture/audio/wav-writer.js';
 
 /** Test-only authenticated extra page. No input is injected into the receiving page. */
 export async function receiveLiveTest({context,url,dir,seconds,shouldStop=()=>false},deps={}) {

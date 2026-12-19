@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {chromium} from 'playwright-core';
-import {startLiveServer} from '../../src/live-server.js';
-import {readMailDraft} from '../../src/mail-draft.js';
+import {startLiveServer} from '../../src/workspace/server.js';
+import {readMailDraft} from '../../src/notes/mail-draft.js';
 import {consoleGuard} from '../qa/harness.js';
 
 test('synthetic meeting: evidence navigation and mail selection preserve edits across reloads and source changes',async t=>{

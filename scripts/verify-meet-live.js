@@ -4,8 +4,8 @@ import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
-import {getConfig} from '../src/config.js';
-import {sttPython} from '../src/stt.js';
+import {getConfig} from '../src/cli/config.js';
+import {sttPython} from '../src/capture/stt.js';
 import {runLiveHost,parseLiveHostArgs,SYNTHETIC_TEXT} from './verify-meet-live-host.js';
 import {receiveLiveTest} from './meet-test-receiver.js';
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {setupAudio,audioReady} from '../../src/setup-audio.js';
+import {setupAudio,audioReady} from '../../src/capture/setup-audio.js';
 test('setup prepares the configured data root and propagates failures; ready checks never download',async(t)=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'openmeeting-setup-audio-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const config={home:root,repoRoot:root};const calls=[];

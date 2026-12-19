@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import {fixture,record,runRoot} from './harness.js';
-import {startLiveServer,readLiveMeeting} from '../../src/live-server.js';
-import {MicrophoneService} from '../../src/microphone.js';
+import {startLiveServer,readLiveMeeting} from '../../src/workspace/server.js';
+import {MicrophoneService} from '../../src/capture/microphone.js';
 
 const post=(app,route,body,headers={})=>fetch(app.url+route,{method:'POST',headers:{Origin:app.url,'Content-Type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)});
 async function api(t){const app=await fixture();t.after(()=>app.close());return app;}

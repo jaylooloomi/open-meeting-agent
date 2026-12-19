@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {writeStatus,readStatus} from '../../src/status.js';
-import {requestAgentSummary,followAgentMeeting,enqueueFinishedAgentMeeting,pendingAgentMeetings,completeAgentSummary} from '../../src/agent-summary.js';
-import {triggerMeetingSummary,getMeetingSummaryState} from '../../src/live-server.js';
+import {writeStatus,readStatus} from '../../src/cli/status.js';
+import {requestAgentSummary,followAgentMeeting,enqueueFinishedAgentMeeting,pendingAgentMeetings,completeAgentSummary} from '../../src/notes/agent-summary.js';
+import {triggerMeetingSummary,getMeetingSummaryState} from '../../src/workspace/server.js';
 
 function fixture(run){const home=fs.mkdtempSync(path.join(os.tmpdir(),'agent-summary-')),dir=path.join(home,'20261030-test');fs.mkdirSync(dir);writeStatus(dir,{id:'20261030-test',state:'done',stats:{utterances:1}});try{return run(dir,home);}finally{fs.rmSync(home,{recursive:true,force:true});}}
 test('finished meeting queues one persistent request for its owning chat only',()=>fixture((dir,home)=>{

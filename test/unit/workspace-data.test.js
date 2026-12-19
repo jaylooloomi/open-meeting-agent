@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {audioInfo,safeAudioFile,meetingTitle,meetingPlatform,compareSources} from '../../src/workspace-data.js';
-import {createWavHeader} from '../../src/audio/wav-writer.js';
+import {audioInfo,safeAudioFile,meetingTitle,meetingPlatform,compareSources} from '../../src/workspace/data.js';
+import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 
 test('workspace reads only known valid PCM audio and derives waveform from samples',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'workspace-unit-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

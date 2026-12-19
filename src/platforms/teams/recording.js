@@ -1,0 +1,46 @@
+import { MicrophoneService } from '../../capture/microphone.js';
+import { audioDevices, selectDevices, readAudioSettings } from '../../capture/audio-settings.js';
+import { readStatus, writeStatus } from '../../cli/status.js';
+import { startTeamsBrowser } from './browser.js';
+import { finishPanelReview } from '../../workspace/meeting-panel.js';
+import {createAttendanceTimeout} from '../../capture/attendance-timeout.js';
+
+// The worker owns audio plus a dedicated native-caption browser; no assistant heartbeat.
+export async function runTeamsRecording({config,dir,id,url,status},deps={}) {
+  const list=deps.list || audioDevices;
+  const selected=selectDevices(await list(config),readAudioSettings(config.home),{...status.audioOverrides,listenOnly:config.listenOnly});
+  writeStatus(dir,{deviceSelection:selected,recordingUrl:url,
+    deviceMode:config.listenOnly?'listen-only':'participant',audioSources:config.listenOnly?['system']:['system','microphone'],
+    connection:status.teamsBrowserEnabled===false?'audio-only':'dedicated-teams-browser',
+    teamsBrowser:{state:status.teamsBrowserEnabled===false?'disabled':'starting'},
+    nativeCaptions:{state:'waiting',messages:0,revisions:0}});
+  const service=deps.service || new MicrophoneService({meetingsDir:config.meetingsDir,home:config.home,repoRoot:config.repoRoot});
+  const {token}=await service.start({mode:'teams',listenOnly:config.listenOnly,input:selected.input?.id,output:selected.output.id,meetingId:id,meetingDir:dir,managed:true,nativeCaptions:true,spokenLanguage:status.languagePreferences?(status.languagePreferences.asrLanguage || 'unsupported'):'zh'});
+  const session=service.current;
+  if (!session) return readStatus(dir); // stopped during model startup
+  let browser;
+  const controller=new AbortController();
+  const attendanceTimeout=createAttendanceTimeout(config);
+  // Audio is independent: failure/login in the browser must not discard recordings.
+  const browserTask=status.teamsBrowserEnabled===false ? Promise.resolve() : (deps.startBrowser || startTeamsBrowser)({config:{...config,displayName:status.displayName||config.displayName,captionLang:status.languagePreferences?.captionLanguage || config.captionLang},url,dir,signal:controller.signal,
+    onCaption:event=>session.platformCaption?.(event),
+    onState:state=>{
+      if(service.current!==session||session.stopping)return;
+      if(state.captionLanguage)session.captionLanguage=state.captionLanguage;
+      writeStatus(dir,{teamsBrowser:state});
+      const reason=state.state==='ended'?(state.reason||'meeting_ended'):
+        attendanceTimeout({now:Date.now(),count:state.state==='in_call'?state.participantCount:null});
+      if(reason){
+        service.stop(token,reason);
+        controller.abort();
+      }
+    },
+  }).then(result=>{browser=result;}).catch(error=>{
+    if(service.current===session && !session.stopping)writeStatus(dir,{teamsBrowser:{state:'unavailable',error:error.message}});
+  });
+  const stop=()=>{if(service.current && !session.stopping)service.stop(token,'signal');};
+  process.once('SIGINT',stop);process.once('SIGTERM',stop);
+  const timeout=setTimeout(()=>{if(service.current && !session.stopping)service.stop(token,'max_duration');},config.maxDurationMs);
+  try {await session.finished;finishPanelReview(dir);return readStatus(dir);}
+  finally {clearTimeout(timeout);process.removeListener('SIGINT',stop);process.removeListener('SIGTERM',stop);controller.abort();await browserTask;await browser?.close();}
+}

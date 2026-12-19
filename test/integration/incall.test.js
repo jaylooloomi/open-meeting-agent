@@ -1,12 +1,12 @@
-import {installCaptionObserver} from '../../src/page/caption-observer.js';
-import {serializableSel} from '../../src/meet/selectors.js';
+import {installCaptionObserver} from '../../src/capture/page/caption-observer.js';
+import {serializableSel} from '../../src/platforms/meet/selectors.js';
 // ensureCaptions and the prejoin safety rules against small inline pages in headless Chrome.
 // Pages are served from a fake origin via request interception (no network, no server).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
-import { ensureCaptions, getCaptionLanguage, setCaptionLanguage, leaveCall } from '../../src/meet/incall.js';
-import { JoinError, joinMeeting, dismissDevicePrompt, takeSnapshot } from '../../src/meet/join.js';
+import { ensureCaptions, getCaptionLanguage, setCaptionLanguage, leaveCall } from '../../src/platforms/meet/incall.js';
+import { JoinError, joinMeeting, dismissDevicePrompt, takeSnapshot } from '../../src/platforms/meet/join.js';
 
 const ORIGIN = 'http://incall-fixtures.test';
 
