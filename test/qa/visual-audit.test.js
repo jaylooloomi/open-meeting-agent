@@ -26,7 +26,7 @@ test('VISUAL-NOTES tabular decisions, truthful source and owner identity hints',
  await page.goto(app.url+'/?id=visual-notes&secondary=none');
  const notes=page.getByRole('region',{name:'會議記錄整理'});
  await notes.getByText('由 Agent 整理',{exact:true}).waitFor();
- const decisions=notes.getByRole('table').filter({has:page.getByText('第一個決議',{exact:true})});assert.deepEqual(await decisions.getByRole('columnheader').allTextContents(),['事項','來源']);assert.deepEqual(await decisions.getByRole('row').evaluateAll(rows=>rows.slice(1).map(row=>row.cells[0].textContent)),['第一個決議','第二個決議']);
+ const decisions=notes.getByRole('table').filter({has:page.getByText('第一個決議',{exact:true})});assert.deepEqual(await decisions.getByRole('columnheader').allTextContents(),['事項','來源']);assert.deepEqual(await decisions.getByRole('row').evaluateAll(rows=>rows.slice(1).map(row=>[...row.cells[0].firstElementChild.children].filter(el=>el.getAttribute('aria-hidden')!=='true').map(el=>el.textContent).join(''))),['第一個決議','第二個決議']);
  assert.equal(await notes.getByRole('cell',{name:'Emma',exact:true}).textContent(),'ECEmma');
  assert.equal(await notes.getByRole('cell',{name:'Leon',exact:true}).textContent(),'LWLeon');
  await notes.getByText('Teams 字幕 + 錄音轉錄',{exact:true}).waitFor();

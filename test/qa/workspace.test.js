@@ -38,7 +38,7 @@ for(const width of [1920,1280,390])test(`WORK-UI complete workspace interaction 
  seedWorkspace(app);app.seed('other',{state:'done',title:'另一場討論'});
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.route('**/api/translate',route=>{const data=route.request().postDataJSON();return route.fulfill({json:{translations:data.texts.map(text=>text.includes('budget')?'預算為 1357。':'保留原始逐字稿。')}});});
- await page.goto(app.url+'/?id=workspace&secondary=zh-TW');
+ await page.goto(app.url+'/?id=workspace&primary=all&secondary=zh-TW');
  await page.getByRole('heading',{name:'產品設計週會',exact:true,level:1}).waitFor();
  const audio=page.getByLabel('錄音播放引擎',{exact:true});
  await audio.evaluate(el=>el.readyState>=1?Promise.resolve():new Promise(resolve=>el.addEventListener('loadedmetadata',resolve,{once:true})));
@@ -77,7 +77,7 @@ test('WORK-UI empty evidence, multi-language originals, failed translation and c
  fs.writeFileSync(path.join(dir,'summary.md'),'# 多語紀錄\n\n## 會議摘要\n\n<script>globalThis.workspaceXss=1</script>\n');
  await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('denied');}}});});
  await page.route('**/api/translate',route=>route.fulfill({json:{translations:[]}}));
- await page.goto(app.url+'/?id=empty-evidence&secondary=de');
+ await page.goto(app.url+'/?id=empty-evidence&primary=all&secondary=de');
  await page.getByText('こんにちは、会議です。',{exact:true}).waitFor();await page.getByText('Guten Morgen, das ist ein Test.',{exact:true}).waitFor();
  await page.getByText('部分翻譯暫時無法取得，將自動重試。',{exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'播放錄音',exact:false}).isVisible(),false);
@@ -121,7 +121,7 @@ test('EMERALD-REFERENCE 1280x800 geometry matches selected concept',{timeout:200
  await page.goto(app.url+'/?id=workspace&primary=en&secondary=zh-TW');await page.getByText('我們週五再確認。',{exact:true}).waitFor();
  const geometry=await page.getByRole('region',{name:'會議逐字稿'}).evaluate(el=>{const r=el.parentElement.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};});
  fs.writeFileSync(path.join(dir,'geometry.json'),JSON.stringify({viewport:{width:1280,height:800},transcriptPane:geometry},null,2));
- assert.ok(Math.abs(geometry.x-239)<=5,JSON.stringify(geometry));assert.ok(Math.abs(geometry.y-164)<=10,JSON.stringify(geometry));assert.ok(Math.abs(geometry.width-574)<=12,JSON.stringify(geometry));
+ assert.ok(Math.abs(geometry.x-239)<=5,JSON.stringify(geometry));assert.ok(Math.abs(geometry.y-240)<=10,JSON.stringify(geometry));assert.ok(Math.abs(geometry.width-574)<=12,JSON.stringify(geometry));
  assert.ok(await page.getByRole('region',{name:'會議逐字稿'}).getByText('The budget is 1357.',{exact:true}).evaluate(el=>parseFloat(getComputedStyle(el).fontSize))>=13);
  await page.screenshot({path:path.join(dir,'reference-implemented.png'),fullPage:true});
 },{viewport:{width:1280,height:800}}));

@@ -7,6 +7,8 @@ import {readVideo} from '../../src/capture/video-recording.js';
 import {VideoService,videoRuntime} from '../../src/capture/video-recording.js';
 import {createWavHeader} from '../../src/capture/audio/wav-writer.js';
 import {writeStatus} from '../../src/cli/status.js';
+import {getConfig} from '../../src/cli/config.js';
+import {sttPython} from '../../src/capture/stt.js';
 
 test('VIDEO API origin exact identity input and media range boundaries',async t=>{
  const app=await fixture();t.after(()=>app.close());const dir=app.seed('video-api',{state:'done'});
@@ -38,12 +40,12 @@ for(const width of [390,1280])for(const theme of ['light','dark'])test(`VIDEO UI
  await page.screenshot({path:dir+'/video.png',fullPage:true});await modal.getByRole('button',{name:'關閉',exact:true}).click();
 },{viewport:{width,height:900}}));
 
-test('VIDEO real synthetic media plays and transcript seek uses meeting offset',{timeout:30000,skip:!videoRuntime(path.resolve('.'))?'Optional FFmpeg runtime missing':false},t=>browserCase(t,async({page,app,dir:proof})=>{
+test('VIDEO real synthetic media plays and transcript seek uses meeting offset',{timeout:30000,skip:!videoRuntime(path.resolve('.'))?'Optional FFmpeg runtime missing':!fs.existsSync(sttPython(getConfig()))?'Speech/recording Python environment missing':false},t=>browserCase(t,async({page,app,dir:proof})=>{
  const startedAt=new Date(Date.now()-10000).toISOString(),quoteAt=new Date(Date.parse(startedAt)+11000).toISOString();
  const dir=app.seed('video-play',{state:'in_call',startedAt},[record('影片來源定位測試','Arthur',quoteAt)]);
  const pcm=Buffer.alloc(16000*2*20);for(let i=0;i<pcm.length/2;i++)pcm.writeInt16LE(Math.round(Math.sin(i*2*Math.PI*440/16000)*2000),i*2);
  fs.writeFileSync(path.join(dir,'audio.wav'),Buffer.concat([createWavHeader({sampleRate:16000,channels:1,bitsPerSample:16,dataBytes:pcm.length}),pcm]));
- const service=new VideoService({home:app.root,python:path.resolve('.venv-stt/Scripts/python.exe'),synthetic:true,syntheticRealtime:true,enumerate:async()=>[{id:'123',title:'SYNTHETIC',pid:0}],segmentSeconds:2,maxSeconds:3});t.after(()=>service.shutdown());
+ const service=new VideoService({home:app.root,python:sttPython(getConfig()),synthetic:true,syntheticRealtime:true,enumerate:async()=>[{id:'123',title:'SYNTHETIC',pid:0}],segmentSeconds:2,maxSeconds:3});t.after(()=>service.shutdown());
  await service.start({id:'video-play',dir,windowId:'123'});await service.current.finished;writeStatus(dir,{state:'done'});const merged=await service.finalize(dir);assert.equal(merged.audioState,'embedded',merged.error);
  await page.goto(app.url+'/?id=video-play&secondary=none');await page.getByRole('region',{name:'會議逐字稿'}).getByText('影片來源定位測試',{exact:true}).waitFor();
  await page.getByLabel('會議更多操作',{exact:true}).click();await page.getByRole('button',{name:'會議影片／錄影',exact:true}).click();const modal=page.getByRole('dialog',{name:'會議影片／錄影',exact:true});await modal.getByText(/影片已合併本場錄音/).waitFor();
