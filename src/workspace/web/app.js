@@ -601,7 +601,7 @@ function appendSearchText(element,value){
   element.append(document.createTextNode(text.slice(end)));
 }
 const transcriptBox=$('transcript'),latestBar=$('transcript-latest-bar');
-let followPaused=false,unseenSpeech=false,followMeeting='',speechSignature='',renderingTranscript=false;
+let followPaused=false,unseenSpeech=false,followMeeting='',speechSignature='',renderingTranscript=false,renderedScrollTop=-1;
 function nearTranscriptBottom(){return transcriptBox.scrollHeight-transcriptBox.clientHeight-transcriptBox.scrollTop<=32;}
 function updateLatestButton(){latestBar.hidden=!unseenSpeech||currentRecord?.status?.state!=='in_call';}
 function readingAnchor(){
@@ -615,7 +615,7 @@ function restoreReadingAnchor(anchor){
  else transcriptBox.scrollTop=anchor.scrollTop;
 }
 transcriptBox.addEventListener('scroll',()=>{
- if(renderingTranscript)return;
+ if(renderingTranscript&&Math.abs(transcriptBox.scrollTop-renderedScrollTop)<2)return;
  if(nearTranscriptBottom()){
   if(!$('transcript-search').value.trim()&&!$('highlights-only').checked){followPaused=false;unseenSpeech=false;}
  }else followPaused=true;
@@ -756,6 +756,7 @@ async function pollNow() {
       updateLatestButton();
       if(canFollow&&data.status?.state==='in_call'&&filtered.length+data.pending.length>0){transcriptBox.scrollTop=transcriptBox.scrollHeight;unseenSpeech=false;updateLatestButton();}
       else restoreReadingAnchor(reading);
+      renderedScrollTop=transcriptBox.scrollTop;
       requestAnimationFrame(()=>{renderingTranscript=false;});
     }
     updateLatestButton();

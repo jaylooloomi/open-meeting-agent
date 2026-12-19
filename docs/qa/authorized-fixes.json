@@ -7,7 +7,7 @@
   "src/cli/cli.js": "f488d6c94dbea0f3faeec5d8cba90944f8c81e331f745db3625f325f1ad1247a",
   "src/cli/config.js": "a2f81a4fb865f1841670d39fdd143cd5737fdbf94c9da1ba3decc8107019255a",
   "src/workspace/server.js": "d66cdae5894107d02e23c18b14f6c5bc22750cbf18f1c93f99af161962bf6665",
-  "src/workspace/web/app.js": "6d3f7ad86c41e7f0e9baddab68e7951493163b144c58ca3292f7f10fd9de6cf6",
+  "src/workspace/web/app.js": "d9e0308061b2572c4943abc40d1a0c94c8ee9384bdd3277c08ab62202dfcc2b4",
   "src/workspace/web/index.html": "858673df3cb3b431209b3ccf28e4dfbe7f75c2565c41081b60f3f892008e4557",
   "src/workspace/web/microphone.js": "c9191ae73ab3a722d173d1418f378598fbaeae1b0c13c2cc1318d56b2e0726fe",
   "src/workspace/web/style.css": "2342a4acb29d9d51626710c01422b4d388c4fead6764143d67fa3397be2d0d8d",
