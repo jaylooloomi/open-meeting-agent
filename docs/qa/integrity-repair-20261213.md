@@ -18,7 +18,7 @@ Before any edit, each mismatched file was compared byte-for-byte (normalizing CR
 
 | File | Latest already-merged commit |
 | --- | --- |
-| `codex/skills/openmeeting/agents/openai.yaml` | `d258014` |
+| `integrations/skill/openmeeting/agents/openai.yaml` | `d258014` |
 | `src/live-server.js` | `13cc032` |
 | `src/live/app.js` | `d258014` |
 | `src/live/index.html` | `d258014` |

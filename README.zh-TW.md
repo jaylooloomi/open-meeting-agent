@@ -3,7 +3,7 @@
 <p align="center"><strong>記錄會議，交給你已有的 Agent 整理。</strong><br>
 貼上會議連結，掌握即時對話。散會後帶走決議、待辦與郵件草稿。</p>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community&amp;color=3b82f6&amp;style=flat" alt="Community license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/AGENT_ARCHITECTURE.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Codex, Claude Code and Antigravity"></a> <a href="#使用情境"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community&amp;color=3b82f6&amp;style=flat" alt="Community license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Codex, Claude Code and Antigravity"></a> <a href="#使用情境"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="README.md">English</a></p>
 
@@ -42,7 +42,7 @@
 | 會後自動整理 | 在工作台設定選擇已登入的 **Codex CLI** 或 **Claude Code CLI**，再開啟「散會後自動整理」。錄音收尾且有可用逐字稿時，會自動產生摘要、決議、待辦、來源連結和郵件草稿。也可按「立即整理」手動啟動。 |
 | 分享待辦 | 打開「待辦」分頁，按「只複製待辦」，即可複製清單及完成狀態、負責人和期限。 |
 
-[設定與操作流程](docs/meeting-workflows.md)
+[設定與操作流程](docs/guides/meeting-workflows.md)
 
 ## 資料會送到哪裡
 
@@ -52,7 +52,7 @@
 | --- | --- | --- |
 | Codex | Codex 技能 | 開啟新對話，載入已安裝的 `openmeeting` 技能。 |
 | Claude Code | Claude Code 外掛 | 重新載入外掛或重啟 Claude Code。 |
-| Antigravity | [工作區 Skill + CLI](docs/antigravity.md) | 將通用技能安裝到 `.agents/skills`，在可操作本機終端機的對話使用。 |
+| Antigravity | [工作區 Skill + CLI](docs/guides/antigravity.md) | 將通用技能安裝到 `.agents/skills`，在可操作本機終端機的對話使用。 |
 
 **3. 貼上會議連結**
 
@@ -73,11 +73,11 @@ npm run setup -- --target codex
 # Claude Code 改用 --target claude，兩者都用則選 --target both。
 ```
 
-詳見 [安裝與 Agent 設定](docs/installation.md) 和 [驗證與移除](docs/installation.md#驗證與移除)。更新或移除時請保留需要的會議資料。
+詳見 [安裝與 Agent 設定](docs/guides/installation.md) 和 [驗證與移除](docs/guides/installation.md#驗證與移除)。更新或移除時請保留需要的會議資料。
 
 </details>
 
-目前原始碼另支援[分軌收音與純旁聽模式](docs/participant-audio.md)。
+目前原始碼另支援[分軌收音與純旁聽模式](docs/guides/participant-audio.md)。
 
 ## 會議進行中
 
@@ -130,7 +130,7 @@ npm run setup -- --target codex
 | AI 會議整理 | 已登入的 Agent 使用既有帳號額度處理會議文字。不需額外摘要 API 金鑰，但仍受 Agent 用量限制。 |
 | 郵件 | 草稿留在本機，信箱操作需要另行明確授權。 |
 
-[Agent 操作流程與架構](docs/AGENT_ARCHITECTURE.md) · [逐字稿比對與引文核對](docs/transcript-review.md) · [技術棧](docs/TECH_STACK.md)
+[Agent 操作流程與架構](docs/architecture/agent-architecture.md) · [逐字稿比對與引文核對](docs/guides/transcript-review.md) · [技術棧](docs/architecture/tech-stack.md)
 
 ## 相容性與限制
 

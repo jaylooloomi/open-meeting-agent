@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders plugin/skills/meet/SKILL.md from its template and installs the openmeeting plugin
+// Renders integrations/claude-code/skills/meet/SKILL.md from its template and installs the openmeeting plugin
 // into Claude Code from this repo's local marketplace (spec 5.17).
 //
 //   node scripts/install-plugin.js                # render + marketplace add/update + install/update
@@ -15,7 +15,7 @@ export const PLUGIN_NAME = 'openmeeting';
 export const PLUGIN_ID = `${PLUGIN_NAME}@${MARKETPLACE_NAME}`;
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const SKILL_REL = ['plugin', 'skills', 'meet'];
+const SKILL_REL = ['integrations', 'claude-code', 'skills', 'meet'];
 
 /**
  * @param {string} repoRoot
@@ -257,7 +257,7 @@ export function dryRunCommands(repoRoot = REPO_ROOT) {
 const HELP = `用法：node scripts/install-plugin.js [--render-only | --dry-run]
 
   （無參數）     產生 SKILL.md，註冊本機 marketplace「${MARKETPLACE_NAME}」，安裝或更新外掛 ${PLUGIN_ID}
-  --render-only  只從 SKILL.md.tmpl 產生 plugin/skills/meet/SKILL.md
+  --render-only  只從 SKILL.md.tmpl 產生 integrations/claude-code/skills/meet/SKILL.md
   --dry-run      只印出會執行的 claude 指令，不執行、不寫檔
 `;
 

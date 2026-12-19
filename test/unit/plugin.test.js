@@ -19,8 +19,8 @@ import {
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = path.join(REPO_ROOT, 'scripts', 'install-plugin.js');
-const TEMPLATE = path.join(REPO_ROOT, 'plugin', 'skills', 'meet', 'SKILL.md.tmpl');
-const SKILL = path.join(REPO_ROOT, 'plugin', 'skills', 'meet', 'SKILL.md');
+const TEMPLATE = path.join(REPO_ROOT, 'integrations', 'claude-code', 'skills', 'meet', 'SKILL.md.tmpl');
+const SKILL = path.join(REPO_ROOT, 'integrations', 'claude-code', 'skills', 'meet', 'SKILL.md');
 const BIN_FWD = path.join(REPO_ROOT, 'bin', 'openmeeting.js').replace(/\\/g, '/');
 
 /**
@@ -74,7 +74,7 @@ function runClaude(argString) {
 // Manifests
 // ---------------------------------------------------------------------------
 
-test('marketplace.json declares openmeeting-local with the ./plugin source', () => {
+test('marketplace.json declares openmeeting-local with the ./integrations/claude-code source', () => {
   const mp = readJson('.claude-plugin/marketplace.json');
   assert.equal(mp.name, 'openmeeting-local');
   assert.equal(mp.name, MARKETPLACE_NAME);
@@ -82,13 +82,13 @@ test('marketplace.json declares openmeeting-local with the ./plugin source', () 
   assert.ok(Array.isArray(mp.plugins) && mp.plugins.length === 1);
   const [p] = mp.plugins;
   assert.equal(p.name, 'openmeeting');
-  assert.equal(p.source, './plugin');
+  assert.equal(p.source, './integrations/claude-code');
   assert.equal(typeof p.description, 'string');
   assert.ok(p.description.length > 10);
 });
 
 test('plugin.json has name, version, description and author', () => {
-  const pj = readJson('plugin/.claude-plugin/plugin.json');
+  const pj = readJson('integrations/claude-code/.claude-plugin/plugin.json');
   assert.equal(pj.name, 'openmeeting');
   assert.equal(pj.version, readJson('package.json').version);assert.match(pj.version,/^\d+\.\d+\.\d+$/);
   assert.equal(typeof pj.description, 'string');
@@ -357,12 +357,12 @@ test('installPlugin: a failing install is reported as failure', async () => {
 
 const HAVE_CLAUDE = claudeAvailable();
 
-test('claude plugin validate plugin passes', { skip: !HAVE_CLAUDE && 'claude CLI not available', timeout: 180_000 }, () => {
+test('claude plugin validate integrations/claude-code passes', { skip: !HAVE_CLAUDE && 'claude CLI not available', timeout: 180_000 }, () => {
   // Make sure the rendered SKILL.md exists so the validator sees the real skill.
   runNode([SCRIPT, '--render-only']);
-  const r = runClaude('plugin validate plugin');
+  const r = runClaude('plugin validate integrations/claude-code');
   const out = `${r.stdout}\n${r.stderr}`;
-  assert.equal(r.status, 0, `claude plugin validate plugin failed (exit ${r.status}):\n${out}`);
+  assert.equal(r.status, 0, `claude plugin validate integrations/claude-code failed (exit ${r.status}):\n${out}`);
   assert.ok(!/Validation failed/i.test(out), out);
 });
 

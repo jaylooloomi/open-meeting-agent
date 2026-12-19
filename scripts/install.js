@@ -45,7 +45,7 @@ export function codexSkillDir({ env = process.env, home = os.homedir(), skillsDi
 }
 
 export function planCodex({ repoRoot = REPO_ROOT, targetDir, nodePath = process.execPath }) {
-  const source = path.join(repoRoot, 'codex', 'skills', 'openmeeting');
+  const source = path.join(repoRoot, 'integrations', 'skill', 'openmeeting');
   const files = new Map();
   for (const relative of ['SKILL.md', 'agents/openai.yaml', 'scripts/openmeeting.ps1']) {
     let content = fs.readFileSync(path.join(source, relative), 'utf8');

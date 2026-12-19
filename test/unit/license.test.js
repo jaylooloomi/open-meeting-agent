@@ -8,7 +8,7 @@ test('current distribution metadata identifies the custom commercial-notice lice
   const expected='SEE LICENSE IN LICENSE';
   assert.equal(JSON.parse(read('package.json')).license,expected);
   assert.equal(JSON.parse(read('package-lock.json')).packages[''].license,expected);
-  assert.equal(JSON.parse(read('plugin/.claude-plugin/plugin.json')).license,expected);
+  assert.equal(JSON.parse(read('integrations/claude-code/.claude-plugin/plugin.json')).license,expected);
   const license=read('LICENSE');
   assert.match(license,/^Open Meeting Agent Community License 1\.0/);
   assert.match(license,/Source: https:\/\/github.com\/jaylooloomi\/open-meeting-agent/);

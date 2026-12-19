@@ -37,7 +37,7 @@ npm run setup -- --target codex --skills-dir "$HOME/.agents/skills"
 
 同一份技能選擇一個安裝位置即可，避免在多個根目錄安裝同名技能。Codex 技能保持自動選用啟用；安裝後開新對話，如仍看不到技能再重啟 Codex。
 
-Codex 安裝內容來自專案的 `codex/skills/openmeeting/`，並額外產生 `runtime.json`，記錄本機專案與 Node 的絕對路徑。橋接腳本從任何工作目錄都能呼叫同一份 CLI；設定檔不包含 Google 密碼、Token、Chrome 設定檔或錄音。原始技能沒有作者電腦的固定帳號與路徑。
+Codex 安裝內容來自專案的 `integrations/skill/openmeeting/`，並額外產生 `runtime.json`，記錄本機專案與 Node 的絕對路徑。橋接腳本從任何工作目錄都能呼叫同一份 CLI；設定檔不包含 Google 密碼、Token、Chrome 設定檔或錄音。原始技能沒有作者電腦的固定帳號與路徑。
 
 Claude 仍使用本機 marketplace `openmeeting-local` 及 `openmeeting@openmeeting-local`；安裝後執行 `/reload-plugins` 或重啟 Claude Code。安裝器會處理同版本技能快取未更新的情況。
 

@@ -93,8 +93,8 @@ node --test test/integration/teams-browser.test.js
 
 ## 驗證紀錄
 
-- [本機雙人驗證](local-microphone-validation.md)
-- [Teams 雙路驗證與真人驗收狀態](teams-audio-validation.md)
+- [本機雙人驗證](../qa/validation/local-microphone-validation.md)
+- [Teams 雙路驗證與真人驗收狀態](../qa/validation/teams-audio-validation.md)
 
 ## Teams 連結自動模式
 

@@ -10,7 +10,7 @@ node scripts/verify-meet-live-host.js --live --seconds 30
 
 成功輸出 HOST_READY 與私有測試連結，預設保留30秒，限制10到120秒，正常／錯誤／訊號時收尾瀏覽器。也可在該輸出目錄建立 STOP 檔案提早結束。
 
-**本入口目前僅是主持端第一片。** completed_host_only 不代表另一個端點加入、收到遠端聲音或逐字稿成功；remoteContentMatched 固定為false。完整雙頁測試原始證據與界線見 [本夜驗證紀錄](2026-10-25-google-meet-autonomous-validation.md)。
+**本入口目前僅是主持端第一片。** completed_host_only 不代表另一個端點加入、收到遠端聲音或逐字稿成功；remoteContentMatched 固定為false。完整雙頁測試原始證據與界線見 [本夜驗證紀錄](../../archive/2026-10-25-google-meet-autonomous-validation.md)。
 
 ## 合成雙頁完整驗證
 

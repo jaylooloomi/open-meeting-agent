@@ -2,7 +2,7 @@
 
 日期：2026-10-24（Asia/Taipei）
 
-此頁保存先前 Whisper 即時辨識版本的雙人瀏覽器測試結果，不代表新版 Paraformer 已重跑同一組講者驗證。新版的實際錄音重播結果、測試方式及整句說話者限制見 [即時辨識說明](live-transcription.md#paraformer-錄音重播驗證)。
+此頁保存先前 Whisper 即時辨識版本的雙人瀏覽器測試結果，不代表新版 Paraformer 已重跑同一組講者驗證。新版的實際錄音重播結果、測試方式及整句說話者限制見 [即時辨識說明](../../architecture/live-transcription.md#paraformer-錄音重播驗證)。
 
 ## 結果
 

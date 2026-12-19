@@ -67,4 +67,4 @@ The Agent host communicates with its model service under that host's configurati
 - `src/agent-summary.js`: finished-state checks, owning-thread filtering, waiting_agent/generating/ready handoff and summary validation.
 - `src/live-server.js`: `/api/translate` online boundary and `/api/summarize` handoff endpoint.
 - `src/live/app.js`: source rendering, translation requests and text search.
-- `codex/skills/openmeeting/SKILL.md`, `plugin/skills/meet/SKILL.md.tmpl`: Agent operation, evidence review, mail content and host-dependent resumption instructions.
+- `integrations/skill/openmeeting/SKILL.md`, `integrations/claude-code/skills/meet/SKILL.md.tmpl`: Agent operation, evidence review, mail content and host-dependent resumption instructions.

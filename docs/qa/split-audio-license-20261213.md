@@ -30,7 +30,7 @@ The real Chrome fixture uses distinct 440Hz outgoing and 880Hz playback tones. I
 
 `test/qa/integrity.test.js` has three failing self-checks on both the unmodified base and this integration:
 
-1. Its historical production fingerprint inventory predates existing `main` changes (including `codex/skills/openmeeting/agents/openai.yaml`). Only fingerprints for this task's authorized changes were updated.
+1. Its historical production fingerprint inventory predates existing `main` changes (including `integrations/skill/openmeeting/agents/openai.yaml`). Only fingerprints for this task's authorized changes were updated.
 2. Its ban on CSS locator calls conflicts with selectors already present in existing browser tests.
 3. Its console-guard self-test expects the obsolete phrase `Zero console`; the current guard correctly throws `No unexpected console/page errors permitted`.
 

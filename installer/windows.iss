@@ -61,11 +61,14 @@ Type: files; Name: "{userprograms}\Duck Meeting\Check for updates.lnk"
 Type: files; Name: "{userprograms}\Duck Meeting\Prepare speech recognition.lnk"
 Type: files; Name: "{userprograms}\Duck Meeting\Uninstall Duck Meeting.lnk"
 Type: dirifempty; Name: "{userprograms}\Duck Meeting"
+; Code folders moved in the 2026-12 restructure; the payload re-creates their new locations.
+Type: filesandordirs; Name: "{app}\plugin"
+Type: filesandordirs; Name: "{app}\codex"
 
 [UninstallDelete]
 Type: files; Name: "{app}\installation.json"
 Type: files; Name: "{app}\integration-receipt.json"
-Type: files; Name: "{app}\plugin\skills\meet\SKILL.md"
+Type: files; Name: "{app}\integrations\claude-code\skills\meet\SKILL.md"
 
 [Code]
 function RunManager(Command: String): Boolean;

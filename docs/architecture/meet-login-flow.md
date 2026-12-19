@@ -45,7 +45,7 @@ test/qa/meet-account.test.js 現在測試 Google 原生流程，不再測已移�
 
 十四個原生案例包含於第一組；其中十三個真瀏覽器案例的 console/pageerror 診斷皆空。16 個 skip 是既有 BUG-004 的故障注入零 console 驗收限制，不是帳號流程缺陷。
 
-[結果與原始輸出](qa/reports/native-account-results.json)、[當次產品／技能雜湊](qa/reports/native-account-source-hashes.json)。本機 Codex 技能及 Claude 範本生成檔已同步；以上為程式修正當時的驗證；後續真人驗證與發佈回歸見下節。
+[結果與原始輸出](../qa/reports/native-account-results.json)、[當次產品／技能雜湊](../qa/reports/native-account-source-hashes.json)。本機 Codex 技能及 Claude 範本生成檔已同步；以上為程式修正當時的驗證；後續真人驗證與發佈回歸見下節。
 
 ## 後續真人操作驗證（2026-10-26）
 
@@ -53,7 +53,7 @@ test/qa/meet-account.test.js 現在測試 Google 原生流程，不再測已移�
 
 實際錄音離線辨識有剛才測試內容；Google 字幕與錄音轉錄都含 1357，因此有內容核對證據，不只是檔案大小或非零峰值。Google Meet／Arthur 仍有辨識錯字，完整逐字測試未通過；未把原先提示句的負責人與工作內容直接當成正式會議決議。
 
-[去識別核對結果](qa/reports/native-account-live-validation.json)。實際 WAV、會議連結、帳號電子郵件及逐字內容只留本機忽略目錄，不放入 Git。這次使用既有登入狀態；全新帳號密碼／二階段驗證與其他組織政策仍沒有同等真人證據。
+[去識別核對結果](../qa/reports/native-account-live-validation.json)。實際 WAV、會議連結、帳號電子郵件及逐字內容只留本機忽略目錄，不放入 Git。這次使用既有登入狀態；全新帳號密碼／二階段驗證與其他組織政策仍沒有同等真人證據。
 
 自動接續由背景工作完成；AI 在回合結束後能否主動通知，取決於宿主的正式追蹤功能，不能混稱為已實作永久監控。
 
@@ -61,4 +61,4 @@ test/qa/meet-account.test.js 現在測試 Google 原生流程，不再測已移�
 
 最新單輪完整離線回歸 699 例：676 通過、23 略過、0 失敗，所有程序退出碼 0。23 略過包含 16 項 BUG-004 故障注入嚴格 console 限制及 7 項 opt-in 音訊／裝置／模型案例，不算通過。上述選測表為先前階段，不能相加作為獨立案例總數。
 
-[完整結果與原始輸出](qa/reports/native-release-results.json)、[最新測試總報告](qa/TEST_SUMMARY.md)。
+[完整結果與原始輸出](../qa/reports/native-release-results.json)、[最新測試總報告](../qa/TEST_SUMMARY.md)。

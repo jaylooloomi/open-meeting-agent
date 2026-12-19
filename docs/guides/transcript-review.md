@@ -21,4 +21,4 @@ openmeeting report <ID> <審閱JSON路徑>
 
 已有錄音轉錄時可略過 `transcribe`。`crosscheck` 產出 `transcript-crosscheck.md`／`.json`。它依文字順序估計配對、保留兩邊未配對的段落，並提示數字、小數、否定、日期與關鍵詞差異。可選擇在該場資料夾放置 `meeting-terms.json`（非空字串陣列）增加詞表。這和工作台依時間估計的「來源與核對」互補。文字相似度不代表辨識正確率；太長的輸入會回報 `alignment_limit_exceeded`，不截掉段落來產出結果。
 
-`report` 可在缺少錄音轉錄時使用字幕。沒有審閱 JSON 時產生 `meeting-report.draft.json`／`.md`。可複製草稿 JSON 填寫，依 [JSON 格式](meeting-minutes.schema.json) 附上每筆引文，來源段號從 1 起，對應核對 JSON 中的 `captions` 或 `recordingSegments` 陣列。再執行帶 JSON 的指令會驗證場次 ID、段號、引文是否存在以及字幕發言者名稱，產生獨立的 `meeting-report.json`／`.md`。引文存在只證明它出現在來源，審閱者仍需確認它是否支持結論。所有輸出留在該場本機資料夾。
+`report` 可在缺少錄音轉錄時使用字幕。沒有審閱 JSON 時產生 `meeting-report.draft.json`／`.md`。可複製草稿 JSON 填寫，依 [JSON 格式](../architecture/meeting-minutes.schema.json) 附上每筆引文，來源段號從 1 起，對應核對 JSON 中的 `captions` 或 `recordingSegments` 陣列。再執行帶 JSON 的指令會驗證場次 ID、段號、引文是否存在以及字幕發言者名稱，產生獨立的 `meeting-report.json`／`.md`。引文存在只證明它出現在來源，審閱者仍需確認它是否支持結論。所有輸出留在該場本機資料夾。

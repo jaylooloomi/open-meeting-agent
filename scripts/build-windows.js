@@ -7,13 +7,13 @@ fs.mkdirSync(cache,{recursive:true});fs.mkdirSync(dist,{recursive:true});
 // This exact build-output directory is owned by this script; do not reuse stale payloads.
 if(path.dirname(payload)!==dist||path.basename(payload)!=='payload')throw new Error('Unsafe payload path');
 fs.rmSync(payload,{recursive:true,force:true});fs.mkdirSync(payload,{recursive:true});
-const trees=['bin','src','scripts','stt','plugin','codex','.claude-plugin','installer'];
+const trees=['bin','src','scripts','stt','integrations','.claude-plugin','installer'];
 for(const tree of trees)fs.cpSync(tree,path.join(payload,tree),{recursive:true,filter:source=>!source.includes('__pycache__')&&!source.endsWith('.pyc')&&!source.endsWith(path.join('meet','SKILL.md'))});
 fs.mkdirSync(path.join(payload,'docs','third-party'),{recursive:true});
 for(const file of ['before-you-do-LICENSE.txt','video-recording.md'])fs.copyFileSync(path.join('docs','third-party',file),path.join(payload,'docs','third-party',file));
 for(const file of ['package.json','package-lock.json','LICENSE','LICENSE-MIT-LEGACY','README.md','README.zh-TW.md'])fs.copyFileSync(file,path.join(payload,file));
-fs.mkdirSync(path.join(payload,'docs','releases'),{recursive:true});
-for(const file of ['windows-meet-interface.md','windows-meet-verification.md','transcript-review.md','participant-audio.md','antigravity.md','licensing.md','meeting-minutes.schema.json',`releases/v${version}.md`]){
+for(const file of ['guides/windows-meet-interface.md','qa/validation/windows-meet-verification.md','guides/transcript-review.md','guides/participant-audio.md','guides/antigravity.md','licensing.md','architecture/meeting-minutes.schema.json',`releases/v${version}.md`]){
+  fs.mkdirSync(path.dirname(path.join(payload,'docs',file)),{recursive:true});
   fs.copyFileSync(path.join('docs',file),path.join(payload,'docs',file));
 }
 fs.mkdirSync(path.join(payload,'node_modules'),{recursive:true});fs.cpSync('node_modules/playwright-core',path.join(payload,'node_modules/playwright-core'),{recursive:true});

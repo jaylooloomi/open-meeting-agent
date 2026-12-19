@@ -90,8 +90,8 @@ src/session.js               orchestrates one meeting (used by worker + --foregr
 src/worker.js                detached process entry → runSession()
 stt/transcribe.py            faster-whisper fallback
 stt/requirements.txt
-plugin/.claude-plugin/plugin.json
-plugin/skills/meet/SKILL.md.tmpl   (absolute repo path substituted at install)
+integrations/claude-code/.claude-plugin/plugin.json
+integrations/claude-code/skills/meet/SKILL.md.tmpl   (absolute repo path substituted at install)
 .claude-plugin/marketplace.json    (repo root = local marketplace "openmeeting-local")
 scripts/install-plugin.js    renders SKILL.md from template, adds marketplace, installs plugin
 scripts/make-tts-wav.ps1     generates zh-TW test speech WAV via System.Speech (Hanhan voice)
@@ -463,8 +463,8 @@ requirements.txt: `faster-whisper==1.2.1`, `av<19`, `opencc`.
 ### 5.17 Plugin
 - `.claude-plugin/marketplace.json` (repo root): marketplace `openmeeting-local`, one plugin
   `openmeeting` with `source: "./plugin"`.
-- `plugin/.claude-plugin/plugin.json`: `{ name: 'openmeeting', version: '0.1.0', description }`.
-- `plugin/skills/meet/SKILL.md` (rendered from `.tmpl` with `{{CLI}}` = `node "<abs repo>/bin/openmeeting.js"`):
+- `integrations/claude-code/.claude-plugin/plugin.json`: `{ name: 'openmeeting', version: '0.1.0', description }`.
+- `integrations/claude-code/skills/meet/SKILL.md` (rendered from `.tmpl` with `{{CLI}}` = `node "<abs repo>/bin/openmeeting.js"`):
   frontmatter `name: meet`, `description` (triggers on Google Meet links / 參加會議 / 會議記錄),
   `argument-hint: <google-meet-link>`, `allowed-tools: Bash(node:*)`.
   Body (zh-TW): (1) run `{{CLI}} join "$ARGUMENTS"`; (2) tell the user the bot name and that

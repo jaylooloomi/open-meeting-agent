@@ -56,4 +56,4 @@ node --test --test-concurrency=1 test/qa/video.test.js
 
 Native tests use the optional installed FFmpeg runtime and repo Python environment. They explicitly report skipped when unavailable. They generate synthetic media; the HWND test creates its own solid-color GDI window, verifies known output pixels and closes it, never captures the desktop. The 125-second media-duration test is accelerated, not a 125-second real-time endurance test. The owner-crash test verifies that both guard and encoder exit. UI tests enforce the shared zero page/console error guard.
 
-Upstream attribution/runtime details: [video recording notices](third-party/video-recording.md).
+Upstream attribution/runtime details: [video recording notices](../third-party/video-recording.md).

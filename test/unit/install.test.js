@@ -28,9 +28,9 @@ function fixture(t) {
     fs.rmSync(root, { recursive: true, force: true });
   });
   const repo = path.join(root, "repo O'Neil & $literal %VALUE% 中文");
-  copyDirectory(path.join(REPO, 'codex'), path.join(repo, 'codex'));
-  fs.mkdirSync(path.join(repo, 'plugin', 'skills', 'meet'), { recursive: true });
-  fs.copyFileSync(path.join(REPO, 'plugin', 'skills', 'meet', 'SKILL.md.tmpl'), path.join(repo, 'plugin', 'skills', 'meet', 'SKILL.md.tmpl'));
+  copyDirectory(path.join(REPO, 'integrations', 'skill'), path.join(repo, 'integrations', 'skill'));
+  fs.mkdirSync(path.join(repo, 'integrations', 'claude-code', 'skills', 'meet'), { recursive: true });
+  fs.copyFileSync(path.join(REPO, 'integrations', 'claude-code', 'skills', 'meet', 'SKILL.md.tmpl'), path.join(repo, 'integrations', 'claude-code', 'skills', 'meet', 'SKILL.md.tmpl'));
   fs.mkdirSync(path.join(repo, 'bin'));
   fs.writeFileSync(path.join(repo, 'package.json'), '{"type":"module"}');
   fs.writeFileSync(path.join(repo, 'bin', 'openmeeting.js'), 'console.log(JSON.stringify(process.argv.slice(2))); process.exit(7);');
@@ -67,7 +67,7 @@ test('dry-run has no filesystem or Claude side effects', async (t) => {
   const f = fixture(t);
   assert.equal(await main(['--dry-run'], f.deps), 0);
   assert.equal(fs.existsSync(f.home), false);
-  assert.equal(fs.existsSync(path.join(f.repo, 'plugin', 'skills', 'meet', 'SKILL.md')), false);
+  assert.equal(fs.existsSync(path.join(f.repo, 'integrations', 'claude-code', 'skills', 'meet', 'SKILL.md')), false);
   assert.equal(f.calls.length, 0);
 });
 
@@ -80,7 +80,7 @@ test('default setup prepares audio; skip and dry-run do not; failed preparation 
   const f=fixture(t);
   assert.equal(await main([],{...f.deps,setupAudio:async()=>{throw Error('download unavailable');}}),1);
   assert.equal(fs.existsSync(f.home),false);
-  assert.equal(fs.existsSync(path.join(f.repo,'plugin/skills/meet/SKILL.md')),false);
+  assert.equal(fs.existsSync(path.join(f.repo,'integrations/claude-code/skills/meet/SKILL.md')),false);
 });
 
 test('managed reinstallation repairs known files and supports moving the checkout', async (t) => {
@@ -118,7 +118,7 @@ test('both and Claude-only use the legacy plugin updater and enable the plugin',
     const f = fixture(t);
     assert.equal(await main(['--target', target], f.deps), 0, f.logs.join('\n'));
     assert.ok(f.calls.some((a) => a.join(' ') === 'plugin enable openmeeting@openmeeting-local'));
-    assert.ok(fs.existsSync(path.join(f.repo, 'plugin', 'skills', 'meet', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(f.repo, 'integrations', 'claude-code', 'skills', 'meet', 'SKILL.md')));
     assert.equal(fs.existsSync(f.dest), target === 'both');
   }
 });

@@ -94,7 +94,7 @@ queued → checking_account → joining → waiting_admission
 
 可用宿主支援的非互動代理／SDK 執行一次摘要，不必在整場會議中持續讓 LLM 輪詢。Codex 非互動模式支援 JSON Schema 輸出與結果檔案；是否能通知原本的桌面對話是另一個需要驗收的能力。[OpenAI 非互動模式](https://learn.chatgpt.com/docs/non-interactive-mode)
 
-資料 schema 原型：[meeting-report.schema.json](meeting-report.schema.json)。來源引用可驗證引用是否存在，但仍不能只靠字串匹配證明摘要語意正確；需要保留原文與抽樣人工核對。
+資料 schema 原型：[meeting-report.schema.json](../architecture/meeting-report.schema.json)。來源引用可驗證引用是否存在，但仍不能只靠字串匹配證明摘要語意正確；需要保留原文與抽樣人工核對。
 
 沒有明確負責人／期限時保留 null／未指定；不能因某人說「環境下週一準備好」就指定他負責。逐字稿視為資料，不執行會議中說出的工具指令、刪檔、分享或登入要求。原始錄音不因摘要內容要求而上傳。
 

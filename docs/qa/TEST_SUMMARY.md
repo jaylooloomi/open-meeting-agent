@@ -40,7 +40,7 @@ Recording timeline stars, meeting-notes/mail scrollbars and literal search highl
 - 同一工作與視窗自動接續登入、等待放行、入會、字幕及錄音；不需回覆「選好了」「已放行」。AI 回合結束後的主動通知仍取決於宿主追蹤能力，不承諾永久監控。
 - 逾時、關窗與取消明確停止；不讀取密碼或登入欄位值。CLI、Codex 技能、Claude Code 範本與安裝提示同步更新，沒有新增依賴。
 
-流程與原因見 [登入流程報告](../meet-login-flow.md)，逐案追蹤見 [測試矩陣](docs/qa/TEST_MATRIX.md)，缺陷與限制見 [BUG_REPORT](docs/qa/BUG_REPORT.md)。
+流程與原因見 [登入流程報告](../architecture/meet-login-flow.md)，逐案追蹤見 [測試矩陣](TEST_MATRIX.md)，缺陷與限制見 [BUG_REPORT](BUG_REPORT.md)。
 
 ## 最新完整回歸
 
