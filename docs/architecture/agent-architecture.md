@@ -2,7 +2,7 @@
 
 ## Meaning of “no extra tokens”
 
-Duck Meeting does not independently call a paid language-model API to produce meeting notes. In the standard subscription-based workflow, the existing signed-in Codex or Claude Code Agent reads the meeting files and writes the results. There is no separate meeting-summary API key or model-credit purchase to configure.
+Open Meeting Agent does not independently call a paid language-model API to produce meeting notes. In the standard subscription-based workflow, the existing signed-in Codex or Claude Code Agent reads the meeting files and writes the results. There is no separate meeting-summary API key or model-credit purchase to configure.
 
 This is not zero model usage: requests made by the Agent consume its account's applicable usage allowance. API-billed Agent configurations and optional connected paid services may incur their own charges. Capture uses platform captions and local audio/ASR, while translation uses an online Google endpoint without a configured key; that endpoint is a network dependency and is not a guaranteed unlimited service. The workflow is not fully offline.
 
@@ -19,11 +19,11 @@ This is not zero model usage: requests made by the Agent consume its account's a
 
 In the right-hand meeting notes panel, choose **Summarize now** after a meeting ends. In workspace settings, choose Codex CLI or Claude Code CLI and optionally enable automatic summaries for newly finished meetings. The local workspace service must be running for background processing. A failed recording with usable text can be summarized manually.
 
-Duck Meeting invokes the signed-in CLI in non-interactive mode and sends the selected meeting's text and numbered source segments to that provider. The CLI returns structured data. Duck Meeting validates it, resolves exact transcript references, and writes the notes and a local email draft. Regeneration preserves a user-edited draft. The existing conversation handoff is still available when preferred. No mailbox is opened and no email is sent by the runner.
+Open Meeting Agent invokes the signed-in CLI in non-interactive mode and sends the selected meeting's text and numbered source segments to that provider. The CLI returns structured data. Open Meeting Agent validates it, resolves exact transcript references, and writes the notes and a local email draft. Regeneration preserves a user-edited draft. The existing conversation handoff is still available when preferred. No mailbox is opened and no email is sent by the runner.
 
 ## Mention alerts and suggested replies
 
-Workspace settings opt into mention alerts. Duck Meeting uses the display name associated with the verified Meet account when available. Optional aliases cover a recording account or an unknown display name. The local workspace detects likely direct address in live captions and deduplicates revisions of the same utterance. Keep the workspace browser tab open for desktop notifications and allow notifications in the browser.
+Workspace settings opt into mention alerts. Open Meeting Agent uses the display name associated with the verified Meet account when available. Optional aliases cover a recording account or an unknown display name. The local workspace detects likely direct address in live captions and deduplicates revisions of the same utterance. Keep the workspace browser tab open for desktop notifications and allow notifications in the browser.
 
 Reply suggestions separately opt in to sending the question and nearby captions to the selected CLI provider. Public web search is off by default. Enabling it exposes the provider's web search capability for that job. Suggestions are shown for the user to review and say themselves.
 
@@ -60,7 +60,7 @@ CLI --> recording worker --> dedicated Chrome --> Meet / Teams
                                             local web workspace
 ```
 
-The Agent host communicates with its model service under that host's configuration. Duck Meeting's notes backend does not add a second model API call and does not use Ollama. A subscription is not a promise of unlimited requests or autonomous wake-up.
+The Agent host communicates with its model service under that host's configuration. Open Meeting Agent's notes backend does not add a second model API call and does not use Ollama. A subscription is not a promise of unlimited requests or autonomous wake-up.
 
 ## Code anchors
 

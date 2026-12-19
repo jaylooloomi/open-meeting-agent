@@ -39,7 +39,7 @@ Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-age
 | Replay a mention or prepare a reply | Open the mention card to jump to the original transcript or replay the captured Meet audio. In settings, you can enable suggested replies and optionally let the Agent search the public web. |
 | Catch up during a call | Select **Last 5 minutes at a glance** to see up to three marked, mentioned, or recent transcript lines with source links. Open **What did I miss?** for more time ranges and an Agent summary. |
 | Leave automatically | When the recorder can confirm it is alone, it waits 15 minutes for the first attendee or 60 seconds after others have left. The timer resets if someone returns or the participant count becomes unavailable. A meeting end screen triggers finalization. |
-| Summarize after the call | In workspace settings, select a signed-in **Codex CLI** or **Claude Code CLI** and enable **Summarize automatically after meetings**. Once recording is finalized and a transcript is available, Duck Meeting creates a summary, decisions, tasks, source links, and an email draft. **Summarize now** starts the same process manually. |
+| Summarize after the call | In workspace settings, select a signed-in **Codex CLI** or **Claude Code CLI** and enable **Summarize automatically after meetings**. Once recording is finalized and a transcript is available, Open Meeting Agent creates a summary, decisions, tasks, source links, and an email draft. **Summarize now** starts the same process manually. |
 | Share action items | Open **Action items** and select **Copy action items only** to copy the list with completion status, owners, and due dates. |
 
 [Setup and workflow details](docs/guides/meeting-workflows.md)

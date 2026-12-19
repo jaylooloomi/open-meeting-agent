@@ -4,7 +4,7 @@ Source implementation on `codex/meeting-video`. This document does not imply tha
 
 ## Usage
 
-1. Start the meeting with Duck Meeting as usual; existing audio and captions remain independent.
+1. Start the meeting with Open Meeting Agent as usual; existing audio and captions remain independent.
 2. Open the meeting's **… → 會議影片／錄影** menu.
 3. If needed, select **安裝錄影元件**. This explicitly downloads/verifies the pinned LGPL FFmpeg runtime. A working app Python environment is also required; no additional Python packages are used.
 4. Click **選擇錄影視窗**, select the meeting window, then **開始錄影**. Inform participants before recording. Selecting a window alone never starts capture.

@@ -17,7 +17,7 @@ Meet 一般模式保存三個檔案：
 ## 純旁聽
 
 ```powershell
-node bin/open-meeting-agent.js join '<會議連結>' --listen-only
+node bin/openmeeting.js join '<會議連結>' --listen-only
 ```
 
 亦可設定 `OPENMEETING_LISTEN_ONLY=1`。模式會保存到該場會議的 status，背景 worker 沿用它。旁聽限制瀏覽器麥克風／攝影機權限，並持續關閉會議裝置；想發言需結束旁聽後以一般模式重新加入。Meet 旁聽僅保存遠端混音；Teams 旁聽只開 Windows 播放端，不要求實體麥克風，空白麥克風分軌不代表有收音。
