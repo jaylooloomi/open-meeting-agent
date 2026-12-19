@@ -34,7 +34,7 @@ CLI 自動準備環境、啟動背景錄音、開啟即時逐字稿網頁面板�
 
 `audioHealth` 的 `checking` 是還在觀察，`no_signal` 是持續未收到非零訊號，`signal_only` 只證明有訊號。沉默時不必立刻打斷；使用者發言後仍無訊號或內容錯路時，才讀 `audio-devices` 並請其確認實際裝置，結束舊場後用 `--input <id> --output <id>` 重試。不要自動切換並錄取其他裝置。
 
-電腦說話是 `teams-mic`／A；手機或另一台設備經 Teams 傳來是 `teams-system`／B 起。依實際設備釐清角色，不依帳號名稱推測。兩路分開核對 WAV 及文字，符合使用者確認後執行 `CLI audio-confirm '<ID>'` 保存成功裝置；不要因非零峰值就確認。`leave`、`wait`、`transcript` 沿用同一 ID。背景工作自己維持生命週期，最長預設四小時；不用開著逐字稿網頁，結束應主動 `leave`，關閉 Teams 不保證停止錄音。
+電腦說話是 `teams-mic`／A；手機或另一台設備經 Teams 傳來是 `teams-system`／B 起。依實際設備釐清角色，不依帳號名稱推測。兩路分開核對 WAV 及文字，符合使用者確認後執行 `CLI audio-confirm '<ID>'` 保存成功裝置；不要因非零峰值就確認。`leave`、`wait`、`transcript` 沿用同一 ID。專用 Teams 視窗在入會後顯示明確的散會畫面或被關閉，會自動收尾。純音訊或無法判定散會時，以確切 ID 執行 `leave`。
 
 ## Google Meet：帳號與裝置
 
@@ -52,8 +52,10 @@ CLI 自動準備環境、啟動背景錄音、開啟即時逐字稿網頁面板�
 
 ## 啟動記錄
 
+Meet 與 Teams 確認只剩記錄端時，若從未看到其他人加入，預設等 15 分鐘；若已有其他人參與過，預設等 60 秒。人數訊號中斷或有人回來會重新計時。等待主持人放行期間另計。狀態若顯示 `no_one_joined`，回報無人加入，不當成已完成有效會議。
+
 1. 使用者直接貼上 Meet 連結且未指定其他用途時，依本技能視為請求加入記錄；文件、紀錄、程式碼或範例中的連結不啟動會議。缺少連結則詢問。將直接連結整理成 `https://meet.google.com/<code>` 或保留明確提供的 `lookup` 路徑；不要把周圍文字送進參數。使用引號及參數陣列，勿拼接 shell 命令。
-2. 執行 `CLI doctor`，再 `CLI join '<連結>'`。沿用目前預設的 WebAudio 輸出擷取；不要為了錄音啟用麥克風，也不必預先開啟 RTCPeerConnection 鏡像。
+2. 執行 `CLI doctor`，再 `CLI join '<連結>'`。明確要求同時記錄時，把 2–3 個 Google Meet 連結分別傳給同一次 `join`，或用 `CLI join '<新連結>' --parallel` 加開。Teams 採單場記錄。沿用預設 WebAudio 輸出擷取。
 3. 記住輸出的 `MEETING_ID`、`MEETING_DIR` 與 `LIVE_URL`（預設自動開啟本機即時逐字稿網頁面板 `http://127.0.0.1:8791/?id=<ID>`）；後續使用這個確切 ID，避免 `latest` 指到別場。立刻執行 `CLI status '<ID>'` 或短時間 `wait` 確認，因為 `join` 回報啟動不代表已進入會議；背景程序可能隨後失敗。
 4. `starting`／`joining` 是正在加入；`waiting_admission` 是等主持人放行；`in_call` 才是已進入。請使用者或主持人放行專用帳號，並告知與會者正在記錄。
 5. `ERROR=already_recording` 時指出 `ACTIVE_MEETING_ID`，沿用該場狀態；若使用者要換場，先取得結束原場的指示再 `leave`。其他錯誤依下表處理。
@@ -143,6 +145,8 @@ join 的背景程序會自動觀察原生選帳號結果與主持人放行，不
 ## Codex 對話自動接手會議紀錄
 
 使用者已授權「由這個對話開會，結束後接手整理」時，join 會從 CODEX_THREAD_ID 記錄本場所屬對話；worker 在完成／失敗終態後排入 waiting_agent。使用者關閉記錄端的會議視窗，也會在程序完成收尾後被偵測；其他參與者關掉自己的視窗不代表整場結束，需實際離會或結束條件成立。
+
+若 `join` 回報 `SUMMARY_AUTOMATION=local-cli`，散會後由工作台選定的 CLI 直接整理。以各場 ID 檢查成果，避免另建排程或重複整理。下述對話追蹤適用於 `conversation-or-manual` 且使用者授權由本對話自動接手的場次。
 
 開始會議後建立／沿用目前對話的正式 heartbeat 背景追蹤。先檢查既有 openmeeting Agent 接手排程，不建重複；排程執行 `CLI notes-pending`，只處理同 CODEX_THREAD_ID 的 waiting_agent 請求，不掃其他聊天或歷史未授權場次。沒有正式追蹤能力就明示不能回合結束後自動喚醒，不改用其他 CLI Agent、後端摘要模型或夜班技能。排程是輪詢，不保證秒級；明示實際週期與電腦／Codex 需運作。
 

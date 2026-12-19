@@ -21,3 +21,9 @@ docs/design/tutorial-visual-v2/animation/qa/
 docs/design/tutorial-visual-v2/animation/*.zip
 docs/design/tutorial-visual-v2/animation/*.html
 docs/qa/reports/tutorial-installed.png
+
+chrome-profile-slot-*/
+google-calendar-client.json
+google-calendar-token.json*
+cue-preferences.json*
+summary-cli.json*

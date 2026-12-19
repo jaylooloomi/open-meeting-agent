@@ -30,6 +30,22 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
 
 Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest), download the Windows installer, and select the Agent integration you use.
 
+## Meeting workflows
+
+| Feature | How to use it |
+| --- | --- |
+| Record several meetings | Open **New recording** and paste one link per line. Record up to three Google Meet calls at once, with a separate recording and transcript for each. Teams supports one call at a time. |
+| Get notified when someone calls on you | In workspace settings, turn on **Enable mention alerts**. Meet can use your verified display name, and you can add nicknames. Keep the workspace open for alerts. Use **Mute mentions for this meeting** to pause its sound and desktop notifications while keeping mention cards visible. |
+| Replay a mention or prepare a reply | Open the mention card to jump to the original transcript or replay the captured Meet audio. In settings, you can enable suggested replies and optionally let the Agent search the public web. |
+| Catch up during a call | Select **Last 5 minutes at a glance** to see up to three marked, mentioned, or recent transcript lines with source links. Open **What did I miss?** for more time ranges and an Agent summary. |
+| Leave automatically | When the recorder can confirm it is alone, it waits 15 minutes for the first attendee or 60 seconds after others have left. The timer resets if someone returns or the participant count becomes unavailable. A meeting end screen triggers finalization. |
+| Summarize after the call | In workspace settings, select a signed-in **Codex CLI** or **Claude Code CLI** and enable **Summarize automatically after meetings**. Once recording is finalized and a transcript is available, Duck Meeting creates a summary, decisions, tasks, source links, and an email draft. **Summarize now** starts the same process manually. |
+| Share action items | Open **Action items** and select **Copy action items only** to copy the list with completion status, owners, and due dates. |
+
+[Setup and workflow details](docs/meeting-workflows.md)
+
+## Where the data goes
+
 **2. Open a new Agent chat**
 
 | Agent | Installer option | After installation |

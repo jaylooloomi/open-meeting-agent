@@ -15,6 +15,18 @@ This is not zero model usage: requests made by the Agent consume its account's a
 5. The owning Agent must actually resume (user request or an available host follow-up mechanism). It reads the exact meeting's transcript/status and any relevant local transcription, checks evidence and writes `summary.md`, source-linked decisions/actions and local email draft content. A waiting job alone cannot wake a sleeping/closed Agent.
 6. The Agent marks the notes ready; the workspace displays them. Sending mail or creating mailbox drafts requires explicit user instruction and connected mail tools. Local mail draft generation does not send email.
 
+## Direct CLI summarization
+
+In the right-hand meeting notes panel, choose **Summarize now** after a meeting ends. In workspace settings, choose Codex CLI or Claude Code CLI and optionally enable automatic summaries for newly finished meetings. The local workspace service must be running for background processing. A failed recording with usable text can be summarized manually.
+
+Duck Meeting invokes the signed-in CLI in non-interactive mode and sends the selected meeting's text and numbered source segments to that provider. The CLI returns structured data. Duck Meeting validates it, resolves exact transcript references, and writes the notes and a local email draft. Regeneration preserves a user-edited draft. The existing conversation handoff is still available when preferred. No mailbox is opened and no email is sent by the runner.
+
+## Mention alerts and suggested replies
+
+Workspace settings opt into mention alerts. Duck Meeting uses the display name associated with the verified Meet account when available. Optional aliases cover a recording account or an unknown display name. The local workspace detects likely direct address in live captions and deduplicates revisions of the same utterance. Keep the workspace browser tab open for desktop notifications and allow notifications in the browser.
+
+Reply suggestions separately opt in to sending the question and nearby captions to the selected CLI provider. Public web search is off by default. Enabling it exposes the provider's web search capability for that job. Suggestions are shown for the user to review and say themselves.
+
 ## Text architecture
 
 ```text

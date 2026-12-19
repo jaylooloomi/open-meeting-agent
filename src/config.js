@@ -19,8 +19,8 @@ import { fileURLToPath } from 'node:url';
  * @property {boolean} muteAudio participant playback on by default; explicit OPENMEETING_MUTE overrides
  * @property {boolean} allowAnyHost env OPENMEETING_ALLOW_ANY_HOST === '1' (tests: allow mock server URLs)
  * @property {number} lobbyTimeoutMs OPENMEETING_LOBBY_TIMEOUT_MS
- * @property {number} aloneTimeoutMs OPENMEETING_ALONE_TIMEOUT_MS (≤1 participant this long after others were seen → leave)
- * @property {number} noOneTimeoutMs OPENMEETING_NO_ONE_TIMEOUT_MS (nobody else ever joined → leave)
+ * @property {number} aloneTimeoutMs OPENMEETING_ALONE_TIMEOUT_MS (only the recorder remains this long after others were seen)
+ * @property {number} noOneTimeoutMs OPENMEETING_NO_ONE_TIMEOUT_MS (only the recorder is present this long before anyone else joins)
  * @property {number} maxDurationMs  OPENMEETING_MAX_DURATION_MS
  * @property {number} pollMs         OPENMEETING_POLL_MS
  * @property {number} blockedBackoffMs OPENMEETING_BLOCKED_BACKOFF_MS (join retry n waits n × this after BLOCKED/BLANK; 20 s, 40 s)
@@ -141,4 +141,8 @@ export function getConfig(env = process.env) {
     noAudioWarnMs: timeouts.noAudioWarnMs,
     sttVenv: path.join(home, '.venv-stt'),
   };
+}
+
+export function withMeetingProfile(config, slot) {
+  return slot===2||slot===3 ? {...config,profileDir:`${config.profileDir}-slot-${slot}`} : config;
 }

@@ -8,12 +8,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getConfig } from './config.js';
 import { accountHint, waitForGoogleLogin } from './meet/login.js';
-import { selectMeetingAccount, bindAccountUrl, verifyMeetingAccount } from './meet/account.js';
+import { selectMeetingAccount, bindAccountUrl, verifyMeetingAccount, visibleGoogleDisplayName } from './meet/account.js';
 import { readStatus, writeStatus } from './status.js';
 import { createLogger } from './log.js';
 import { launchChrome, connectChrome } from './chrome.js';
 import { JoinError, clickElement, joinMeeting, sleep, takeSnapshot, toLog, withTimeout } from './meet/join.js';
 import { dismissModals, ensureCaptions, getCaptionLanguage, leaveCall, prepareInCall, setCaptionLanguage } from './meet/incall.js';
+import {createAttendanceTimeout} from './attendance-timeout.js';
 import { classifyInCall, inCallSignal, STATES } from './meet/state.js';
 import { SEL, TEXT, matchAny, serializableSel } from './meet/selectors.js';
 import { installCaptionObserver } from './page/caption-observer.js';
@@ -56,7 +57,6 @@ const LANG_MAX_RETRIES = 4;
  */
 const LANG_MAX_SWITCHBACKS = 2;
 /** Without a readable participant count, the self-only tile view must last this many aloneTimeouts. */
-const TILE_ALONE_FACTOR = 5;
 const COUNT_MISSING_WARN_MS = 60_000;
 /** status.json `heartbeatAt` refresh interval (lets `wait` spot a dead worker whose pid was reused). */
 export const HEARTBEAT_MS = 15_000;
@@ -348,8 +348,7 @@ export async function runSession(opts) {
 
   /** Main loop: poll until the meeting is over; returns the endReason. */
   const mainLoop = async () => {
-    let sawOthers = false;
-    /** @type {number|null} */ let aloneSince = null;
+    const attendanceTimeout=createAttendanceTimeout(config);
     /** @type {number|null} */ let reconnectSince = null;
     /** @type {number|null} */ let outSince = null;
     /** @type {number|null} */ let blankSince = null;
@@ -537,26 +536,14 @@ export async function runSession(opts) {
       // showing only the bot's own tile (slower, to ride out spotlight / presentation layouts).
       const n = snap.participantCount;
       const tiles = snap.participantTiles ?? 0;
-      if ((typeof n === 'number' && n >= 2) || tiles >= 2 || sawCaptions) sawOthers = true;
-      let aloneNow = false;
-      let aloneLimit = config.aloneTimeoutMs;
-      if (typeof n === 'number') {
-        aloneNow = n <= 1 && sawOthers;
-      } else if (sawOthers && state === STATES.IN_CALL) {
-        if (matchAny(snap.text, TEXT.alone)) {
-          aloneNow = true;
-        } else if (tiles === 1) {
-          aloneNow = true;
-          aloneLimit = TILE_ALONE_FACTOR * config.aloneTimeoutMs;
-        }
-      }
-      if (aloneNow) {
-        aloneSince ??= now;
-        if (now - aloneSince >= aloneLimit) return 'alone';
-      } else {
-        aloneSince = null;
-      }
-      if (!sawOthers && now - joined >= config.noOneTimeoutMs) return 'no_one_joined';
+      const inCall=state===STATES.IN_CALL;
+      const reason=attendanceTimeout({
+        now,
+        count:inCall?(tiles>=2?Math.max(2,n??0):(n ?? (matchAny(snap.text,TEXT.alone)?1:null))):null,
+        othersSeen:inCall&&(tiles>=2||sawCaptions),
+        tileOnly:inCall&&tiles===1,
+      });
+      if(reason)return reason;
       if (!countWarned && typeof n !== 'number' && state === STATES.IN_CALL && now - joined >= COUNT_MISSING_WARN_MS) {
         countWarned = true;
         L.warn('the participant count could not be read for a minute (Meet UI changed?); "alone" detection falls back to page hints and tiles');
@@ -704,10 +691,11 @@ export async function runSession(opts) {
       throw new JoinError('join_failed', `could not configure meeting device permissions: ${error.message}`);
     }
 
-    let meetingUrl = url, expectedAccount = null;
+    let meetingUrl = url, expectedAccount = null, selectedName = null;
     if (new URL(url).hostname === 'meet.google.com') {
       setStatus({ state:'selecting_account', auth:{ state:'selecting_account', accountHint:accountHint(config.profileDir), identityVerified:false } });
       expectedAccount = await selectMeetingAccount(page, { url, timeoutMs:config.loginTimeoutMs, shouldStop:stopRequested });
+      selectedName = await page.evaluate(visibleGoogleDisplayName,expectedAccount).catch(()=>null);
       meetingUrl = bindAccountUrl(url, expectedAccount);
       setStatus({ url:meetingUrl, auth:{ state:'checking_identity', expectedAccount, identityVerified:false } });
     }
@@ -718,7 +706,9 @@ export async function runSession(opts) {
         setStatus({ auth:{ state:'checking_identity', expectedAccount, identityVerified:false } });
         try {
           const identity = await verifyMeetingAccount(page, expectedAccount, {shouldStop:stopRequested});
-          setStatus({ auth:{ state:'verified', expectedAccount, ...identity } });
+          const matches=accountHint(config.profileDir).filter(account=>account.email.trim().toLowerCase()===identity.email);
+          const name=selectedName||(matches.length===1?matches[0].name.trim():'');
+          setStatus({ auth:{ state:'verified', expectedAccount, ...identity, ...(name?{displayName:name}:{}) } });
         } catch(error) { setStatus({ auth:{ state:'failed', expectedAccount, identityVerified:false, message:error.message } }); throw error; }
       } : undefined,
       displayName,

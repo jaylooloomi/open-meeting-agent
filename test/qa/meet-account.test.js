@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spec} from './harness.js';
-import {selectMeetingAccount,bindAccountUrl,verifyMeetingAccount,nativeAccountChooserUrl} from '../../src/meet/account.js';
+import {selectMeetingAccount,bindAccountUrl,verifyMeetingAccount,nativeAccountChooserUrl,visibleGoogleDisplayName} from '../../src/meet/account.js';
 import {joinMeeting} from '../../src/meet/join.js';
 const url='https://meet.google.com/abc-defg-hij?hl=en',chosen='b@example.invalid';
 const bridge='https://meet.google.com/landing?authuser=1';
@@ -29,6 +29,8 @@ spec(test,'NATIVE-01 always opens Google native chooser without a local account 
   assert.equal(requests.some(u=>u.startsWith('http://127.0.0.1')),false);
   assert.equal(requests.some(u=>u.includes('/abc-defg-hij')),false);
   await page.getByText('Selected B',{exact:true}).click();assert.equal(await pending,chosen);
+  assert.equal(await page.evaluate(visibleGoogleDisplayName,chosen),'Selected B');
+  assert.equal(await page.evaluate(visibleGoogleDisplayName,'a@example.invalid'),null);
 });
 spec(test,'NATIVE-02 native second account choice binds and verifies actual Meet prejoin header',async({page})=>{
   await nativeFixture(page);const {pending}=await start(page);await page.getByText('Selected B',{exact:true}).click();const selected=await pending;

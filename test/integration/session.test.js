@@ -353,6 +353,15 @@ test('removed → done/removed', { timeout: TEST_TIMEOUT }, async () => {
   assert.ok(fs.existsSync(path.join(dir, 'transcript.md')));
 });
 
+test('Meet enters an empty call and uses the arrival window before leaving', {timeout:TEST_TIMEOUT}, async () => {
+  const {final}=await runMock({scenario:'happy',empty:1,lobbyMs:200},{
+    OPENMEETING_ALONE_TIMEOUT_MS:'500',
+    OPENMEETING_NO_ONE_TIMEOUT_MS:'3000',
+  });
+  assert.equal(final.state,'done');
+  assert.equal(final.endReason,'no_one_joined');
+});
+
 test('alone → done/alone after OPENMEETING_ALONE_TIMEOUT_MS', { timeout: TEST_TIMEOUT }, async () => {
   const t0 = Date.now();
   const { final } = await runMock({ scenario: 'alone', ...FAST }, { OPENMEETING_ALONE_TIMEOUT_MS: '3000' });

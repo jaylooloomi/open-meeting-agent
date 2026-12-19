@@ -5,6 +5,7 @@ import {randomUUID} from 'node:crypto';
 import {chromium} from 'playwright-core';
 import {startLiveServer} from '../../src/live-server.js';
 import {writeStatus} from '../../src/status.js';
+import {CueService} from '../../src/meeting-cues.js';
 
 export const runRoot=path.resolve(process.env.QA_OUTPUT || 'test/.tmp/qa/manual');
 fs.mkdirSync(runRoot,{recursive:true});
@@ -12,7 +13,7 @@ export const devices={inputs:[{id:11,name:'QA microphone <script>'}],outputs:[{i
 export const defer=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
 
 // Real HTTP and browser PCM, isolated speech/device boundary. Never claims ASR quality.
-export async function fixture({preparation}={}) {
+export async function fixture({preparation,summaryCli,cueRun,catchUp,launchMeetings}={}) {
   const home=path.join(runRoot,'data-'+randomUUID()),root=path.join(home,'meetings');fs.mkdirSync(root,{recursive:true});
   const calls={start:[],audio:[],stop:[],heartbeat:[]};let current;
   const seed=(id='qa-first',patch={},records=[])=>{
@@ -41,7 +42,7 @@ export async function fixture({preparation}={}) {
     },
     heartbeat(token){assert.ok(current,'Capture must exist');assert.equal(token,current.token);calls.heartbeat.push(token);return {ok:true};},
   };
-  const server=await startLiveServer({meetingsDir:root,port:0,microphone});
+  const server=await startLiveServer({meetingsDir:root,port:0,microphone,summaryCli,cues:new CueService(home,cueRun),catchUp,launchMeetings});
   return {...server,root,home,calls,seed,setPreparation:value=>{microphone.preparation=value;},close:()=>server.shutdown()};
 }
 export function record(text,speaker='QA speaker',at='2026-01-01T00:00:00.000Z') {
@@ -65,8 +66,8 @@ export function consoleGuard(page, expectedResourceErrors=[]) {
   };
   return {errors,assertClean:()=>assert.deepEqual(errors.filter(error=>!expected(error)),[],'No unexpected console/page errors permitted')};
 }
-export async function browserCase(t,run,{component,viewport={width:1920,height:1080},media=true,expectedResourceErrors=[]}={}) {
-  const app=await fixture();let browser,context,page,guard,failed=false;
+export async function browserCase(t,run,{component,viewport={width:1920,height:1080},media=true,expectedResourceErrors=[],summaryCli,cueRun,catchUp,launchMeetings}={}) {
+  const app=await fixture({summaryCli,cueRun,catchUp,launchMeetings});let browser,context,page,guard,failed=false;
   const dir=path.join(runRoot,t.name.replace(/[^a-zA-Z0-9_-]/g,'_'));fs.mkdirSync(dir,{recursive:true});
   try {
     browser=await chromium.launch({channel:'chrome',headless:true,args:media?['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']:[]});

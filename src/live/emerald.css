@@ -824,3 +824,30 @@ main>#connection:not([hidden]){flex-shrink:0;margin:0 0 10px;padding:10px 12px;b
 .audio-setup-status[hidden],.audio-setup-status button[hidden],.audio-setup-status progress[hidden]{display:none}.audio-setup-status strong{display:block;font-size:14px;line-height:1.5}.audio-setup-status p{font-size:13px;line-height:1.6;margin:6px 0 10px;overflow-wrap:anywhere}.audio-setup-status progress{display:block;width:100%;height:8px;margin:10px 0;accent-color:#007e71}.audio-setup-status button{margin-top:6px;min-height:34px;padding:6px 12px;border:1px solid #bfded8;border-radius:6px;background:#eef7f5;color:#006c5e;font-family:inherit;font-size:13px;font-weight:600;line-height:20px;cursor:pointer}.audio-setup-status button:focus-visible{outline:2px solid #3472fa;outline-offset:2px}.audio-setup-status[data-state=failed]{border-color:#b37b3f}
 :root[data-theme=dark] .audio-setup-status{background:#102337;border-color:#304e65;color:#d9e8f4}:root[data-theme=dark] .audio-setup-status[data-state=failed]{border-color:#af8557}
 :root[data-theme=dark] .audio-setup-status button{background:#153144;border-color:#375a70;color:#c7f0e6}
+
+#cue-card{margin:8px 12px;max-height:36vh;overflow:auto;overflow-wrap:anywhere;flex-shrink:0}
+#cue-card p{margin:6px 0;white-space:pre-wrap}
+#cue-reply{font-weight:650}
+#cue-card button,#cue-meeting{display:inline-flex;align-items:center;min-height:30px;margin-right:5px}
+#cue-card [hidden],#cue-card[hidden]{display:none!important}
+
+.meeting-tools-dialog{width:min(42rem,calc(100% - 2rem));max-height:85dvh;overflow:auto;padding:1.25rem}
+.meeting-tools-dialog h2{margin:0 2rem 1rem 0}
+.meeting-tools-dialog ul{list-style:none;padding:0}
+.meeting-tools-dialog li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--ui-secondary-border)}
+.meeting-tools-dialog li span{overflow-wrap:anywhere;min-width:0}
+.meeting-tools-dialog li button{flex-shrink:0}
+#online-meeting-form{display:grid;gap:.5rem;justify-items:start;margin-block:1rem}
+#online-meeting-links{width:100%;max-width:38rem}
+#online-meeting-links{padding:.65rem;border:1px solid var(--ui-field-border);border-radius:var(--ui-radius);background:var(--ui-secondary-bg);color:var(--ui-secondary-text);font:inherit;resize:vertical}
+#cue-player{max-width:100%}
+#quick-catch-up{margin:0 0 8px;max-height:180px;overflow:auto;flex-shrink:0}
+#quick-catch-up[hidden],#notes-copy-actions[hidden],#mute-meeting-cues[hidden]{display:none}
+#quick-catch-up h2{font-size:1rem;margin:0}
+#quick-catch-up p:empty{display:none}
+#quick-catch-up ul{list-style:none;margin:0;padding:0}
+#quick-catch-up li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
+#quick-catch-up li span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#quick-catch-up li button{flex-shrink:0}
+#notes-copy-actions{justify-self:start;margin:4px 0}
+@media(max-width:650px){.heading-actions{flex-wrap:wrap;justify-content:flex-end}.meeting-tools-dialog li{align-items:flex-start}}

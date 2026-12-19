@@ -37,7 +37,7 @@ test('FLOW-02 Meet context stop targets exact meeting and blocks duplicate captu
   const active=app.seed('running',{state:'in_call',pid:process.pid,code:'active-call'});
   const old=app.seed('old',{state:'done',code:'old-call'});
   await page.goto(app.url+'/?id=old&primary=all&secondary=none');await page.getByRole('heading',{name:'Google Meet · old-call',exact:true}).waitFor();
-  await page.getByRole('button',{name:'＋ 新增記錄',exact:true}).click();
+  await page.goto(app.url+'/?id=running&primary=all&secondary=none');
   await page.getByRole('heading',{name:'Google Meet · active-call',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'開始收音',exact:true}).isVisible(),false);
   const result=await fetch(app.url+'/api/microphone/start',{method:'POST',headers:{'Content-Type':'application/json',Origin:app.url},body:'{}'});

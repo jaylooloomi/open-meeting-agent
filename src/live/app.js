@@ -390,6 +390,39 @@ async function requestSummarize(meetingId, force = false) {
     summarySignature='';await pollNow();
   } catch(error) { $('workspace-message').textContent=uiText('整理請求失敗：')+error.message; }
 }
+const summaryNow=$('summary-now'),cliProvider=$('summary-cli-provider'),cliAuto=$('summary-cli-auto'),cliSave=$('save-summary-cli');
+let cliSettingsBusy=false,cliRequested=null;
+async function summaryCliSettings(save=false){
+  if(cliSettingsBusy)return;
+  cliSettingsBusy=true;
+  cliProvider.disabled=cliAuto.disabled=cliSave.disabled=true;
+  const feedback=$('summary-cli-feedback');
+  try{
+    const response=await fetch('/api/summary-cli/settings',save?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:cliProvider.value,auto:cliAuto.checked})}:undefined);
+    if(!response.ok)throw Error();
+    const settings=await response.json();
+    cliProvider.value=settings.provider;
+    cliAuto.checked=settings.auto;
+    feedback.textContent=save?uiText('已儲存整理設定'):'';
+    cliProvider.disabled=cliAuto.disabled=cliSave.disabled=false;
+  }catch{
+    feedback.textContent=uiText('無法讀取或儲存整理設定');
+    cliProvider.disabled=cliAuto.disabled=cliSave.disabled=!save;
+  }finally{cliSettingsBusy=false;}
+}
+$('open-settings').addEventListener('click',()=>void summaryCliSettings());
+cliSave.addEventListener('click',()=>void summaryCliSettings(true));
+summaryNow.addEventListener('click',async()=>{
+  const id=currentRecord?.id;
+  if(!id||cliRequested)return;
+  cliRequested=id;
+  summaryNow.disabled=true;
+  try{
+    const response=await fetch('/api/summary-cli/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+    if(!response.ok)throw Error();
+  }catch{$('workspace-message').textContent=uiText('無法啟動 Agent 整理，請確認逐字稿與會議狀態。');}
+  finally{cliRequested=null;await pollNow();}
+});
 function exportMeeting(meetingId) {
   const targetId = meetingId === 'latest' ? activeMeetingId : meetingId;
   if (!targetId) return;
@@ -502,7 +535,11 @@ function updateSummaryPanel(data) {
   const st = data.status?.state;
   const sum = data.summary || { state:'idle', progress:0, stage:'' };
   summaryPanel.hidden = false;
-  const nextSig = JSON.stringify([data.id, st, sum.state, sum.progress, sum.stage, sum.updatedAt, summaryCollapsed, data.records?.length || 0, sum.markdown, data.noteItems]);
+  summaryNow.disabled=Boolean(cliRequested)||!data.records?.length||!['done','failed'].includes(st)||sum.state==='generating';
+  summaryNow.textContent=uiText(sum.state==='ready'?'重新整理':'立即整理');
+  summaryNow.title=uiText('使用已登入的 Agent CLI 整理本場逐字稿');
+  if(sum.cliError){summaryNow.title=uiText(sum.cliError);}
+  const nextSig = JSON.stringify([data.id, st, sum.state, sum.progress, sum.stage, sum.updatedAt, sum.cliError, summaryCollapsed, data.records?.length || 0, sum.markdown, data.noteItems]);
   if (nextSig === summarySignature) return;
   summarySignature = nextSig;
   if(sum.state==='waiting_agent'){
@@ -515,7 +552,7 @@ function updateSummaryPanel(data) {
     summaryBadge.textContent = uiText('正在整理中');
     summaryBadge.className = 'summary-badge generating';
     summaryProgressWrap.hidden = false;
-    summaryStage.textContent = sum.state === 'generating' ? (sum.stage || uiText('正在整理會議記錄…')) : uiText('正在收尾並準備整理會議記錄…');
+    summaryStage.textContent = sum.state === 'generating' ? uiText(sum.stage || '正在整理會議記錄…') : uiText('正在收尾並準備整理會議記錄…');
     summaryPercent.textContent = sum.state==='generating' ? pct+'%' : uiText('收尾中');
     summaryFill.style.width = pct + '%';
     summaryFill.parentElement?.setAttribute('aria-valuenow', String(pct));
@@ -526,7 +563,7 @@ function updateSummaryPanel(data) {
   summaryRegen.disabled = !data.records?.length || !['done','failed'].includes(st);
   if (summaryExportAi) summaryExportAi.disabled = !data.records?.length;
   if (sum.state === 'ready' && sum.markdown) {
-    summaryBadge.textContent = data.status?.summaryJob?.provider==='agent'?uiText('由 Agent 整理'):uiText('已完成整理');
+    summaryBadge.textContent = sum.cliError?uiText('重新整理失敗，已保留舊紀錄'):data.status?.summaryJob?.provider==='agent'?uiText('由 Agent 整理'):uiText('已完成整理');
     summaryBadge.className = 'summary-badge ready';
     summaryProgressWrap.hidden = true;
     summaryBody.replaceChildren(renderMarkdownDom(sum.markdown));
@@ -537,8 +574,8 @@ function updateSummaryPanel(data) {
   summaryBadge.className = 'summary-badge';
   summaryProgressWrap.hidden = true;
   const empty = document.createElement('div'); empty.className = 'empty';
-  empty.textContent = data.records?.length
-    ? (st === 'in_call' ? uiText('會議正在進行中。結束後可在 AI 對話框輸入「會議紀錄整理」交由 Agent 深度整理，或點擊右上角按鈕整理／匯出。') : uiText('此場會議尚未整理。您可以在 AI 對話框輸入「會議紀錄整理」交由 Agent 親自深度整理，或點擊上方「匯出逐字稿交由自訂 AI 整理」／「重新整理會議記錄」。'))
+  empty.textContent = sum.state==='failed' ? uiText(sum.stage || '整理失敗') : data.records?.length
+    ? (st === 'in_call' ? uiText('會議正在進行中。結束後可在 AI 對話框輸入「會議紀錄整理」交由 Agent 深度整理，或點擊右上角按鈕整理／匯出。') : uiText('此場會議尚未整理。您可以按「立即整理」，或在原對話請 Agent 接手。'))
     : uiText('本場會議尚無有效對話字幕，累積發言後即可產生結構化會議記錄。');
   summaryBody.replaceChildren(empty);
   summaryBody.hidden = summaryCollapsed;
@@ -637,6 +674,7 @@ async function pollNow() {
     cachedMeetings = meetings;
     updateRecordControls();
     if (!meetings.length) {
+      summaryNow.disabled=true;
       document.dispatchEvent(new CustomEvent('workspace-empty'));
       currentRecord = null; activeMeetingId = ''; updateRecordControls();
       $('state').textContent = uiText('尚無會議');
@@ -753,11 +791,10 @@ function updateRecordControls() {
 $('follow-latest').addEventListener('change', event=>selectMeeting(event.target.checked ? 'latest' : activeMeetingId));
 $('new-record').addEventListener('click', async()=>{
   await pollNow();
-  const active = cachedMeetings.find(m=>recordingStates.has(m.state));
-  if (active) { selectMeeting(active.id); $('record-action-status').textContent=uiText('已有進行中的記錄，已返回該場。'); return; }
   setupOpen = true; setupPanel.hidden = false; $('capture-feedback').hidden=false; $('record-action-status').textContent='';
-  $('audio-mode').focus();
+  $('online-meeting-links').focus();
 });
+document.addEventListener('online-meeting-started',({detail})=>{setupOpen=false;updateRecordControls();selectMeeting(detail.id);});
 $('cancel-record').addEventListener('click',()=>{setupOpen=false;updateRecordControls();});
 $('end-record').addEventListener('click',async()=>{
   const id = currentRecord?.id;

@@ -102,22 +102,26 @@ function enterCall() {
       }, 50);
     });
   }
+  const captionPrefix=new URLSearchParams(location.search).get('captionPrefix');
+  const startsEmpty=new URLSearchParams(location.search).get('empty')==='1';
   const captions = createCaptions({
     state,
-    timeline: HAPPY_TIMELINE,
+    timeline: startsEmpty ? [] : captionPrefix ? HAPPY_TIMELINE.map(step=>({...step,text:captionPrefix+' '+step.text})) : HAPPY_TIMELINE,
     stepScale: cfg.stepScale,
     leadMs: cfg.captionLeadMs,
     log,
     langPicker: cfg.langPicker,
     langList: cfg.langList,
     onDone: () => {
+      if(startsEmpty)return;
       later(cfg.endAfterMs, scenarioEnd);
       // Meet (or a participant) switches the caption language back to English mid-call
       scheduleLangReset();
     },
   });
   const ui = createInCall({ state, cfg, captions, onLeave: () => finish('left', screens.leftScreen()), log });
-  const audio = cfg.noAudio
+  if(startsEmpty){state.alone=true;ui.setAlone();}
+  const audio = cfg.noAudio||startsEmpty
     ? { stop() {} }
     : startRemoteAudio((s) => {
       state.audioState = s;

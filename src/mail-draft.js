@@ -18,7 +18,9 @@ export function mailText(draft){return [(draft.to.length?'To: '+draft.to.join(',
 export function readMailDraft(dir){
  const observedAt=new Date().toISOString();
  const status=readStatus(dir)||{},summary=readSafe(dir,'summary.md');
- const available=['done','failed','archived'].includes(status.state)&&!!summary?.trim()&&!['waiting_agent','generating','failed'].includes(status.summaryJob?.state);
+ const job=status.summaryJob;
+ const blocked=['waiting_agent','generating'].includes(job?.state)||(job?.state==='failed'&&!job.cli);
+ const available=['done','failed','archived'].includes(status.state)&&!!summary?.trim()&&!blocked;
  const sourceRevision=summary?.trim()?hash(summary):null,raw=readSafe(dir,'mail-draft.json');
  if(raw===null)return {observedAt,available,sourceRevision,revision:null,draft:null,stale:false};
  let draft;try{draft=JSON.parse(raw);}catch{throw new Error('mail_corrupt');}
@@ -27,8 +29,8 @@ export function readMailDraft(dir){
  try{validateMailFields({to:draft.to,cc:draft.cc,bcc:draft.bcc,subject:draft.subject,body:draft.body,selectedItemIds:draft.selectedItemIds});}catch{throw new Error('mail_corrupt');}
  return {observedAt,available,sourceRevision,revision:hash(raw),draft,stale:draft.sourceRevision!==sourceRevision};
 }
-function saveUnlocked(dir,input,{actor='user'}={}){
- const fields=validateMailFields(input),current=readMailDraft(dir);if(!current.available)throw new Error('mail_notes_not_ready');
+function saveUnlocked(dir,input,{actor='user',runnerId}={}){
+ const fields=validateMailFields(input),current=readMailDraft(dir);if(!current.available && !(actor==='agent'&&runnerId&&current.sourceRevision&&readStatus(dir)?.summaryJob?.runnerId===runnerId))throw new Error('mail_notes_not_ready');
  if(!Object.hasOwn(input,'expectedRevision')||input.expectedRevision!==current.revision)throw new Error('mail_conflict');
  if(input.sourceRevision!==current.sourceRevision)throw new Error('mail_source_changed');
  if(fields.selectedItemIds?.some(id=>!summaryItems(dir,readSafe(dir,'summary.md')).items.some(item=>item.id===id)))throw new Error('mail_invalid_selection');
