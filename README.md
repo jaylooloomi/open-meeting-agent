@@ -1,50 +1,43 @@
-<h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="open-meeting-agent logo" width="36" height="36"></h1>
+<h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent duck mascot logo" width="36" height="36"></h1>
 
 <p align="center"><strong>Record meetings. Let your Agent take notes.</strong><br>
 Paste a meeting link. Follow the conversation. Leave with decisions, action items, and an email draft.</p>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community&amp;color=3b82f6&amp;style=flat" alt="Community license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Codex, Claude Code and Antigravity"></a> <a href="#use-cases"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="License: Open Meeting Agent Community License 1.0"></a>
+  <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a>
+  <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010%2F11%20x64&amp;color=64748b&amp;style=flat" alt="Platform: Windows 10 or 11, x64"></a>
+  <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=agent&amp;message=Codex%20%2B%20Claude%20Code%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Works with Codex, Claude Code and Antigravity"></a>
+  <a href="docs/releases/v0.3.19.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=630%20passing%20(v0.3.19)&amp;color=brightgreen&amp;style=flat" alt="630 offline unit tests passing in v0.3.19"></a>
+  <a href="#compatibility-and-limitations"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: Traditional Chinese, English, Japanese, Korean"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
+</p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
-<p align="center"><a href="#use-cases"><img src="https://img.shields.io/static/v1?label=LOCAL%20CAPTURE&amp;message=AGENT%20NOTES&amp;labelColor=143e39&amp;color=087b68&amp;style=for-the-badge" alt="LOCAL CAPTURE · AGENT NOTES"></a></p>
-
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-en.png" width="900" alt="open-meeting-agent workspace with transcript and meeting notes"><br>
-<sub>Windows app screenshot · v0.3.17 · fictional meeting data</sub></p>
+<p align="center"><img src="docs/images/meeting-hero-en.png" width="900" alt="Split illustration comparing a meeting before and after. Left: a focused woman with headphones takes handwritten notes beside a video call on her laptop, with sticky notes and papers piled on the desk, captioned Focus on the meeting. Right: an orange octopus mascot wearing a headset, with a microphone, a phone showing a video call, a laptop, and documents with checklists, while glowing audio waveforms and a notes panel float above, captioned Let AI take notes."><br>
+<sub>Illustration, not a screenshot.</sub></p>
 
 ## Use cases
 
 | Situation | What to do | What you get |
 | --- | --- | --- |
 | Google Meet or Teams call | Tell your Agent `Record this meeting <URL>` | A dedicated meeting window and a local recording workspace. |
-| A fast or multilingual discussion | Read the original transcript alongside a translation | Speaker labels, timestamps, and important moments you can star. |
-| In-person meeting | Open **New recording** and select the microphone source | A local recording and transcript, subject to the selected recognizer. |
+| Fast or multilingual discussion | Read the original transcript next to its translation | Speaker labels, timestamps, and important moments you can star. |
+| In-person meeting | Open **New recording** and choose the microphone source | A local recording and transcript, depending on the selected recognizer. |
 | Need to verify a decision | Select a linked source or a transcript timestamp | The original wording, or playback when an audio file is available. |
-| Follow-up after the meeting | Ask your Agent to summarize | A summary, decisions, tasks, owners, due dates, and an editable email draft. Missing information stays unspecified. |
+| Follow-up after the meeting | Ask your Agent to summarize | A summary, decisions, tasks with owners and due dates, and an editable email draft. Missing information is marked as unspecified. |
+
+<p align="center"><img src="docs/images/meeting-review-en.png" width="900" alt="A smiling man in a cozy room looks toward a wall of four cards titled Transcript, Recording, Summary and Action items, under the headline Meeting over. Key points kept. The octopus mascot in a headset holds a transcript card, a recording card and a checklist clipboard beside a laptop."><br>
+<sub>Illustration, not a screenshot. Shows the kinds of output the workspace and Agent produce.</sub></p>
 
 ## Install
 
-**Requires:** Windows 10/11 x64 · Google Chrome · a local Codex, Claude Code, or Antigravity installation. Claude Code integration requires the `claude` CLI. The installer prepares the local audio environment; first-time setup needs a network connection.
+**Requires:** Windows 10/11 x64 · Google Chrome · a local Codex, Claude Code, or Antigravity installation. Claude Code integration needs the `claude` CLI. The installer prepares the local audio environment; first-time setup needs a network connection.
 
 **1. Download and install**
 
-Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest), download the Windows installer, and select the Agent integration you use.
-
-## Meeting workflows
-
-| Feature | How to use it |
-| --- | --- |
-| Record several meetings | Open **New recording** and paste one link per line. Record up to three Google Meet calls at once, with a separate recording and transcript for each. Teams supports one call at a time. |
-| Get notified when someone calls on you | In workspace settings, turn on **Enable mention alerts**. Meet can use your verified display name, and you can add nicknames. Keep the workspace open for alerts. Use **Mute mentions for this meeting** to pause its sound and desktop notifications while keeping mention cards visible. |
-| Replay a mention or prepare a reply | Open the mention card to jump to the original transcript or replay the captured Meet audio. In settings, you can enable suggested replies and optionally let the Agent search the public web. |
-| Catch up during a call | Select **Last 5 minutes at a glance** to see up to three marked, mentioned, or recent transcript lines with source links. Open **What did I miss?** for more time ranges and an Agent summary. |
-| Leave automatically | When the recorder can confirm it is alone, it waits 15 minutes for the first attendee or 60 seconds after others have left. The timer resets if someone returns or the participant count becomes unavailable. A meeting end screen triggers finalization. |
-| Summarize after the call | In workspace settings, select a signed-in **Codex CLI** or **Claude Code CLI** and enable **Summarize automatically after meetings**. Once recording is finalized and a transcript is available, Open Meeting Agent creates a summary, decisions, tasks, source links, and an email draft. **Summarize now** starts the same process manually. |
-| Share action items | Open **Action items** and select **Copy action items only** to copy the list with completion status, owners, and due dates. |
-
-[Setup and workflow details](docs/guides/meeting-workflows.md)
-
-## Where the data goes
+Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest), download the Windows installer, and pick the Agent integration you use.
 
 **2. Open a new Agent chat**
 
@@ -52,7 +45,7 @@ Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-age
 | --- | --- | --- |
 | Codex | Codex skill | Start a new chat so the installed `openmeeting` skill is available. |
 | Claude Code | Claude Code plugin | Reload plugins or restart Claude Code. |
-| Antigravity | [Workspace Skill + CLI](docs/guides/antigravity.md) | Install the portable Skill in `.agents/skills`; use a local conversation with terminal access. |
+| Antigravity | [Workspace Skill + CLI](docs/guides/antigravity.md) | Install the portable Skill in `.agents/skills`, then use a local conversation with terminal access. |
 
 **3. Paste your meeting link**
 
@@ -60,7 +53,7 @@ Open [the latest GitHub Release](https://github.com/jaylooloomi/open-meeting-age
 Record this meeting <your Google Meet or Teams link>
 ```
 
-Sign in, select your account, or wait for host admission when required. Keep the dedicated window open so the program can continue. In v0.3.14, Meet joins with the microphone off; you can turn it on yourself after joining. The camera remains off.
+Sign in, pick your account, or wait for the host to admit you when required. Keep the dedicated window open so the program can keep running.
 
 <details>
 <summary><b>Install from source, update, or uninstall</b></summary>
@@ -73,48 +66,53 @@ npm run setup -- --target codex
 # Use --target claude or --target both for the other integrations.
 ```
 
-See [installation and Agent setup](docs/guides/installation.md) and [verification and removal](docs/guides/installation.md#驗證與移除). Preserve your meeting data when updating or uninstalling.
+The source checkout requires Node.js 22 or later. See [installation and Agent setup](docs/guides/installation.md) and [verification and removal](docs/guides/installation.md#驗證與移除). Keep your meeting data when you update or uninstall.
 
 </details>
 
-The current source also supports [split audio and explicit listen-only mode](docs/guides/participant-audio.md).
+## Usage
 
-## During the meeting
-
-Read the original and translated text side by side, star an important statement, and review earlier lines without leaving the workspace.
-
-![Live transcript with original text and fixture-supplied translation](docs/images/open-meeting-agent-v0.3.17/live-en.png)
-
-The meeting window also has a draggable **meeting AI** panel. Expand or collapse it, view recent captions, or end recording; Meet additionally supports pause and resume. The panel controls currently use Chinese labels.
-
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/floating-controls.png" width="320" alt="Actual floating meeting AI panel showing recording status, recent captions, pause and end controls"></p>
-
-## After the meeting
-
-**1. Ask your Agent to organize the notes**
+Once the Agent integration is installed, you talk to it in plain language. Some examples:
 
 ```text
-The meeting is over. Summarize this meeting, link decisions and tasks
-to their transcript sources, and prepare an email draft.
+Record this meeting https://meet.google.com/xxx-xxxx-xxx
+Show me what I missed in the last 10 minutes.
+The meeting is over. Summarize it, link decisions and tasks to their transcript sources, and prepare an email draft.
 ```
 
-**2. Review decisions and action items**
+| Feature | How to use it |
+| --- | --- |
+| Record several meetings | Open **New recording** and paste one link per line. Up to three Google Meet calls can be recorded at once, each with its own recording and transcript. Teams supports one call at a time. |
+| Mention alerts | In workspace settings, turn on **Enable mention alerts**. You can add nicknames for Meet. Keep the workspace open to receive alerts. **Mute mentions for this meeting** pauses sound and desktop notifications while keeping mention cards visible. |
+| Replay a mention or prepare a reply | Open a mention card to jump to the transcript or replay the captured Meet audio. Suggested replies are optional and can be set up in settings. |
+| Catch up during a call | Select **Last 5 minutes at a glance** for up to three recent marked or mentioned lines with source links. **What did I miss?** offers other time ranges and an Agent summary. |
+| Leave automatically | When the recorder can confirm it is alone, it waits 15 minutes for the first attendee or 60 seconds after others leave. The timer resets if someone returns. A meeting end screen triggers finalization. |
+| Summarize after the call | In workspace settings, select a signed-in **Codex CLI** or **Claude Code CLI** and enable **Summarize automatically after meetings**. **Summarize now** runs the same process on demand. |
+| Share action items | Open **Action items** and select **Copy action items only** to copy the list with status, owners, and due dates. |
 
-Check the summary, owners, due dates, and linked source excerpts. A source link is useful evidence, not a guarantee that the original speech recognition was correct.
+More detail: [meeting workflows](docs/guides/meeting-workflows.md) · [transcript review](docs/guides/transcript-review.md) · [CLI reference](docs/guides/cli.md)
 
-![Meeting notes with decisions, action items, owners, deadlines and source buttons](docs/images/open-meeting-agent-v0.3.17/notes-en.png)
+## Verification status
 
-**3. Edit the follow-up email**
+We only list what the repository records. The release notes for v0.3.19 say:
 
-Review the draft, adjust its content, then save, copy, or download it. This page saves a local draft; creating a message in a mailbox or sending it requires your explicit instruction to an Agent with the necessary tools.
+| Verified | Not yet verified |
+| --- | --- |
+| 630 offline unit tests and 36 related offline integration tests pass. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
+| Windows Chrome command-line checks, local and remote audio-track capture, and simulated meeting transcripts. | Live production DOM behavior. Captions and audio peaks do not prove the call sounded right to a person. |
 
-![Editable local email draft with meeting information, decision and action items](docs/images/open-meeting-agent-v0.3.17/mail-en.png)
+No demo GIF or independent field benchmark is published yet. Numbers from specific meetings are not included here.
 
-All screenshots show the actual v0.3.17 UI with fictional meetings and speakers. Translations and notes are fixture data; the audio is a synthetic tone. They demonstrate the interface, not a new live-call or speech-recognition validation. Click an image to inspect it at full size.
+Source: [v0.3.19 release notes](docs/releases/v0.3.19.md) · [Windows Meet verification record](docs/qa/validation/windows-meet-verification.md)
 
-## First local recording
+## Why
 
-Before requesting microphone access, the app checks the selected language’s recognition environment. Missing components and models are downloaded automatically with setup progress. Recording starts only after offline validation passes. If preparation fails, no recording is created; use **Retry setup** after restoring the connection or freeing disk space. Completed models are kept for offline reuse.
+Meetings produce decisions, owners, and deadlines, but the details fade quickly. Recording tools keep audio and captions. Open Meeting Agent keeps the record on your computer and gives your existing Agent the job of organizing it.
+
+- **Local first.** Recordings and transcripts are saved on your machine.
+- **Your Agent, not a new account.** Codex, Claude Code, and Antigravity do the summarizing with the sign-in and allowance you already have. No separate summary API key is required.
+- **Traceable notes.** Each decision and task links back to its transcript source, so you can check the original wording.
+- **You send the email.** Drafts stay local until you explicitly ask an Agent with mailbox tools to act.
 
 ## How it works
 
@@ -130,31 +128,85 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 | Boundary | What happens |
 | --- | --- |
 | Recordings and transcripts | Saved on your computer. |
-| Live translation | When enabled, text is sent to Google Translate. Results depend on the service. |
-| AI meeting notes | Your signed-in Agent processes the supplied meeting text using its existing account allowance. No separate summary API key is required; Agent usage limits still apply. |
+| Live translation | When enabled, text is sent to Google Translate. Results depend on that service. |
+| AI meeting notes | Your signed-in Agent processes the meeting text under its existing account allowance. Agent usage limits still apply. |
 | Email | Drafts stay local until you explicitly ask for a mailbox action. |
 
-[Agent workflow and architecture](docs/architecture/agent-architecture.md) · [Transcript comparison and quotation review](docs/guides/transcript-review.md) · [Technology stack](docs/architecture/tech-stack.md)
+[Agent workflow and architecture](docs/architecture/agent-architecture.md) · [Live transcription](docs/architecture/live-transcription.md) · [Technology stack](docs/architecture/tech-stack.md)
+
+<!-- Demo GIF: not yet produced. Add one under docs/ and link it here when available. -->
+
+## Works well with
+
+| Agent or service | How it fits |
+| --- | --- |
+| Codex CLI | Installed as a skill. Summaries can use a signed-in Codex CLI. |
+| Claude Code | Installed as a plugin. Summaries can use a signed-in Claude Code CLI. |
+| Antigravity | Portable Skill plus CLI. See [the Antigravity guide](docs/guides/antigravity.md). |
+| Google Meet | Joins in a dedicated Chrome window. Up to three meetings at once. |
+| Microsoft Teams | Joins in a dedicated window. One call at a time. |
+| Local microphone | For in-person meetings, using the speech recognizer for the selected language. |
 
 ## Compatibility and limitations
 
 | Area | Scope |
 | --- | --- |
-| Platform | The published installer targets Windows x64. |
+| Platform | The published installer targets Windows 10/11 x64. Running from source is documented for Windows PowerShell; other platforms are not verified. |
 | Meeting sources | Google Meet, Teams, and local microphone capture use different capture paths. |
-| Interface | Traditional Chinese, English, Japanese, and Korean; meeting content is separate from UI language. |
-| Login and admission | You may need to sign in, grant permission, or be admitted by the host. |
-| Recognition | Captions and local ASR can make mistakes. Verify important names, numbers, decisions, and deadlines against the recording. |
-| Audio evidence | Confirm both sides are actually audible in the saved file; a non-empty file or waveform is insufficient. |
+| Interface | Traditional Chinese, English, Japanese, and Korean. Meeting content is separate from the UI language. |
+| Login and admission | You may need to sign in, grant permissions, or be admitted by the host. |
+| Recognition | Captions and local speech recognition can make mistakes. Check names, numbers, decisions, and deadlines against the recording. |
+| Audio evidence | A non-empty file or a waveform does not prove both sides were audible. Check the saved file yourself. |
+| Live verification | Two-endpoint live call acceptance is still pending (see [Verification status](#verification-status)). |
 
-## Release and contributing
+## FAQ
 
-**v0.3.19** defaults Meet to a Traditional Chinese interface with English control compatibility and enables remote playback in normal participant mode. Offline regression tests pass; live two-endpoint call acceptance remains pending. [Release notes](docs/releases/v0.3.19.md) · [All releases](https://github.com/jaylooloomi/open-meeting-agent/releases)
+**Do I need an API key?**
+No separate summary API key. Summaries run through the Codex CLI or Claude Code CLI you are already signed in to, so Agent usage limits apply.
 
-Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questions, feedback, and contributions are welcome. [Open an issue](https://github.com/jaylooloomi/open-meeting-agent/issues). Current source revisions use the [Open Meeting Agent Community License](LICENSE): notify the author before offering a paid external service, reselling the software, or distributing it within a commercial product. No approval, reply, or fee is required; personal and internal organizational use do not require notice. Previously published releases through v0.3.17 retain MIT permissions. [License details](docs/licensing.md) · [Legacy MIT text](LICENSE-MIT-LEGACY).
+**Does the meeting audio leave my computer?**
+Recordings and transcripts are saved locally. Live translation sends text to Google Translate when you turn it on. Summaries send the meeting text to the Agent you chose. See [Where the data goes](#how-it-works).
 
+**Which command do I use?**
+The CLI is `openmeeting`. `open-meeting-agent` and `open-meet-agent` remain as aliases. See [CLI reference](docs/guides/cli.md).
 
-### Project structure
+**Does it work on macOS or Linux?**
+The published installer is Windows x64 only. Source setup has not been verified on other systems.
+
+**Does it join with my microphone on?**
+A normal Meet join starts muted, and you can unmute yourself after you are admitted. Listen-only mode is available for listening without speaking. See the [participant audio guide](docs/guides/participant-audio.md).
+
+**Can I use it commercially?**
+Personal use and use within your own organization need no notice. Offering a paid external service, reselling the software, or bundling it in a commercial product requires notifying the author first. Read the [license details](docs/licensing.md).
+
+**Why does the old name still show up?**
+The project was previously called `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and data directories so upgrades keep your meeting records. See [Rename compatibility](#rename-compatibility).
+
+## Contributing
+
+Questions, feedback, and contributions are welcome. [Open an issue](https://github.com/jaylooloomi/open-meeting-agent/issues) to report a problem or propose a change.
+
+Before sending a change, run the tests:
+
+```powershell
+npm test                 # unit tests
+npm run test:integration # integration tests
+```
+
+Please keep documentation consistent across the English README, [README.zh-TW.md](README.zh-TW.md), and the guides under `docs/`.
+
+## What's in the box
+
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-en.png" width="900" alt="Open Meeting Agent workspace in English, showing a transcript and meeting notes side by side. Fictional meeting data."><br>
+<sub>Workspace screenshot, v0.3.17 · fictional meeting data</sub></p>
+
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/live-en.png" width="900" alt="Live transcript in English with original text and a translation supplied by the test fixture. Fictional meeting data."><br>
+<sub>Live transcript with original and translated text · v0.3.17 · fixture data</sub></p>
+
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/notes-en.png" width="900" alt="Meeting notes in English with decisions, action items, owners, deadlines and source buttons. Fictional meeting data."><br>
+<sub>Meeting notes with source links · v0.3.17 · fictional meeting data</sub></p>
+
+The screenshots show the v0.3.17 interface with fictional meetings and speakers. Translations are fixture data, and the audio is a synthetic tone. They show the interface and do not validate live calls or speech recognition.
 
 | Folder | Contents |
 | --- | --- |
@@ -171,13 +223,16 @@ Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)). Questio
 | `test/` | `unit/`, `integration/`, `qa/` (browser) tests |
 | `docs/` | `guides/`, `architecture/`, `qa/`, `releases/`; historical material in `archive/` |
 
-When run from a source checkout, meetings and settings are stored in `.local/` (not tracked by Git).
+When run from a source checkout, meetings and settings are stored in `.local/`, which Git does not track.
 
 ### Rename compatibility
 
 Current Windows release: **v0.3.19** — [release notes](docs/releases/v0.3.19.md).
 
+`open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation and data directories, so upgrades retain meeting records. Skill and plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. If an older updater rejects the renamed download URL, download the latest installer from Releases and install over the existing application. Do not uninstall it or delete its data directory.
 
-`open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation/data directories so upgrades retain meeting records. The CLI command is `openmeeting`; `open-meeting-agent` and `open-meet-agent` remain as aliases. Skill/plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. Older releases retain their original installer filenames.
+## License
 
-If an older updater rejects the renamed download URL, download the latest installer from Releases and install over the existing application; do not uninstall or delete its data directory.
+Current source revisions use the [Open Meeting Agent Community License 1.0](LICENSE), a custom license. It is **not MIT**, and no OSI approval is claimed. Personal use and internal organizational use need no notice; a paid external service or commercial redistribution requires notifying the author first. Previously published releases through v0.3.17 and copies already received under MIT keep their MIT permissions. See [License details](docs/licensing.md) and the [legacy MIT text](LICENSE-MIT-LEGACY).
+
+Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)).

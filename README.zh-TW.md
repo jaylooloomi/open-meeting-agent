@@ -1,183 +1,235 @@
-<h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="open-meeting-agent 標誌" width="36" height="36"></h1>
+<h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent 鴨子吉祥物標誌" width="36" height="36"></h1>
 
 <p align="center"><strong>記錄會議，交給你已有的 Agent 整理。</strong><br>
 貼上會議連結，掌握即時對話。散會後帶走決議、待辦與郵件草稿。</p>
 
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community&amp;color=3b82f6&amp;style=flat" alt="Community license"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a> <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010/11%20x64&amp;color=64748b&amp;style=flat" alt="Windows 10/11 x64"></a> <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=Agent&amp;message=Codex%20%2B%20Claude%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Codex, Claude Code and Antigravity"></a> <a href="#使用情境"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: 繁體中文, English, 日本語, 한국어"></a> <a href="https://github.com/jaylooloomi/open-meeting-agent/actions/workflows/windows-installer.yml"><img src="https://img.shields.io/static/v1?label=CI&amp;message=view%20runs&amp;color=64748b&amp;style=flat" alt="Windows installer workflow"></a></p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="授權：Open Meeting Agent Community License 1.0"></a>
+  <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="最新 GitHub 發行版"></a>
+  <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010%2F11%20x64&amp;color=64748b&amp;style=flat" alt="平台：Windows 10 或 11，x64"></a>
+  <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=agent&amp;message=Codex%20%2B%20Claude%20Code%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="支援 Codex、Claude Code 與 Antigravity"></a>
+  <a href="docs/releases/v0.3.19.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=630%20passing%20(v0.3.19)&amp;color=brightgreen&amp;style=flat" alt="v0.3.19 離線單元測試 630 項通過"></a>
+  <a href="#相容性與限制"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="介面語言：繁體中文、英文、日文、韓文"></a>
+  <a href="README.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=English&amp;color=22c55e&amp;style=flat" alt="Switch to English README"></a>
+</p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="README.md">English</a></p>
 
-<p align="center"><a href="#使用情境"><img src="https://img.shields.io/static/v1?label=%E6%9C%AC%E6%A9%9F%E9%8C%84%E9%9F%B3&amp;message=Agent%20%E6%95%B4%E7%90%86&amp;labelColor=143e39&amp;color=087b68&amp;style=for-the-badge" alt="本機錄音 · Agent 整理"></a></p>
-
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-zh-TW.png" width="900" alt="open-meeting-agent 工作台，並排顯示逐字稿與會議紀錄"><br>
-<sub>Windows 實際介面 · v0.3.17 · 虛構會議資料</sub></p>
+<p align="center"><img src="docs/images/meeting-hero-zh.png" width="900" alt="左右對比的示意圖。左側：專注的女生戴著耳機，在筆記本上寫字，旁邊是視訊會議畫面，桌上堆著便利貼與文件，標語為「專心開會」。右側：橘色章魚吉祥物戴著耳機，旁有麥克風、顯示視訊會議的手機、筆電與附清單的文件，上方浮現發光的音波與紀錄面板，標語為「記錄交給 AI」。"><br>
+<sub>示意圖，非實際截圖。</sub></p>
 
 ## 使用情境
 
-| 情境 | 怎麼操作 | 得到什麼 |
+| 情境 | 你要做什麼 | 你會得到什麼 |
 | --- | --- | --- |
-| Google Meet 或 Teams 開會 | 告訴 Agent `幫我開會 <會議連結>` | 專用會議視窗與本機記錄工作台。 |
-| 討論很快或使用不同語言 | 對照原文與翻譯 | 發言者、時間與可標記的重要發言。 |
-| 現場會議 | 從「新增記錄」選擇麥克風收音 | 本機錄音與逐字稿，辨識能力依所選辨識器而定。 |
-| 想核對一項決議 | 點已連結來源或逐字稿時間 | 回到原文；有音檔時可定位回聽。 |
-| 散會後追蹤 | 請 Agent 整理會議 | 摘要、決議、待辦、負責人、期限與可編輯郵件草稿，缺少的資訊保留未指定。 |
+| Google Meet 或 Teams 通話 | 對 Agent 說 `記錄這場會議 <URL>` | 專用的會議視窗與本機錄製工作區。 |
+| 討論快速或多語言混用 | 對照閱讀原文逐字稿與譯文 | 說話者標籤、時間戳記，以及可加星號的重要時刻。 |
+| 實體會議 | 開啟**新增錄音**，選擇麥克風來源 | 本機錄音與逐字稿，辨識結果取決於所選的辨識器。 |
+| 需要確認某個決議 | 點選連結的來源或逐字稿時間戳記 | 原始說法；若有音訊檔，可回放。 |
+| 會後整理 | 請 Agent 幫你做摘要 | 摘要、決議、附負責人與期限的待辦，以及可編輯的郵件草稿。資訊不足處會標示為未指定。 |
+
+<p align="center"><img src="docs/images/meeting-review-zh.png" width="900" alt="一位微笑的男性在溫馨的房間裡看向一面牆，牆上四張卡片分別標示「逐字稿」、「錄音」、「摘要」與「待辦」，上方大標為「散會，重點留下。」戴耳機的章魚吉祥物旁，手中拿著逐字稿卡片、錄音卡片與附勾選清單的剪貼簿，身旁是筆電。"><br>
+<sub>示意圖，非實際截圖。呈現工作區與 Agent 可產出的紀錄類型。</sub></p>
 
 ## 安裝
 
-**需要：** Windows 10/11 x64 · Google Chrome · 本機 Codex、Claude Code 或 Antigravity。Claude Code 整合需要 `claude` CLI。安裝器會準備本機音訊環境，首次設定需要連網下載。
+**需求：** Windows 10/11 x64 · Google Chrome · 本機已安裝 Codex、Claude Code 或 Antigravity 其中之一。Claude Code 整合需要 `claude` CLI。安裝程式會準備本機音訊環境；首次設定需要網路連線。
 
 **1. 下載並安裝**
 
-前往 [GitHub 最新 Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest)，下載 Windows 安裝包，選擇你使用的 Agent 整合。
-
-## 會議功能
-
-| 功能 | 怎麼用 |
-| --- | --- |
-| 同時記錄多場會議 | 開啟「新增記錄」，一行貼一個連結。最多可同時記錄三場 Google Meet，每場各自保存錄音和逐字稿。Teams 一次記錄一場。 |
-| 點名提醒 | 到工作台設定勾選「開啟點名提醒」。Meet 可使用已驗證的帳號顯示名稱，也可加入暱稱。工作台開啟時可接收提醒。按「本場點名靜音」可暫停本場的提示音與桌面通知，點名卡仍可查看。 |
-| 點名回聽與建議回覆 | 從點名卡跳到逐字稿原句，或回聽已錄到的 Meet 片段。也可在設定開啟建議回覆，並選擇是否允許 Agent 查詢公開資料。 |
-| 會中回顧 | 按「最近 5 分鐘重點」直接查看最多三段逐字稿，可點回原句。優先顯示標記與點名，其餘補上最新發言。按「我剛錯過什麼」可選其他時段或請 Agent 整理。 |
-| 自動離會 | 確認只剩記錄端時，若尚未有人加入就等 15 分鐘，若其他人已離開就等 60 秒。有人回來或暫時讀不到人數時，倒數會重置。平台顯示已散會時直接收尾。 |
-| 會後自動整理 | 在工作台設定選擇已登入的 **Codex CLI** 或 **Claude Code CLI**，再開啟「散會後自動整理」。錄音收尾且有可用逐字稿時，會自動產生摘要、決議、待辦、來源連結和郵件草稿。也可按「立即整理」手動啟動。 |
-| 分享待辦 | 打開「待辦」分頁，按「只複製待辦」，即可複製清單及完成狀態、負責人和期限。 |
-
-[設定與操作流程](docs/guides/meeting-workflows.md)
-
-## 資料會送到哪裡
+前往 [最新 GitHub Release](https://github.com/jaylooloomi/open-meeting-agent/releases/latest)，下載 Windows 安裝程式，並選擇你使用的 Agent 整合。
 
 **2. 開啟新的 Agent 對話**
 
-| Agent | 安裝器選項 | 安裝完成後 |
+| Agent | 安裝選項 | 安裝後 |
 | --- | --- | --- |
-| Codex | Codex 技能 | 開啟新對話，載入已安裝的 `openmeeting` 技能。 |
-| Claude Code | Claude Code 外掛 | 重新載入外掛或重啟 Claude Code。 |
-| Antigravity | [工作區 Skill + CLI](docs/guides/antigravity.md) | 將通用技能安裝到 `.agents/skills`，在可操作本機終端機的對話使用。 |
+| Codex | Codex skill | 開啟新對話，讓已安裝的 `openmeeting` skill 生效。 |
+| Claude Code | Claude Code plugin | 重新載入 plugin 或重新啟動 Claude Code。 |
+| Antigravity | [工作區 Skill + CLI](docs/guides/antigravity.md) | 將可攜式 Skill 安裝到 `.agents/skills`，再於具備終端機存取權限的本機對話中使用。 |
 
 **3. 貼上會議連結**
 
 ```text
-幫我開會 <你的 Google Meet 或 Teams 連結>
+記錄這場會議 <你的 Google Meet 或 Teams 連結>
 ```
 
-必要時登入、選擇帳號，或等待主持人放行。保留專用視窗，讓程式繼續接手。v0.3.14 的 Meet 預設關麥入會，你可在入會後自行開啟麥克風；攝影機維持關閉。
+需要時請登入、選擇帳號，或等待主持人准許入會。請保持專用視窗開啟，程式才能持續運作。
 
 <details>
-<summary><b>從原始碼安裝、更新或解除安裝</b></summary>
+<summary><b>從原始碼安裝、更新或移除</b></summary>
 
 ```powershell
 git clone https://github.com/jaylooloomi/open-meeting-agent.git
 cd open-meeting-agent
 npm install
 npm run setup -- --target codex
-# Claude Code 改用 --target claude，兩者都用則選 --target both。
+# 其他整合請改用 --target claude，或 --target both。
 ```
 
-詳見 [安裝與 Agent 設定](docs/guides/installation.md) 和 [驗證與移除](docs/guides/installation.md#驗證與移除)。更新或移除時請保留需要的會議資料。
+原始碼需要 Node.js 22 以上。詳見 [安裝與 Agent 設定](docs/guides/installation.md) 及 [驗證與移除](docs/guides/installation.md#驗證與移除)。更新或移除時，請保留你的會議資料。
 
 </details>
 
-目前原始碼另支援[分軌收音與純旁聽模式](docs/guides/participant-audio.md)。
+## 使用方式
 
-## 會議進行中
-
-並列閱讀原文與翻譯、標記重要發言，也可往上查看前面的對話。
-
-![實際即時逐字稿介面，並列原文與測試資料提供的翻譯](docs/images/open-meeting-agent-v0.3.17/live-zh-TW.png)
-
-會議視窗內另有可拖曳的 **meeting AI** 浮動面板，可收合、展開、查看近期字幕及結束記錄；Meet 另支援暫停與繼續。
-
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/floating-controls.png" width="320" alt="實際 meeting AI 浮動面板，顯示記錄狀態、近期字幕、暫停與結束按鈕"></p>
-
-## 散會後
-
-**1. 請 Agent 整理**
+安裝完整合後，直接用自然語言與 Agent 對話。例如：
 
 ```text
-會議結束了，幫我整理這場會議，將決議與待辦連結到逐字稿來源，
-並產生郵件草稿。
+記錄這場會議 https://meet.google.com/xxx-xxxx-xxx
+告訴我過去 10 分鐘我錯過了什麼。
+會議結束了。請做摘要，把決議與待辦連結到逐字稿來源，並準備郵件草稿。
 ```
 
-**2. 核對決議與待辦**
+| 功能 | 使用方式 |
+| --- | --- |
+| 同時錄製多場會議 | 開啟**新增錄音**，每行貼一個連結。Google Meet 最多可同時錄三場，每場各自有錄音與逐字稿；Teams 一次只能一場。 |
+| 被提及提醒 | 在工作區設定中開啟**啟用提及提醒**，Meet 可加入暱稱。需保持工作區開啟才會收到提醒。**此會議靜音提及**會暫停聲音與桌面通知，但保留提及卡片。 |
+| 回放提及內容或準備回覆 | 開啟提及卡片可跳到原始逐字稿，或回放擷取到的 Meet 音訊。建議回覆為選用功能，可在設定中開啟。 |
+| 會議中快速補上內容 | 選擇**最近 5 分鐘一覽**，可看到最多三則標記、被提及或最近的逐字稿，附來源連結。**我錯過了什麼？**提供其他時間範圍與 Agent 摘要。 |
+| 自動離開 | 錄製程式能確認自己獨自在會議中時，若尚未有人加入會等 15 分鐘，若他人離開則等 60 秒。有人回來時計時器會重置。會議結束畫面會觸發完成整理。 |
+| 會後自動摘要 | 在工作區設定中選擇已登入的 **Codex CLI** 或 **Claude Code CLI**，並開啟**會後自動摘要**。**立即摘要**可手動執行同一流程。 |
+| 分享待辦事項 | 開啟**待辦事項**，選擇**只複製待辦**，即可複製含完成狀態、負責人與期限的清單。 |
 
-檢查摘要、負責人、期限及原文來源。來源連結方便追溯，不代表語音辨識一定正確。
+更多說明：[會議工作流程](docs/guides/meeting-workflows.md) · [逐字稿比對與引述檢查](docs/guides/transcript-review.md) · [CLI 指令](docs/guides/cli.md)
 
-![實際會議紀錄，包含摘要、決議、待辦、負責人、期限與來源按鈕](docs/images/open-meeting-agent-v0.3.17/notes-zh-TW.png)
+## 驗證狀態
 
-**3. 調整後續郵件**
+以下只列出儲存庫中有紀錄的內容。資料來源為 v0.3.19 發行說明：
 
-核對草稿、修改內容，再儲存、複製或下載。本頁只保存本機草稿；建立信件或寄送，需要你另外明確授權具備相關工具的 Agent。
+| 已驗證 | 尚未驗證 |
+| --- | --- |
+| 630 項離線單元測試與 36 項相關離線整合測試通過。 | 真人雙端 Google Meet 通話驗收：雙向實際聽到聲音、主持與加入角色互換，以及與一般 Chrome 的對照。 |
+| Windows Chrome 命令列檢查、本機與遠端音軌擷取，以及模擬會議逐字稿。 | 正式環境的實際頁面行為。字幕與音訊峰值不代表人實際聽到的效果。 |
 
-![可編輯的本機郵件草稿，包含會議資訊、決議與待辦](docs/images/open-meeting-agent-v0.3.17/mail-zh-TW.png)
+目前尚未發布示範 GIF，也沒有獨立的實測基準。本頁不包含特定會議的數據。
 
-以上皆為 v0.3.17 的實際介面，會議與人物為虛構資料；翻譯及整理內容由測試資料提供，音訊為合成音。截圖展示介面，不代表本次已完成真人通話或辨識準確率驗證。點圖片可放大查看原圖。
+來源：[v0.3.19 發行說明](docs/releases/v0.3.19.md) · [Windows Meet 驗證紀錄](docs/qa/validation/windows-meet-verification.md)
+
+## 為什麼需要它
+
+會議會產生決議、負責人與期限，但細節很快就會忘記。錄音工具保存的是聲音與字幕；Open Meeting Agent 則把紀錄留在你的電腦上，並讓你既有的 Agent 負責整理。
+
+- **本機優先。** 錄音與逐字稿都儲存在你的電腦上。
+- **用你現有的 Agent，不必另開帳號。** Codex、Claude Code 與 Antigravity 使用你已登入的帳號與額度進行整理，不需要另外的摘要 API 金鑰。
+- **紀錄可追溯。** 每個決議與待辦都連回逐字稿來源，方便你核對原話。
+- **郵件由你決定是否寄出。** 草稿會留在本機，除非你明確要求具備信箱工具的 Agent 執行寄送動作。
 
 ## 如何運作
 
 ```text
-在 Codex／Claude Code 貼上會議連結
-    → 技能選擇本機 CLI 流程
-    → 專用 Chrome 視窗入會並擷取會議資料
-    → 本機工作台顯示字幕、翻譯與錄音
-    → Agent 讀取來源並撰寫會議紀錄
-    → 你核對內容，調整或複製郵件草稿
+你把會議連結貼給 Codex / Claude Code / Antigravity
+    → skill 選擇本機 CLI 工作流程
+    → 專用的 Chrome 視窗入會並擷取會議資料
+    → 本機工作區顯示字幕、譯文與錄音
+    → 你的 Agent 讀取來源並撰寫會議紀錄
+    → 你檢查紀錄，並編輯或複製郵件草稿
 ```
 
-| 環節 | 資料如何處理 |
+| 界線 | 實際發生的事 |
 | --- | --- |
-| 錄音與逐字稿 | 保存在你的電腦。 |
-| 即時翻譯 | 啟用後會將文字送至 Google 翻譯，結果依服務回應而定。 |
-| AI 會議整理 | 已登入的 Agent 使用既有帳號額度處理會議文字。不需額外摘要 API 金鑰，但仍受 Agent 用量限制。 |
-| 郵件 | 草稿留在本機，信箱操作需要另行明確授權。 |
+| 錄音與逐字稿 | 儲存在你的電腦上。 |
+| 即時翻譯 | 啟用時，文字會送到 Google Translate，結果取決於該服務。 |
+| AI 會議紀錄 | 你已登入的 Agent 使用既有帳號額度處理會議文字，仍受 Agent 使用上限約束。 |
+| 郵件 | 草稿留在本機，除非你明確要求信箱動作。 |
 
-[Agent 操作流程與架構](docs/architecture/agent-architecture.md) · [逐字稿比對與引文核對](docs/guides/transcript-review.md) · [技術棧](docs/architecture/tech-stack.md)
+[Agent 工作流程與架構](docs/architecture/agent-architecture.md) · [即時逐字稿](docs/architecture/live-transcription.md) · [技術棧](docs/architecture/tech-stack.md)
+
+<!-- 示範 GIF：尚未製作。日後加入 docs/ 後再連結於此。 -->
+
+## 搭配使用
+
+| Agent 或服務 | 如何搭配 |
+| --- | --- |
+| Codex CLI | 以 skill 安裝。會後摘要可使用已登入的 Codex CLI。 |
+| Claude Code | 以 plugin 安裝。會後摘要可使用已登入的 Claude Code CLI。 |
+| Antigravity | 可攜式 Skill 加 CLI。詳見 [Antigravity 指南](docs/guides/antigravity.md)。 |
+| Google Meet | 在專用 Chrome 視窗入會。最多可同時三場。 |
+| Microsoft Teams | 在專用視窗入會。一次一場。 |
+| 本機麥克風 | 用於實體會議，使用所選語言的語音辨識器。 |
 
 ## 相容性與限制
 
-| 項目 | 範圍 |
+| 範圍 | 說明 |
 | --- | --- |
-| 作業系統 | 已發布的安裝包適用 Windows x64。 |
-| 會議來源 | Google Meet、Teams 與本機麥克風採不同收音方式。 |
-| 介面語言 | 繁體中文、英文、日文、韓文；會議內容語言另行設定。 |
-| 登入與放行 | 可能需要自行登入、授權或由主持人允許加入。 |
-| 辨識準確性 | 字幕與本機辨識都可能出錯，重要姓名、數字、決議與期限應搭配錄音核對。 |
-| 錄音驗收 | 應確認保存的錄音真的有雙方聲音，檔案非空或有波形不等於驗收通過。 |
+| 平台 | 已發布的安裝程式支援 Windows 10/11 x64。從原始碼執行的步驟以 Windows PowerShell 為準；其他平台尚未驗證。 |
+| 會議來源 | Google Meet、Teams 與本機麥克風使用不同的擷取路徑。 |
+| 介面 | 支援繁體中文、英文、日文與韓文。會議內容與介面語言分開。 |
+| 登入與准入 | 你可能需要登入、授權權限，或由主持人准許入會。 |
+| 辨識 | 字幕與本機語音辨識都可能出錯。人名、數字、決議與期限請對照錄音確認。 |
+| 音訊證據 | 檔案非空或看到波形，並不能證明雙方都聽得到。請自行檢查已儲存的檔案。 |
+| 即時驗證 | 雙端真實通話驗收仍待完成（見[驗證狀態](#驗證狀態)）。 |
 
-## 發布與貢獻
+## 常見問題
 
-**v0.3.19** 修正 Meet 繁中介面與英文控制相容，一般參與模式預設允許播放遠端語音；離線回歸測試通過，真實雙端通話仍待驗收。[發布說明](docs/releases/v0.3.19.md) · [所有版本](https://github.com/jaylooloomi/open-meeting-agent/releases)
+**需要 API 金鑰嗎？**
+不需要另外的摘要 API 金鑰。摘要透過你已登入的 Codex CLI 或 Claude Code CLI 執行，因此仍受 Agent 使用上限約束。
 
-作者 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）歡迎交流、回報問題與參與貢獻。[回報問題](https://github.com/jaylooloomi/open-meeting-agent/issues)。目前原始碼採 [Open Meeting Agent Community License](LICENSE)：對外提供付費服務、轉售軟體或整合到對外散布的商用產品前，須先告知作者；不需等待同意或回覆，也沒有授權費。個人及組織內部使用免告知。先前已發布至 v0.3.17 的版本仍保留 MIT 權利。[授權說明](docs/licensing.md) · [舊版 MIT 文字](LICENSE-MIT-LEGACY)。
+**會議音訊會離開我的電腦嗎？**
+錄音與逐字稿儲存在本機。開啟即時翻譯時，文字會送到 Google Translate。會後摘要會把會議文字送給你選擇的 Agent。詳見[如何運作](#如何運作)。
 
+**指令名稱是什麼？**
+CLI 指令為 `openmeeting`。`open-meeting-agent` 與 `open-meet-agent` 仍可作為別名使用。詳見 [CLI 指令](docs/guides/cli.md)。
 
-### 專案結構
+**支援 macOS 或 Linux 嗎？**
+已發布的安裝程式僅支援 Windows x64。原始碼安裝在其他系統上尚未驗證。
+
+**入會時麥克風是開的嗎？**
+一般 Meet 入會預設靜音，你獲准入會後可自行開麥。需要只聽不說時，可使用僅聆聽模式。詳見[參與者音訊指南](docs/guides/participant-audio.md)。
+
+**可以商業使用嗎？**
+個人使用與組織內部使用不需通知。對外提供付費服務、轉售軟體，或併入對外散布的商用產品，須先通知作者。詳見[授權說明](docs/licensing.md)。
+
+**為什麼還會看到舊名稱？**
+本專案先前名為 `open-meet-agent` / Duck Meeting。既有的 Windows 安裝會保留應用程式 ID 與資料目錄，升級後會議紀錄不會遺失。詳見[改名相容性](#改名相容性)。
+
+## 貢獻
+
+歡迎提問、回饋與貢獻。若要回報問題或提出修改建議，請[開一個 Issue](https://github.com/jaylooloomi/open-meeting-agent/issues)。
+
+送出修改前請執行測試：
+
+```powershell
+npm test                 # 單元測試
+npm run test:integration # 整合測試
+```
+
+請保持英文 README、[README.md](README.md)、本檔與 `docs/` 下指南的內容一致。
+
+## 專案內容
+
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-zh-TW.png" width="900" alt="Open Meeting Agent 繁體中文工作區，並排顯示逐字稿與會議紀錄。會議資料為虛構。"><br>
+<sub>工作區截圖 · v0.3.17 · 虛構會議資料</sub></p>
+
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/notes-zh-TW.png" width="900" alt="繁體中文會議紀錄，包含決議、待辦、負責人、期限與來源按鈕。會議資料為虛構。"><br>
+<sub>附來源連結的會議紀錄 · v0.3.17 · 虛構會議資料</sub></p>
+
+截圖顯示的是 v0.3.17 介面，會議與發言者皆為虛構。譯文為測試用固定資料，音訊為合成音調。它們只展示介面，並不驗證真實通話或語音辨識。
 
 | 資料夾 | 內容 |
 | --- | --- |
-| `bin/openmeeting.js` | CLI 進入點（`openmeeting <指令>`） |
-| `src/cli/` | 指令、背景 worker、設定與會議狀態 |
-| `src/capture/` | Chrome、音訊、麥克風、錄影與語音辨識收音 |
-| `src/platforms/` | Google Meet（`meet/`）與 Microsoft Teams（`teams/`）專屬處理 |
-| `src/notes/` | 逐字稿、摘要、待辦、重點標記與郵件草稿 |
-| `src/workspace/` | 本機工作台伺服器；瀏覽器介面在 `web/` |
+| `bin/openmeeting.js` | CLI 入口（`openmeeting <command>`） |
+| `src/cli/` | 指令、背景工作程序、設定與會議狀態 |
+| `src/capture/` | Chrome、音訊、麥克風、影片與語音辨識擷取 |
+| `src/platforms/` | Google Meet（`meet/`）與 Microsoft Teams（`teams/`）的細節 |
+| `src/notes/` | 逐字稿、摘要、待辦、重點與郵件草稿 |
+| `src/workspace/` | 本機工作區伺服器；瀏覽器介面位於 `web/` |
 | `stt/` | Python 語音辨識 |
 | `integrations/` | Agent 整合：`skill/`（Codex、Antigravity）與 `claude-code/` |
 | `installer/` | Windows 安裝程式 |
 | `scripts/` | 建置、安裝與驗證腳本 |
 | `test/` | `unit/`、`integration/`、`qa/`（瀏覽器）測試 |
-| `docs/` | `guides/`、`architecture/`、`qa/`、`releases/`；歷史資料在 `archive/` |
+| `docs/` | `guides/`、`architecture/`、`qa/`、`releases/`；歷史資料位於 `archive/` |
 
-從原始碼執行時，會議紀錄與設定存放在 `.local/`（不進 Git）。
+從原始碼執行時，會議與設定儲存在 `.local/`，此目錄不受 Git 追蹤。
 
 ### 改名相容性
 
-目前 Windows 正式版：**v0.3.19** — [版本說明](docs/releases/v0.3.19.md)。
+目前 Windows 發行版：**v0.3.19**，詳見[發行說明](docs/releases/v0.3.19.md)。
 
+`open-meeting-agent` 先前名為 `open-meet-agent` / Duck Meeting。既有 Windows 安裝保留應用程式 ID 與 `DuckMeeting` 安裝與資料目錄，因此升級時會議紀錄會保留。Skill／plugin ID 與 `OPENMEETING_*` 環境變數仍是支援的相容介面。若舊版更新程式拒絕改名後的下載網址，請從 Releases 下載最新安裝程式，並覆蓋安裝到既有應用程式上；請勿解除安裝或刪除其資料目錄。
 
-`open-meeting-agent` 曾使用 `open-meet-agent`／Duck Meeting 名稱。Windows 安裝識別碼與 `DuckMeeting` 安裝／資料目錄保持相容，升級保留原有會議紀錄。CLI 指令統一為 `openmeeting`，`open-meeting-agent`、`open-meet-agent` 仍可作為別名使用；技能／外掛識別名稱及 `OPENMEETING_*` 環境變數仍可使用。歷史版本保留原安裝檔名稱。
+## 授權
 
-若舊版更新器拒絕改名後的下載網址，請從 Releases 手動下載最新版，直接覆蓋安裝；不用移除程式或刪除資料目錄。
+目前原始碼修訂採用 [Open Meeting Agent Community License 1.0](LICENSE)，這是自訂授權，**不是 MIT**，也未宣稱獲得 OSI 認證。個人使用與組織內部使用不需通知；對外付費服務或商業再散布，須先通知作者。先前已發布至 v0.3.17 的版本，以及已依 MIT 取得的副本，維持原有 MIT 權利。詳見[授權說明](docs/licensing.md)與[舊版 MIT 文字](LICENSE-MIT-LEGACY)。
 
-## 首次使用本機錄音
-
-開始本機錄音前，程式會先檢查所選會議語言的辨識環境，自動下載缺少的元件與模型並顯示準備進度。離線載入驗證通過後才會要求麥克風權限並開始收音。若準備失敗，不會建立空白錄音；恢復網路或清出空間後按「重試準備」即可。已完成的模型會保留，後續可離線使用。
+由 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）建立。
