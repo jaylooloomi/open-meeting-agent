@@ -133,7 +133,7 @@ spec(test,'E2E-13 Teams device IDs start heartbeat levels and stop',async({page,
   await ui.capture();await ui.start.click();await ui.text('● Teams 雙路收音中 · 自己：講者 A · 遠端：講者 B 起 · 全部留在本機');
   await page.waitForRequest(r=>r.url().endsWith('/api/microphone/heartbeat'));
   assert.deepEqual(app.calls.start,[{mode:'teams',input:11,output:22,spokenLanguage:'zh',languagePreferences:{
-    schemaVersion:1,spokenLanguage:'zh-TW',captionLanguage:'cmn-Hant-TW',originalDisplay:'zh-TW',translationLanguage:'en',source:'built-in',revision:null,asrLanguage:'zh',
+    schemaVersion:1,spokenLanguage:'zh-TW',captionLanguage:'cmn-Hant-TW',originalDisplay:'zh-TW',originalDisplayFollowsMeeting:true,translationLanguage:'en',source:'built-in',revision:null,asrLanguage:'zh',
   }}]);
   assert.equal(await page.evaluate(()=>globalThis.qaXss),undefined);await ui.stop.click();
   await ui.text('記錄已保存');assert.equal(app.calls.stop.length,1);

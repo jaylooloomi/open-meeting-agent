@@ -31,5 +31,5 @@ export function saveMeetingPreferences(home,input){
 export function resolveMeetingLanguage(config,explicit){
  const stored=readMeetingPreferences(config.home),requested=explicit||config.captionLang||LANGUAGES[stored.preferences.spokenLanguage].caption;
  const canonical=canonicalLanguage(requested),p=stored.preferences;
- return {...(stored.warning?{warning:stored.warning}:{}),schemaVersion:1,spokenLanguage:canonical||requested,captionLanguage:LANGUAGES[requested]?.caption||requested,originalDisplay:p.originalDisplay==='follow-meeting'?(canonical||'all'):p.originalDisplay,translationLanguage:p.translationLanguage,source:explicit?'request':config.captionLangSource||stored.source,revision:stored.revision,asrLanguage:canonical?LANGUAGES[canonical].asr:null};
+ return {...(stored.warning?{warning:stored.warning}:{}),schemaVersion:1,spokenLanguage:canonical||requested,captionLanguage:LANGUAGES[requested]?.caption||requested,originalDisplay:p.originalDisplay==='follow-meeting'?(canonical||'all'):p.originalDisplay,originalDisplayFollowsMeeting:p.originalDisplay==='follow-meeting',translationLanguage:p.translationLanguage,source:explicit?'request':config.captionLangSource||stored.source,revision:stored.revision,asrLanguage:canonical?LANGUAGES[canonical].asr:null};
 }

@@ -7,7 +7,7 @@ for(const width of [1920,390])test(`LANG-01 bilingual presets apply filters tran
  await page.goto(app.url+'/?id=languages');
  const transcript=page.getByRole('region',{name:'會議逐字稿'});
  await transcript.getByText('中文測試 Microsoft Teams',{exact:true}).waitFor();
- assert.equal(await page.getByRole('combobox',{name:'原文顯示',exact:true}).inputValue(),'zh-TW');assert.equal(await page.getByRole('combobox',{name:'翻譯語言',exact:true}).inputValue(),'en');assert.equal(await page.getByRole('button',{name:'中英',exact:true}).getAttribute('aria-pressed'),'true');
+ assert.equal(await page.getByRole('combobox',{name:'原文顯示',exact:true}).inputValue(),'all');assert.equal(await page.getByRole('combobox',{name:'翻譯語言',exact:true}).inputValue(),'en');assert.equal(await page.getByRole('button',{name:'中英',exact:true}).getAttribute('aria-pressed'),'false');await transcript.getByText('Hello everyone',{exact:true}).waitFor();
  const shortcuts=page.getByRole('group',{name:'語言快捷設定'});assert.equal(await shortcuts.getByRole('button').first().textContent(),'中英');
  await page.getByRole('button',{name:'英中',exact:true}).click();
  await transcript.getByText('中文翻譯結果',{exact:true}).waitFor();
@@ -63,4 +63,20 @@ for(const suffix of ['', '&secondary=en','&primary=invalid&secondary=en'])test(`
  assert.equal(await page.getByRole('combobox',{name:'原文顯示',exact:true}).inputValue(),'zh-TW');
  assert.equal(await page.getByRole('combobox',{name:'翻譯語言',exact:true}).inputValue(),'en');
  assert.equal(await page.getByRole('button',{name:'中英',exact:true}).getAttribute('aria-pressed'),'true');
+}));
+
+test('LANG English-only meeting shows its originals and translates to Chinese by default',{timeout:15000},t=>browserCase(t,async({page,app})=>{
+ app.seed('en-only',{state:'done'},[record('English only meeting line.')]);
+ await page.route('**/api/translate',route=>route.fulfill({json:{translations:['只有英文的會議。']}}));
+ await page.goto(app.url+'/?id=en-only');await page.getByText('English only meeting line.',{exact:true}).waitFor();await page.getByText('只有英文的會議。',{exact:true}).waitFor();
+ assert.equal(await page.getByRole('combobox',{name:'原文顯示',exact:true}).inputValue(),'all');
+ assert.equal(await page.getByRole('combobox',{name:'翻譯語言',exact:true}).inputValue(),'zh-TW');
+}));
+
+test('LANG mixed-language meeting keeps every original visible by default',{timeout:15000},t=>browserCase(t,async({page,app})=>{
+ app.seed('mixed',{state:'done'},[record('我們先討論預算。'),record('Budget is approved.'),record('好，下一個議題。')]);
+ await page.route('**/api/translate',route=>{const data=route.request().postDataJSON();return route.fulfill({json:{translations:data.texts.map(()=>'Translated.')}});});
+ await page.goto(app.url+'/?id=mixed');await page.getByText('Budget is approved.',{exact:true}).waitFor();await page.getByText('我們先討論預算。',{exact:true}).waitFor();
+ assert.equal(await page.getByRole('combobox',{name:'原文顯示',exact:true}).inputValue(),'all');
+ assert.equal(await page.getByRole('combobox',{name:'翻譯語言',exact:true}).inputValue(),'en');
 }));

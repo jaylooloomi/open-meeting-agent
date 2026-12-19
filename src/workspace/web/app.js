@@ -16,6 +16,8 @@ secondaryLang.value='en';
 if (primaryLang && params.get('primary')) { const requested=params.get('primary'); primaryLang.value=[...primaryLang.options].some(option=>option.value===requested)?requested:'zh-TW'; }
 if (secondaryLang && params.get('secondary')) { const requested=params.get('secondary'); secondaryLang.value=[...secondaryLang.options].some(option=>option.value===requested)?requested:'en'; }
 let languageInitialized=false;
+// Until the user picks a language, the original filter and translation follow the meeting's own language.
+let autoOriginal=!params.has('primary'),autoTranslation=!params.has('secondary'),autoTranslationFor='';
 let signature = '', summarySignature = '', translating = false, summaryCollapsed = false, activeMeetingId = '';
 let meetingOptionsSignature = '', currentRecord = null, ownedRecordId = '', setupOpen = false, endingRecordId = '', stopRequestedFor = '';
 const setupPanel = document.querySelector('.mic-panel');
@@ -27,8 +29,8 @@ let translationRevision = 0, renderedTranslationRevision = -1;
 let translationStatusKey = '';
 function syncSelection() {
   const url = new URL(location.href); url.searchParams.set('id', selected);
-  if(primaryLang)url.searchParams.set('primary',primaryLang.value||'all');
-  if(secondaryLang)url.searchParams.set('secondary',secondaryLang.value||'none');
+  if(primaryLang){if(autoOriginal)url.searchParams.delete('primary');else url.searchParams.set('primary',primaryLang.value||'all');}
+  if(secondaryLang){if(autoTranslation)url.searchParams.delete('secondary');else url.searchParams.set('secondary',secondaryLang.value||'none');}
   history.replaceState(null, '', url);
 }
 function selectMeeting(id) {
@@ -229,6 +231,13 @@ function renderSidebar(meetings) {
   }
   meetingList.replaceChildren(frag);
   updateSidebarActive();
+}
+function applyMeetingLanguage(data){
+ const texts=[...(data.records||[]),...(data.pending||[])].map(record=>record.text||'').filter(text=>text.trim());
+ const chinese=texts.filter(hasCjk).length,other=texts.length-chinese;let changed=false;
+ if(autoOriginal){const next=texts.length&&!other?'zh-TW':'all';if(primaryLang.value!==next){primaryLang.value=next;changed=true;}}
+ if(autoTranslation&&texts.length&&autoTranslationFor!==data.id){autoTranslationFor=data.id;const next=other>chinese?'zh-TW':'en';if(['en','zh-TW'].includes(secondaryLang.value)&&secondaryLang.value!==next){secondaryLang.value=next;changed=true;}}
+ if(changed){signature='';syncLanguagePresets();}
 }
 function filterRecords(records) {
   const mode = primaryLang ? primaryLang.value : 'all';
@@ -659,8 +668,8 @@ function renderRowTranslation(body, record, pending) {
   else body.append(sub);
 }
 
-primaryLang?.addEventListener('change', () => { signature = ''; syncSelection(); syncLanguagePresets(); void pollNow(); });
-secondaryLang?.addEventListener('change', () => { signature = ''; syncSelection(); syncLanguagePresets(); void pollNow(); });
+primaryLang?.addEventListener('change', () => { autoOriginal=false; signature = ''; syncSelection(); syncLanguagePresets(); void pollNow(); });
+secondaryLang?.addEventListener('change', () => { autoTranslation=false; signature = ''; syncSelection(); syncLanguagePresets(); void pollNow(); });
 async function get(url) { const response = await fetch(url); if (!response.ok) throw new Error(uiText('讀取失敗')); return response.json(); }
 async function pollNow() {
   try {
@@ -693,7 +702,8 @@ async function pollNow() {
     const data = await get('/api/transcript?id=' + encodeURIComponent(requestedId));
     if (selected !== requestedId) return;
     activeMeetingId = data.id || '';
-    if(!languageInitialized){languageInitialized=true;const defaults=data.status?.languagePreferences;if(defaults){for(const [control,key,param] of [[primaryLang,'originalDisplay','primary'],[secondaryLang,'translationLanguage','secondary']])if(!params.has(param)&&[...control.options].some(option=>option.value===defaults[key]))control.value=defaults[key];syncLanguagePresets();}}
+    if(!languageInitialized){languageInitialized=true;const defaults=data.status?.languagePreferences;if(defaults){const followsMeeting=defaults.originalDisplayFollowsMeeting??defaults.originalDisplay==='zh-TW';for(const [control,key,param] of [[primaryLang,'originalDisplay','primary'],[secondaryLang,'translationLanguage','secondary']])if(!params.has(param)&&!(key==='originalDisplay'&&followsMeeting)&&[...control.options].some(option=>option.value===defaults[key])){control.value=defaults[key];if(key==='originalDisplay')autoOriginal=false;}syncLanguagePresets();}}
+    applyMeetingLanguage(data);
      currentRecord = data; updateRecordControls();
     updateSidebarActive();
     document.dispatchEvent(new CustomEvent('meeting-status', { detail:data }));
@@ -834,7 +844,7 @@ function syncLanguagePresets() {
 }
 for (const [id,primary,secondary] of [['lang-en-zh','en','zh-TW'],['lang-zh-en','zh-TW','en']]) {
   $(id).addEventListener('click',()=>{
-    primaryLang.value=primary; secondaryLang.value=secondary;
+    primaryLang.value=primary; secondaryLang.value=secondary; autoOriginal=false; autoTranslation=false;
     signature=''; syncSelection(); syncLanguagePresets(); void pollNow();
   });
 }
@@ -849,7 +859,7 @@ document.addEventListener('ui-language-change',()=>{signature='';summarySignatur
 
 document.addEventListener('locate-note-source',async({detail})=>{
  if(currentRecord?.id!==detail.id)return;
- $('transcript-search').value='';$('highlights-only').checked=false;if(primaryLang)primaryLang.value='all';followPaused=true;
+ $('transcript-search').value='';$('highlights-only').checked=false;if(primaryLang){primaryLang.value='all';autoOriginal=false;}followPaused=true;
  document.querySelector('[data-view="split"]').click();signature='';await pollNow();if(currentRecord?.id!==detail.id)return;
  const key=JSON.stringify([detail.source.text,detail.source.time,detail.source.speaker]);const card=[...document.querySelectorAll('.utterance')].find(card=>card.dataset.sourceRecord===key);
  if(card){card.classList.add('source-located');card.tabIndex=-1;card.scrollIntoView({block:'center'});card.focus({preventScroll:true});setTimeout(()=>card.classList.remove('source-located'),5000);}
