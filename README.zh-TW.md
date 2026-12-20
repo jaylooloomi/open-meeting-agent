@@ -13,7 +13,7 @@
   <a href="README.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=English&amp;color=22c55e&amp;style=flat" alt="Switch to English README"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a></p>
 
 <p align="center"><img src="docs/images/meeting-hero-zh.png" width="900" alt="左右對比的示意圖。左側：專注的女生戴著耳機，在筆記本上寫字，旁邊是視訊會議畫面，桌上堆著便利貼與文件，標語為「專心開會」。右側：橘色章魚吉祥物戴著耳機，旁有麥克風、顯示視訊會議的手機、筆電與附清單的文件，上方浮現發光的音波與紀錄面板，標語為「記錄交給 AI」。"><br>
 <sub>示意圖，非實際截圖。</sub></p>

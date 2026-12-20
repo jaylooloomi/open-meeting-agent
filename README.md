@@ -13,7 +13,7 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a></p>
 
 <p align="center"><img src="docs/images/meeting-hero-en.png" width="900" alt="Split illustration comparing a meeting before and after. Left: a focused woman with headphones takes handwritten notes beside a video call on her laptop, with sticky notes and papers piled on the desk, captioned Focus on the meeting. Right: an orange octopus mascot wearing a headset, with a microphone, a phone showing a video call, a laptop, and documents with checklists, while glowing audio waveforms and a notes panel float above, captioned Let AI take notes."><br>
 <sub>Illustration, not a screenshot.</sub></p>
