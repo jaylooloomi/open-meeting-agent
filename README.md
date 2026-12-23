@@ -13,7 +13,7 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="#how-it-works">Watch intro video &amp; demo GIF</a></p>
 
 <p align="center"><img src="docs/images/meeting-hero-en.png" width="900" alt="Split illustration comparing a meeting before and after. Left: a focused woman with headphones takes handwritten notes beside a video call on her laptop, with sticky notes and papers piled on the desk, captioned Focus on the meeting. Right: an orange octopus mascot wearing a headset, with a microphone, a phone showing a video call, a laptop, and documents with checklists, while glowing audio waveforms and a notes panel float above, captioned Let AI take notes."><br>
 <sub>Illustration, not a screenshot.</sub></p>
@@ -101,7 +101,7 @@ We only list what the repository records. The release notes for v0.3.19 say:
 | 630 offline unit tests and 36 related offline integration tests pass. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
 | Windows Chrome command-line checks, local and remote audio-track capture, and simulated meeting transcripts. | Live production DOM behavior. Captions and audio peaks do not prove the call sounded right to a person. |
 
-No demo GIF or independent field benchmark is published yet. Numbers from specific meetings are not included here.
+The walkthrough video and GIF below use fictional fixture data rather than an independent field benchmark. Numbers from specific meetings are not included here.
 
 Source: [v0.3.19 release notes](docs/releases/v0.3.19.md) · [Windows Meet verification record](docs/qa/validation/windows-meet-verification.md)
 
@@ -134,7 +134,10 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 
 [Agent workflow and architecture](docs/architecture/agent-architecture.md) · [Live transcription](docs/architecture/live-transcription.md) · [Technology stack](docs/architecture/tech-stack.md)
 
-<!-- Demo GIF: not yet produced. Add one under docs/ and link it here when available. -->
+<p align="center">
+  <a href="docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Animated walkthrough of Open Meeting Agent v0.3.19: pasting a meeting link into an Agent, live bilingual transcript with highlights, traceable meeting notes with source links, and an editable local email draft. Fictional fixture data."></a><br>
+  <sub>Animated walkthrough · v0.3.19 · fictional fixture data · <a href="docs/media/open-meeting-agent-intro-en.mp4">Watch full 1280×720 HD intro video with audio (MP4)</a></sub>
+</p>
 
 ## Works well with
 
@@ -197,16 +200,19 @@ Please keep documentation consistent across the English README, [README.zh-TW.md
 
 ## What's in the box
 
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/workspace-en.png" width="900" alt="Open Meeting Agent workspace in English, showing a transcript and meeting notes side by side. Fictional meeting data."><br>
-<sub>Workspace screenshot, v0.3.17 · fictional meeting data</sub></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.19/workspace-en.png" width="900" alt="Open Meeting Agent v0.3.19 workspace in English, showing a bilingual transcript and structured meeting notes side by side. Fictional meeting data."><br>
+<sub>Workspace overview · v0.3.19 · fictional meeting data</sub></p>
 
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/live-en.png" width="900" alt="Live transcript in English with original text and a translation supplied by the test fixture. Fictional meeting data."><br>
-<sub>Live transcript with original and translated text · v0.3.17 · fixture data</sub></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.19/live-en.png" width="900" alt="Live transcript view in English with original text, fixture translation, and a starred highlight. Fictional meeting data."><br>
+<sub>Live bilingual transcript &amp; highlights · v0.3.19 · fixture data</sub></p>
 
-<p align="center"><img src="docs/images/open-meeting-agent-v0.3.17/notes-en.png" width="900" alt="Meeting notes in English with decisions, action items, owners, deadlines and source buttons. Fictional meeting data."><br>
-<sub>Meeting notes with source links · v0.3.17 · fictional meeting data</sub></p>
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.19/notes-en.png" width="900" alt="Meeting notes view in English with summary, confirmed decisions, action items, owners, deadlines, and View quote source buttons. Fictional meeting data."><br>
+<sub>Traceable meeting notes with source links · v0.3.19 · fictional meeting data</sub></p>
 
-The screenshots show the v0.3.17 interface with fictional meetings and speakers. Translations are fixture data, and the audio is a synthetic tone. They show the interface and do not validate live calls or speech recognition.
+<p align="center"><img src="docs/images/open-meeting-agent-v0.3.19/mail-en.png" width="900" alt="Follow-up email draft view in English showing an editable local draft with Save, Copy, and Download buttons. Fictional meeting data."><br>
+<sub>Local follow-up email draft · v0.3.19 · fictional meeting data</sub></p>
+
+All four screenshots show the v0.3.19 interface in the same full-window layout with fictional meetings and speakers. Translations are fixture data, and the audio is a synthetic tone. They show the interface and do not validate live calls or speech recognition.
 
 | Folder | Contents |
 | --- | --- |
