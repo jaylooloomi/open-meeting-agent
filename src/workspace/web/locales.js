@@ -4,6 +4,7 @@ window.DuckLocaleCatalog={
  "語音辨識狀態":["Speech recognition status", "音声認識の状態", "음성 인식 상태"],
  "瀏覽器預設麥克風":["Browser default microphone", "ブラウザーの既定マイク", "브라우저 기본 마이크"],
  "事項與會議":["Item and meeting", "項目と会議", "항목 및 회의"],
+ "事項":["Item", "項目", "항목"],
  "期限":["Due date", "期限", "기한"],
  "此場會議尚未整理。您可以按「立即整理」，或在原對話請 Agent 接手。":["This meeting is not summarized yet. Select Summarize now or ask the agent in the original chat.","今すぐ整理するか、元のチャットでエージェントに依頼してください。","지금 정리하거나 기존 채팅의 에이전트에게 요청하세요."],
  "找不到選用的 Agent CLI，請先安裝。":["Install the selected agent CLI first.","選択した CLI をインストールしてください。","선택한 에이전트 CLI를 설치하세요."],
