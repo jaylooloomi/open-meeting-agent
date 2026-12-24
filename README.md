@@ -13,7 +13,12 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="#how-it-works">Watch intro video &amp; demo GIF</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a></p>
+
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="720" alt="A duck wearing headphones turns six people’s conversation into sticky notes, a decision, tasks and an email draft."></a><br>
+  <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Click the animation to watch the 20-second video with sound (MP4)</a></sub>
+</p>
 
 <p align="center"><img src="docs/images/meeting-hero-en.png" width="900" alt="Split illustration comparing a meeting before and after. Left: a focused woman with headphones takes handwritten notes beside a video call on her laptop, with sticky notes and papers piled on the desk, captioned Focus on the meeting. Right: an orange octopus mascot wearing a headset, with a microphone, a phone showing a video call, a laptop, and documents with checklists, while glowing audio waveforms and a notes panel float above, captioned Let AI take notes."><br>
 <sub>Illustration, not a screenshot.</sub></p>
@@ -101,7 +106,7 @@ We only list what the repository records. The release notes for v0.3.19 say:
 | 630 offline unit tests and 36 related offline integration tests pass. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
 | Windows Chrome command-line checks, local and remote audio-track capture, and simulated meeting transcripts. | Live production DOM behavior. Captions and audio peaks do not prove the call sounded right to a person. |
 
-The walkthrough video and GIF below use fictional fixture data rather than an independent field benchmark. Numbers from specific meetings are not included here.
+The animation and video above use fictional fixture data rather than an independent field benchmark. Numbers from specific meetings are not included here.
 
 Source: [v0.3.19 release notes](docs/releases/v0.3.19.md) · [Windows Meet verification record](docs/qa/validation/windows-meet-verification.md)
 
@@ -133,11 +138,6 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 | Email | Drafts stay local until you explicitly ask for a mailbox action. |
 
 [Agent workflow and architecture](docs/architecture/agent-architecture.md) · [Live transcription](docs/architecture/live-transcription.md) · [Technology stack](docs/architecture/tech-stack.md)
-
-<p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Animated walkthrough of Open Meeting Agent v0.3.19: pasting a meeting link into an Agent, live bilingual transcript with highlights, traceable meeting notes with source links, and an editable local email draft. Fictional fixture data."></a><br>
-  <sub>Animated walkthrough · v0.3.19 · fictional fixture data · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch full 1280×720 HD intro video with audio (MP4)</a></sub>
-</p>
 
 ## Works well with
 
