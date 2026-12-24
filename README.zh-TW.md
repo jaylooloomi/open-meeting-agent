@@ -135,8 +135,8 @@ npm run setup -- --target codex
 [Agent 工作流程與架構](docs/architecture/agent-architecture.md) · [即時逐字稿](docs/architecture/live-transcription.md) · [技術棧](docs/architecture/tech-stack.md)
 
 <p align="center">
-  <a href="docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="Open Meeting Agent v0.3.19 動態展示：在 Agent 貼上會議連結、即時雙語逐字稿與重點標記、附來源連結的會議紀錄，以及本機郵件草稿。使用虛構範例資料。"></a><br>
-  <sub>動態操作示範 · v0.3.19 · 虛構範例資料 · <a href="docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看完整 1280×720 HD 有聲介紹影片（MP4）</a></sub>
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="Open Meeting Agent v0.3.19 動態展示：在 Agent 貼上會議連結、即時雙語逐字稿與重點標記、附來源連結的會議紀錄，以及本機郵件草稿。使用虛構範例資料。"></a><br>
+  <sub>動態操作示範 · v0.3.19 · 虛構範例資料 · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看完整 1280×720 HD 有聲介紹影片（MP4）</a></sub>
 </p>
 
 ## 搭配使用

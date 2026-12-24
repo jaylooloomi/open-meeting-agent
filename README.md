@@ -135,8 +135,8 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 [Agent workflow and architecture](docs/architecture/agent-architecture.md) · [Live transcription](docs/architecture/live-transcription.md) · [Technology stack](docs/architecture/tech-stack.md)
 
 <p align="center">
-  <a href="docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Animated walkthrough of Open Meeting Agent v0.3.19: pasting a meeting link into an Agent, live bilingual transcript with highlights, traceable meeting notes with source links, and an editable local email draft. Fictional fixture data."></a><br>
-  <sub>Animated walkthrough · v0.3.19 · fictional fixture data · <a href="docs/media/open-meeting-agent-intro-en.mp4">Watch full 1280×720 HD intro video with audio (MP4)</a></sub>
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Animated walkthrough of Open Meeting Agent v0.3.19: pasting a meeting link into an Agent, live bilingual transcript with highlights, traceable meeting notes with source links, and an editable local email draft. Fictional fixture data."></a><br>
+  <sub>Animated walkthrough · v0.3.19 · fictional fixture data · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch full 1280×720 HD intro video with audio (MP4)</a></sub>
 </p>
 
 ## Works well with
