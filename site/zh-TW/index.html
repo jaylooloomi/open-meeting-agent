@@ -77,8 +77,16 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">錄下會議，讓你的 Agent 做筆記</h1>
       <p class="lead">把會議連結貼給 Codex、Claude Code 或 Antigravity，它會跟著對話記錄，最後整理出決議、待辦事項與郵件草稿。錄音與逐字稿保存在你的電腦上。</p>
+      <div class="quick-start" id="install">
+        <div class="quick-heading">
+          <h2>複製後貼給 Codex、Claude Code 或 Antigravity</h2>
+          <button hidden type="button" class="btn btn-primary" data-copy>複製提示詞</button>
+        </div>
+        <p id="prompt">請依 https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md 幫我安裝或檢查 Open Meeting Agent，設定我正在使用的 Agent，再帶我開第一次會議。加入會議或錄音前請先問我。</p>
+        <span role="status"></span>
+      </div>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 版</a>
+        <a class="btn btn-ghost" href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 版</a>
         <a class="btn btn-ghost" href="#demo">觀看介紹影片</a>
       </div>
       <p class="meta-line">免費 · Windows 10/11 x64 · 目前版本 v0.3.19</p>
@@ -136,26 +144,6 @@
         <img src="../assets/shots/workspace-zh-TW.png" alt="繁體中文介面的 Open Meeting Agent 工作台，並排顯示雙語逐字稿與結構化會議筆記，資料為虛構的會議內容。" width="1800" height="1140" loading="lazy">
         <figcaption>工作台總覽，v0.3.19，資料為虛構的會議內容。</figcaption>
       </figure>
-    </section>
-
-    <section class="block" id="install" aria-labelledby="install-title">
-      <h2 id="install-title">三個步驟安裝</h2>
-      <p class="intro">需求：Windows 10 或 11（x64）、Google Chrome，以及已在本機安裝的 Codex、Claude Code 或 Antigravity。Claude Code 整合需要 <code>claude</code> CLI。首次安裝需要網路連線。</p>
-      <ol class="steps">
-        <li>
-          <h3>下載安裝程式</h3>
-          <p>打開<a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">最新的 GitHub Release</a>，下載 Windows 安裝程式，並選擇你使用的 Agent 整合。</p>
-        </li>
-        <li>
-          <h3>開啟新的 Agent 對話</h3>
-          <p>Codex：開新對話，讓 <code>openmeeting</code> 技能載入。Claude Code：重新載入外掛或重新啟動 Claude Code。Antigravity：請參考 <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/antigravity.md">Antigravity 指南</a>。</p>
-        </li>
-        <li>
-          <h3>貼上會議連結</h3>
-          <p>輸入 <code>Record this meeting</code>，後面接你的 Google Meet 或 Teams 連結。需要登入或等待主持人准許時請依指示完成，並保持專用視窗開啟。</p>
-        </li>
-      </ol>
-      <p class="meta-line">從原始碼建置的步驟也有文件說明：請見<a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md">安裝指南</a>。</p>
     </section>
 
     <section class="block" aria-labelledby="agents-title">
@@ -239,5 +227,6 @@
     </nav>
   </div>
 </footer>
+<script src="../assets/copy.js"></script>
 </body>
 </html>

@@ -70,7 +70,7 @@ section.block > p.intro { color: var(--muted); max-width: 760px; margin-top: 0; 
 
 .video-frame {
   background: #101418; border-radius: var(--radius); overflow: hidden;
-  max-width: 920px; margin: 8px auto 0;
+  width: 100%; margin: 8px auto 0;
 }
 .video-frame video { width: 100%; }
 .caption { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
@@ -135,3 +135,16 @@ pre {
 }
 
 .page-lead { margin: 0; color: var(--muted); }
+
+.quick-start {
+  max-width: 800px; margin: 0 auto 22px; padding: 18px 22px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); text-align: left; scroll-margin-top: 90px;
+}
+.quick-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.quick-heading h2 { font-size: 17px; margin: 0; }
+.quick-heading button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 18px; }
+.quick-heading button:hover { filter: brightness(.88); }
+.quick-heading button:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+#prompt { overflow-wrap: anywhere; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; user-select: all; }
+.quick-start [role=status] { color: var(--accent); font-size: 14px; }
