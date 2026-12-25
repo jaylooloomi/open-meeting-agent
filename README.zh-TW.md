@@ -239,6 +239,6 @@ npm run test:integration # 整合測試
 
 ## 授權
 
-目前原始碼修訂採用 [Open Meeting Agent Community License 1.0](LICENSE)，這是自訂授權，**不是 MIT**，也未宣稱獲得 OSI 認證。個人使用與組織內部使用不需通知；對外付費服務或商業再散布，須先通知作者。先前已發布至 v0.3.17 的版本，以及已依 MIT 取得的副本，維持原有 MIT 權利。詳見[授權說明](docs/licensing.md)與[舊版 MIT 文字](LICENSE-MIT-LEGACY)。
+目前原始碼修訂採用 [Open Meeting Agent Community License 1.0](LICENSE)，這是自訂授權，**不是 MIT**，也未宣稱獲得 OSI 認證。個人使用與組織內部使用不需通知；對外付費服務或商業再散布，須先通知作者。先前已發布至 v0.3.17 的版本，以及已依 MIT 取得的副本，維持原有 MIT 權利。詳見[授權說明](docs/licensing.md)與[舊版 MIT 文字](docs/legacy-mit.md)。
 
 由 Arthur Wang（[@jaylooloomi](https://github.com/jaylooloomi)）建立。

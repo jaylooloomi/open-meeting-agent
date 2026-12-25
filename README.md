@@ -239,6 +239,6 @@ Current Windows release: **v0.3.19** — [release notes](docs/releases/v0.3.19.m
 
 ## License
 
-Current source revisions use the [Open Meeting Agent Community License 1.0](LICENSE), a custom license. It is **not MIT**, and no OSI approval is claimed. Personal use and internal organizational use need no notice; a paid external service or commercial redistribution requires notifying the author first. Previously published releases through v0.3.17 and copies already received under MIT keep their MIT permissions. See [License details](docs/licensing.md) and the [legacy MIT text](LICENSE-MIT-LEGACY).
+Current source revisions use the [Open Meeting Agent Community License 1.0](LICENSE), a custom license. It is **not MIT**, and no OSI approval is claimed. Personal use and internal organizational use need no notice; a paid external service or commercial redistribution requires notifying the author first. Previously published releases through v0.3.17 and copies already received under MIT keep their MIT permissions. See [License details](docs/licensing.md) and the [legacy MIT text](docs/legacy-mit.md).
 
 Created by Arthur Wang ([@jaylooloomi](https://github.com/jaylooloomi)).

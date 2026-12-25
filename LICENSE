@@ -28,7 +28,7 @@ Recipients of distributed copies must also comply with this license.
 Previously published releases through v0.3.17, and other copies already received
 under MIT, retain their MIT permissions. This license does not revoke or replace
 those permissions.
-The earlier MIT text is preserved in LICENSE-MIT-LEGACY for those copies only.
+The earlier MIT text is preserved in docs/legacy-mit.md for those copies only.
 This is a custom license, not the standard MIT license; no OSI approval is claimed.
 
 5. Disclaimer
