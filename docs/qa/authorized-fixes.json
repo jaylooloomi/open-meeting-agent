@@ -40,7 +40,7 @@
   "installer/stop-desktop.ps1": "3471f2a2df74887f5350e690ec85744f4b0f121bcc167ff8bea1bc9ce6c22db9",
   "installer/windows.iss": "e9291cbbee91d24f51bf952b93290054055f69b69ecc4994f2b6b5398884bec2",
   "scripts/build-windows.js": "d02713ee0fe7d2675b244673452270269d6ff587c5beedb5350065fbf6728552",
-  "scripts/test-windows-installer.js": "eaf4e5bc53158dec285724dbddb79fa612575ec18f45baaee5d73a274abfa8f3",
+  "scripts/test-windows-installer.js": "3f5d904cebd00af5f0b5bff47215b22fe4a676d4f5a7694bafd9e5b5a701e408",
   "scripts/install-plugin.js": "878554cb749fa0c395c6797c4f4e987c33e29bbb5ec52d4b051b4cecbbb8f674",
   "src/notes/summary-items.js": "0987c8983fff255fe42b6aa0ddc57adeeef700f09878f9de44f27ad9fdd66266",
   "src/workspace/web/note-sources.js": "0b32376105f47ebd33f11951a5bad4c1fef843b583182a80e741f23e198ac521",
