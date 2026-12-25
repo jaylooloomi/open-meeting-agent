@@ -25,7 +25,14 @@ Capture decisions, tasks and email drafts from Google Meet, Teams or in-person m
 On Windows 10/11 x64, paste this into **Codex, Claude Code, or Antigravity** with local terminal access.
 
 ```text
-Follow https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md to check or install Open Meeting Agent for my current agent, verify it and guide me through my first meeting, asking before joining or recording.
+Use this GitHub repository:
+jaylooloomi/open-meeting-agent
+Follow the setup guide at
+docs/guides/agent-setup.md
+to check or install my agent’s
+integration. Verify it and
+guide me through my first call.
+Ask before joining or recording.
 ```
 
 First-time setup requires internet access. Your agent checks for an existing installation and may ask for permissions or a new chat. [Guided setup](docs/guides/agent-setup.md) · [Manual install](#install)
