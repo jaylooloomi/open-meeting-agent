@@ -1,7 +1,7 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent 鴨子吉祥物標誌" width="36" height="36"></h1>
 
 <p align="center"><strong>一個工作區，讓不同的 AI Agent 共用會議紀錄。</strong><br>
-錄製一次，就能在 Codex、Claude Code 和 Antigravity 之間切換，保留過去的會議紀錄。</p>
+從 Google Meet、Teams 到實體會議，讓 Agent 整理決議、待辦與郵件草稿。換個 Agent，仍能查閱同一份逐字稿。</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="授權：Open Meeting Agent Community License 1.0"></a>
@@ -25,10 +25,10 @@
 在 Windows 10/11 x64 上，複製這句話貼給能操作本機終端機的 **Codex、Claude Code 或 Antigravity**。
 
 ```text
-請依 https://github.com/jaylooloomi/open-meeting-agent 的安裝指南，幫我安裝 Open Meeting Agent、設定目前使用的 Agent 並驗證安裝結果。
+請依 https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md 檢查或安裝目前 Agent 的 Open Meeting Agent 整合，驗證後一步步帶我使用，加入會議或錄音前先徵求我的同意。
 ```
 
-首次安裝需要網路。依畫面提示完成設定後，開啟新對話，貼上「記錄這場會議」和會議連結。也可以[手動安裝](#安裝)。
+首次安裝需要網路。Agent 會先檢查既有安裝，必要時提示你授權或重開對話。[查看引導流程](docs/guides/agent-setup.md) · [手動安裝](#安裝)
 
 ## 同一場會議，交給不同的 Agent 接手
 
@@ -38,6 +38,14 @@
 - **本機保存。** 錄音與逐字稿存放在自己的電腦上。開啟即時翻譯時，文字會送到 Google Translate。產生 AI 摘要時，會議文字會送給你選擇的 Agent。
 - **回查原始發言。** 點選決議的來源連結，跳回對應的逐字稿。有錄音時，還能回放當時的對話。
 - **自由更換 AI。** 換了 AI 供應商，過去的會議紀錄仍可在本機查看，無須搬移資料。
+
+**試試跨 Agent 接手。** 在同一台電腦上，讓兩個 Agent 使用相同的會議資料目錄。把下方的「會議 ID」換成第一步取得的值，避免誤用最近一場會議。
+
+1. **Claude Code** —「請列出今天的會議，讓我選出客戶會議，告訴我它的 ID。」
+2. **Codex** —「讀取會議 ID 的逐字稿，對照這個專案，列出未實作的需求並附發言時間。先不要改程式。」
+3. **Antigravity** —「讀取同一個會議 ID 的逐字稿，整理負責人和期限，沒提到的欄位留空。」
+
+每個 Agent 都需要逐字稿的讀取權限。聊天上下文不會自動同步。
 
 <p align="center"><img src="docs/images/meeting-hero-zh.png" width="900" alt="左右對比的示意圖。左側：專注的女生戴著耳機，在筆記本上寫字，旁邊是視訊會議畫面，桌上堆著便利貼與文件，標語為「專心開會」。右側：橘色章魚吉祥物戴著耳機，旁有麥克風、顯示視訊會議的手機、筆電與附清單的文件，上方浮現發光的音波與紀錄面板，標語為「記錄交給 AI」。"><br>
 <sub>示意圖，非實際截圖。</sub></p>
@@ -181,7 +189,31 @@ npm run setup -- --target codex
 | 音訊證據 | 檔案非空或看到波形，並不能證明雙方都聽得到。請自行檢查已儲存的檔案。 |
 | 即時驗證 | 雙端真實通話驗收仍待完成（見[驗證狀態](#驗證狀態)）。 |
 
+## 與 Claude Meetings 比較
+
+Claude Code 是可操作本工具的 Agent。Claude Meetings 是 Anthropic 另行提供的會議服務。
+
+| 需求 | Open Meeting Agent | Claude Meetings |
+| --- | --- | --- |
+| 會議來源 | Windows 上的 Google Meet、Teams、實體錄音 | 官方指南介紹 Google Meet |
+| 回查內容 | 本機逐字稿，有音訊時可回放 | 保存逐字稿、摘要與畫面描述，不保存音訊 |
+| 後續工作 | 不同本機 Agent 可依會議 ID 取用同一份紀錄 | 在 Claude 查詢有權限的會議，會中可建立白板和簡報 |
+
+依據 [Anthropic 官方指南](https://support.claude.com/en/articles/18325154-use-claude-meetings)。Claude Meetings 仍在測試階段，提供範圍可能改變。
+
 ## 常見問題
+
+**重開對話後，如何接著試用？**
+
+貼上「請載入 openmeeting，執行 doctor，帶我設定第一場會議，等我確認後再加入或錄音。」如果找不到整合，Codex 請開新對話，Claude Code 請重新載入外掛，[Antigravity](docs/guides/antigravity.md) 請開啟安裝 Skill 的工作區。
+
+**安裝卡住或沒有聲音怎麼辦？**
+
+請 Agent 在原始碼目錄執行 `node bin/openmeeting.js doctor`，回報第一個失敗項目。若先前略過音訊下載，可執行 `node bin/openmeeting.js setup-audio`。即使檢查通過，首次錄製仍要確認輸入裝置和實際逐字稿。[安裝與修復](docs/guides/installation.md)
+
+**另一個 Agent 找不到會議？**
+
+確認它能存取同一台電腦與相同資料目錄。請兩邊都執行 `openmeeting list`，比對會議 ID。雲端環境不會自動取得本機檔案。
 
 **需要 API 金鑰嗎？**
 不需要另外的摘要 API 金鑰。摘要透過你已登入的 Codex CLI 或 Claude Code CLI 執行，因此仍受 Agent 使用上限約束。
