@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Claude Code 錄製 Google Meet | Open Meeting Agent</title>
+<meta name="description" content="Claude Code 本身無法錄製 Google Meet。Open Meeting Agent 的 Claude Code 外掛會加入會議、把逐字稿保存在你的 Windows 電腦，再由 Claude 整理筆記。包含安裝、指令、資料去向與限制。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/">
+<link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/">
+<link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/">
+<link rel="icon" href="../../../assets/duck-meeting-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Meeting Agent">
+<meta property="og:title" content="用 Claude Code 錄製 Google Meet | Open Meeting Agent">
+<meta property="og:description" content="Claude Code 本身無法錄製 Google Meet。這篇說明 Claude Code 外掛如何在你的電腦上錄下通話，並由 Claude 整理筆記。">
+<meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/">
+<meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 Claude Code 錄製 Google Meet">
+<meta name="twitter:description" content="Claude Code 本身無法錄製 Google Meet。Open Meeting Agent 在本機錄製，再由 Claude 整理筆記。">
+<meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "用 Claude Code 錄製 Google Meet",
+  "description": "Claude Code 本身無法錄製 Google Meet。Open Meeting Agent 的 Claude Code 外掛會加入會議、把逐字稿保存在你的 Windows 電腦，再由 Claude 整理筆記。包含安裝、指令、資料去向與限制。",
+  "url": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/",
+  "inLanguage": "zh-TW",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "name": "Arthur Wang",
+    "url": "https://github.com/jaylooloomi"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Open Meeting Agent",
+    "url": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"
+  },
+  "mainEntityOfPage": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"},
+    {"@type": "ListItem", "position": 2, "name": "用 Claude Code 錄製 Google Meet", "item": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../../assets/duck-meeting-icon.svg" alt="" width="32" height="32">Open Meeting Agent</a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="../../#install">安裝</a>
+      <a href="../../#privacy">隱私</a>
+      <a href="../../faq/">常見問題</a>
+      <a href="../../../guides/record-google-meet-with-claude-code/" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="麵包屑"><a href="../../">首頁</a> / 用 Claude Code 錄製 Google Meet</nav>
+    <header class="page-title">
+      <h1>用 Claude Code 錄製 Google Meet</h1>
+      <p class="lead page-lead">Claude Code 本身無法錄製 Google Meet 通話。錄製由 Open Meeting Agent 負責：它的 Claude Code 外掛會在你的 Windows 電腦上，用專用的 Chrome 視窗加入會議，並把字幕與音訊存成本機檔案。Claude Code 負責啟動這項工作，會議結束後讀取逐字稿，再寫出會議筆記。</p>
+    </header>
+
+    <section class="block" aria-labelledby="needs-title">
+      <h2 id="needs-title">需求</h2>
+      <ul>
+        <li>Windows 10 或 11（x64），以及 Google Chrome。</li>
+        <li>已安裝 <code>claude</code> CLI，並且在 PATH 中可以找到。Claude Code 整合需要它。</li>
+        <li>給錄音機器人使用的 Google 帳號。Claude Code 技能指南建議另外申請一個免費帳號，不要使用你的主要帳號。</li>
+        <li>首次安裝需要網路。語音辨識所需的檔案會在安裝時下載，之後即可離線辨識。</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="install-title">
+      <h2 id="install-title">安裝 Claude Code 外掛</h2>
+      <p>兩種方式擇一即可。</p>
+      <h3>方式 A：Windows 安裝程式</h3>
+      <ol>
+        <li>開啟<a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">最新的 GitHub Release</a>，下載 Windows 安裝程式。</li>
+        <li>安裝時選擇 Claude Code 外掛。</li>
+        <li>在 Claude Code 中執行 <code>/reload-plugins</code>，或重新啟動 Claude Code。</li>
+      </ol>
+      <h3>方式 B：從原始碼安裝</h3>
+      <pre><code>git clone https://github.com/jaylooloomi/open-meeting-agent.git
+cd open-meeting-agent
+npm install
+npm run setup -- --target claude</code></pre>
+      <p>這個指令會準備本機音訊環境並啟用 Claude Code 外掛。安裝前它會先確認 <code>claude</code> 是否存在。若只想安裝外掛，可以執行 <code>npm run install-plugin</code>。完成後，在專案資料夾執行下面的指令檢查環境：</p>
+      <pre><code>node bin/openmeeting.js doctor</code></pre>
+      <p><code>doctor</code> 會檢查 Chrome、Chrome 設定檔、登入狀態、Node 版本與語音辨識環境。</p>
+    </section>
+
+    <section class="block" aria-labelledby="steps-title">
+      <h2 id="steps-title">錄製會議的步驟</h2>
+      <ol>
+        <li>
+          <p><strong>重新載入外掛後，開一個新的 Claude Code 對話。</strong> 貼上 Google Meet 連結，可以直接用一句話，也可以用外掛指令：</p>
+          <pre><code>幫我記錄這場會議 https://meet.google.com/abc-defg-hij
+/openmeeting:meet https://meet.google.com/abc-defg-hij</code></pre>
+          <p>連結中 <code>?</code> 後面的內容（例如 <code>?authuser=0</code>）請刪掉。在 Windows 上，<code>&amp;</code> 與 <code>%</code> 可能會把指令截斷。</p>
+        </li>
+        <li>
+          <p><strong>記下會議 ID。</strong> 加入後的輸出會包含 <code>MEETING_ID</code>、會議資料夾，以及 <code>LIVE_URL</code>，例如 <code>http://127.0.0.1:8791/?id=&lt;ID&gt;</code>。打開這個網址可以看即時逐字稿。之後 Claude 應使用確切的 ID，不要用 <code>latest</code>。</p>
+        </li>
+        <li>
+          <p><strong>讓機器人入場。</strong> 機器人會以關閉的麥克風與鏡頭加入。如果 Google 要求登入，請在專用視窗中自己完成，並保持視窗開啟。如果 Meet 把機器人顯示為加入要求，不要按預設的「拒絕」，請點該要求旁邊的 <strong>⋮</strong> 選單，再選擇<strong>允許</strong>。</p>
+        </li>
+        <li>
+          <p><strong>告知與會者</strong>這場會議會以逐字稿的方式被記錄。請見下方的同意提醒。</p>
+        </li>
+        <li>
+          <p><strong>用你自己的帳號發言。</strong> 機器人不會說話。若你希望自己的聲音進入錄音，入場後請在你自己的 Chrome 視窗中於 Meet 開啟麥克風。</p>
+        </li>
+        <li>
+          <p><strong>結束會議。</strong> 請 Claude Code 離開會議，或用確切的 ID 執行下方的指令。會議結束、或機器人獨自留在會議中超過設定時間，也會自動收尾（見限制段落）。</p>
+        </li>
+      </ol>
+      <p>在專案資料夾執行的指令如下，<code>&lt;MEETING_ID&gt;</code> 請換成你記下的 ID：</p>
+      <pre><code>node bin/openmeeting.js join "https://meet.google.com/abc-defg-hij" --lang en-US
+node bin/openmeeting.js status &lt;MEETING_ID&gt;
+node bin/openmeeting.js transcript &lt;MEETING_ID&gt;
+node bin/openmeeting.js wait &lt;MEETING_ID&gt; --timeout-min 110
+node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
+      <p>要同時記錄多場 Google Meet，可以在「新增記錄」中一行貼一個連結，或在 <code>join</code> 後面放多個連結。最多可同時記錄三場 Google Meet，每場都有各自的錄音與逐字稿。已有會議在進行時，要再加開一場，可用 <code>join &lt;新連結&gt; --parallel</code>。</p>
+    </section>
+
+    <section class="block" aria-labelledby="claude-title">
+      <h2 id="claude-title">Claude Code 與 Codex 的差異</h2>
+      <p class="intro">兩者底層使用同一套本機 CLI 與錄製流程。差別在於 Agent 如何等待會議結束，以及會後寫出什麼內容。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">Claude Code 外掛</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>叫用方式</td><td>使用 <code>/openmeeting:meet</code> 外掛指令，或直接用一句話附上連結。Codex 則是使用 <code>openmeeting</code> 技能。</td></tr>
+            <tr><td>等待會議結束</td><td>Claude 會把 <code>wait</code> 作為背景工作啟動，工作結束時會被喚醒。它不會反覆輪詢狀態。</td></tr>
+            <tr><td>對話已關閉時</td><td>專案沒有承諾，在啟動等待的那個 Claude Code 對話結束後仍會被喚醒。請開啟新的 Claude Code 對話，提供會議 ID，並要求它整理該場會議。</td></tr>
+            <tr><td>寫出的筆記</td><td>外掛會請 Claude 在 <code>summary.md</code> 中寫出會議重點、決議事項、負責人與期限明確的待辦，以及待確認問題。外掛的指示沒有要求附上來源連結，也沒有要求產生郵件草稿。</td></tr>
+            <tr><td>自動摘要</td><td>工作台可在會議後，改由已登入的 Claude Code CLI 執行摘要。這條路徑會回傳結構化結果，決議與待辦會連回逐字稿來源，並產生本機郵件草稿。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="summary-title">
+      <h2 id="summary-title">會後：摘要與待辦</h2>
+      <ol>
+        <li><strong>先讀逐字稿。</strong> 打開會議資料夾中的 <code>transcript.md</code>，或執行 <code>transcript &lt;MEETING_ID&gt;</code>。字幕可能把人名與數字辨識錯。</li>
+        <li><strong>確認確實有聲音。</strong> 看 <code>status</code> 裡的 <code>stats.audioPeak</code>。檔案大小或字幕段數增加，並不代表有人被錄到。要確認自己的聲音時，請說一句測試句，然後在語音辨識安裝好後執行 <code>transcribe &lt;MEETING_ID&gt;</code>。</li>
+        <li><strong>請 Claude 整理摘要。</strong> 在 Claude Code 中提供你記下的會議 ID，請它整理該場會議。Claude 會根據逐字稿寫出 <code>summary.md</code>，缺少的人名或期限會標示為「未指定」。</li>
+        <li><strong>或由工作台執行。</strong> 在工作台設定中選擇已登入的 <strong>Claude Code CLI</strong>，並開啟<strong>散會後自動整理</strong>。按<strong>立即整理</strong>則可隨時執行同樣的流程。每項決議與待辦都會連回逐字稿中的原句，方便你核對原意。</li>
+        <li><strong>檢視郵件草稿。</strong> 草稿保存在本機，不會自動寄出。若要寄出，需另外請有郵件工具權限的 Agent 執行。</li>
+      </ol>
+    </section>
+
+    <section class="block" id="data" aria-labelledby="data-title">
+      <h2 id="data-title">資料存在哪裡，哪些內容會離開電腦</h2>
+      <p class="intro">每場會議的檔案都放在同一個資料夾。下表列出哪些東西會離開這台電腦，以及在什麼時候離開。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">存放位置或去向</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>安裝版的資料資料夾</td><td><code>%LOCALAPPDATA%\DuckMeeting\data</code>。每場會議位於 <code>meetings\&lt;MEETING_ID&gt;\</code>。</td></tr>
+            <tr><td>從原始碼執行的資料資料夾</td><td>專案中的 <code>.local</code> 資料夾，Git 不會追蹤。設定 <code>OPENMEETING_HOME</code> 可以改位置。</td></tr>
+            <tr><td>會議檔案</td><td><code>transcript.md</code>、<code>transcript.jsonl</code>、<code>summary.md</code>、<code>status.json</code>、<code>audio.wav</code>、<code>audio-microphone.wav</code> 與 <code>audio-system.wav</code>。</td></tr>
+            <tr><td>機器人的 Chrome 設定檔</td><td>位於同一個資料資料夾中的 <code>chrome-profile</code>。裡面保存機器人在這台電腦上的 Google 登入狀態。請保持私密，不要複製給他人。</td></tr>
+            <tr><td>通話本身</td><td>如同一般通話，在 Google Meet 上進行。</td></tr>
+            <tr><td>即時翻譯</td><td>只有你開啟時才會使用。文字會送到 Google 翻譯。</td></tr>
+            <tr><td>摘要</td><td>會議文字會交給你已登入的 Claude Code CLI，並在你自己的 Claude 帳號下處理。</td></tr>
+            <tr><td>郵件</td><td>草稿保存在本機。除非你明確要求有郵件工具的 Agent 執行，否則不會寄出。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="limits-title">
+      <h2 id="limits-title">限制</h2>
+      <ul>
+        <li>已發布的安裝程式只支援 x64 架構的 Windows 10 與 11。其他平台尚未驗證。</li>
+        <li>最多可同時錄製三場 Google Meet。每場都需要自己的視窗。</li>
+        <li>Google 登入、選擇帳號與主持人放行仍需要你或主持人完成，機器人無法略過。</li>
+        <li>字幕與語音辨識可能出錯。人名、數字與期限請對照錄音確認。</li>
+        <li>機器人會自行離開：若尚未看到其他人加入，會等待 15 分鐘；其他人離開後會等 60 秒。若有人回來，計時會重新開始。</li>
+        <li>v0.3.19 的雙端真實 Google Meet 通話驗收（雙向真實音訊）仍在待辦中。版本說明已明確註記這一點。</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="languages-title">
+      <h2 id="languages-title">會議語言</h2>
+      <p>會議語言預設為中文，也可以選擇英文、德文、日文或韓文。可以在工作台設定預設語言，也可以用 <code>--lang</code> 只覆蓋某一場，例如 <code>--lang en-US</code>。每場會議會沿用開始時的語言，之後改預設值只影響新會議。機器人會讀回它設定的字幕語言；若顯示「未驗證」，代表沒有確認到變更成功。</p>
+    </section>
+
+    <section class="block" aria-labelledby="consent-title">
+      <h2 id="consent-title">錄音前：取得同意</h2>
+      <p>請告知每一位與會者，這場會議會以逐字稿的方式被記錄；遲到加入的人也要告知。專案的指南要求你在錄音前通知與會者。錄音與同意的規定，依國家、任職單位與會議型態而異，請自行確認。本頁不構成法律意見。</p>
+    </section>
+
+    <section class="block" aria-labelledby="trouble-title">
+      <h2 id="trouble-title">常見問題排解</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">看到的訊息</th><th scope="col">請確認</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>找不到外掛指令</td><td>執行 <code>/reload-plugins</code>，或重新啟動 Claude Code。確認 <code>claude</code> 在 PATH 中。</td></tr>
+            <tr><td><code>ERROR=not_a_meet_url</code></td><td>請貼上 <code>meet.google.com</code> 連結，或 <code>abc-defg-hij</code> 這類會議代碼。</td></tr>
+            <tr><td><code>ERROR=already_recording</code></td><td>已有另一場會議在記錄中。請查看 <code>ACTIVE_MEETING_ID</code>，要換場時請先結束原來那場。</td></tr>
+            <tr><td><code>signin_required</code></td><td>請在專用視窗中完成登入，並保持視窗開啟。預設等待十分鐘。關閉視窗或逾時都會結束這次嘗試。</td></tr>
+            <tr><td><code>denied</code> 或 <code>lobby_timeout</code></td><td>主持人沒有在時限內放行機器人。請主持人檢查加入要求後再試一次。</td></tr>
+            <tr><td><code>chrome_launch_failed</code></td><td>機器人的設定檔正在被使用。請關閉機器人的登入視窗，不要為了它關掉所有 Chrome。</td></tr>
+            <tr><td><code>crashed</code>，且沒有 <code>MEETING_ID</code></td><td>請查看會議資料夾中的 <code>worker.out</code> 與 <code>bot.log</code>。</td></tr>
+            <tr><td>逐字稿是空的（結束代碼 2）</td><td>確認是否有開啟字幕、字幕語言是否與實際說話的語言相符，以及是否真的有人發言。也請檢查 <code>audio.wav</code>。</td></tr>
+            <tr><td><code>audioPeak</code> 為 0</td><td>錄音端沒有收到任何聲音。請確認發言者已解除靜音並已入場，再檢查錄音檔。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="sources-title">
+      <h2 id="sources-title">驗證狀態與資料來源</h2>
+      <p>本指南依照 v0.3.19 的專案內容撰寫。Claude Code 的步驟來自外掛的技能範本，指令細節來自 CLI 參考。Google Meet 的真實通話驗收仍待完成，因此請把這些步驟當成已記錄的程式行為，而不是經過實機驗證的保證。</p>
+      <ul>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/README.zh-TW.md">繁體中文 README</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md">安裝指南</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/integrations/claude-code/skills/meet/SKILL.md.tmpl">Claude Code 技能範本</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/cli.md">CLI 參考</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/meeting-workflows.md">多場會議與會議助理</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/participant-audio.md">分軌收音與旁聽</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.19.md">v0.3.19 版本說明</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/notes/summary-cli.js">摘要 CLI 原始碼</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/cli/config.js">資料路徑設定</a></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="related-title">
+      <h2 id="related-title">延伸閱讀</h2>
+      <p>想用 Codex 錄製 Microsoft Teams，請看<a href="../record-microsoft-teams-with-codex/">用 Codex 錄製 Microsoft Teams</a>。資料、語言與授權的簡短說明，請見<a href="../../faq/">常見問題</a>。</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Open Meeting Agent 採用 Open Meeting Agent Community License 1.0（非 MIT）授權。作者：Arthur Wang。</span>
+    <nav aria-label="頁尾">
+      <a href="https://github.com/jaylooloomi/open-meeting-agent">GitHub</a> ·
+      <a href="https://github.com/jaylooloomi/open-meeting-agent/issues">問題回報</a> ·
+      <a href="../../">首頁</a> ·
+      <a href="../../../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

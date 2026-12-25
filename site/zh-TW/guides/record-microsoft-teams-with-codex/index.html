@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Codex 錄製 Microsoft Teams | Open Meeting Agent</title>
+<meta name="description" content="Codex 本身無法錄製 Microsoft Teams 通話。Open Meeting Agent 的 Codex 技能會在你的 Windows 電腦上加入 Teams、分軌收音並保存字幕，再由 Codex 整理筆記。包含安裝、步驟、限制與資料去向。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/">
+<link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/">
+<link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/">
+<link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/">
+<link rel="icon" href="../../../assets/duck-meeting-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Meeting Agent">
+<meta property="og:title" content="用 Codex 錄製 Microsoft Teams | Open Meeting Agent">
+<meta property="og:description" content="Codex 本身無法錄製 Microsoft Teams 通話。這篇說明 Codex 技能如何在你的電腦上錄下 Teams 會議，並由 Codex 整理筆記。">
+<meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/">
+<meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 Codex 錄製 Microsoft Teams">
+<meta name="twitter:description" content="Codex 本身無法錄製 Microsoft Teams。Open Meeting Agent 在本機分軌錄製，再由 Codex 整理筆記。">
+<meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "用 Codex 錄製 Microsoft Teams",
+  "description": "Codex 本身無法錄製 Microsoft Teams 通話。Open Meeting Agent 的 Codex 技能會在你的 Windows 電腦上加入 Teams、分軌收音並保存字幕，再由 Codex 整理筆記。包含安裝、步驟、限制與資料去向。",
+  "url": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/",
+  "inLanguage": "zh-TW",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "name": "Arthur Wang",
+    "url": "https://github.com/jaylooloomi"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Open Meeting Agent",
+    "url": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"
+  },
+  "mainEntityOfPage": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"},
+    {"@type": "ListItem", "position": 2, "name": "用 Codex 錄製 Microsoft Teams", "item": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../../assets/duck-meeting-icon.svg" alt="" width="32" height="32">Open Meeting Agent</a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="../../#install">安裝</a>
+      <a href="../../#privacy">隱私</a>
+      <a href="../../faq/">常見問題</a>
+      <a href="../../../guides/record-microsoft-teams-with-codex/" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="麵包屑"><a href="../../">首頁</a> / 用 Codex 錄製 Microsoft Teams</nav>
+    <header class="page-title">
+      <h1>用 Codex 錄製 Microsoft Teams</h1>
+      <p class="lead page-lead">Codex 本身無法錄製 Microsoft Teams 通話。錄製由 Open Meeting Agent 負責：它的 Codex 技能會用專用視窗加入 Teams 會議，分別保存兩路音訊，一路是這台電腦的麥克風，另一路是從 Teams 播放出來的聲音，有 Teams 字幕時也一併保存。Codex 之後讀取逐字稿，再寫出會議筆記。</p>
+    </header>
+
+    <section class="block" aria-labelledby="needs-title">
+      <h2 id="needs-title">需求</h2>
+      <ul>
+        <li>Windows 10 或 11（x64）、Google Chrome，以及可以在這台電腦上執行指令的本機 Codex。</li>
+        <li>若從原始碼安裝，需要 Node.js 22 以上。</li>
+        <li>你自己的 Microsoft Teams 帳號。專用視窗會以你的身分登入，不是以機器人身分。</li>
+        <li>可用的麥克風與喇叭或耳機。Teams 音訊預設取用 Windows 的預設裝置，除非你另外指定。</li>
+        <li>首次安裝需要網路。安裝程式會準備音訊環境與本機語音辨識模型，下載可能需要一些時間。</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="install-title">
+      <h2 id="install-title">安裝 Codex 技能</h2>
+      <h3>方式 A：Windows 安裝程式</h3>
+      <ol>
+        <li>開啟<a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">最新的 GitHub Release</a>，下載 Windows 安裝程式。</li>
+        <li>安裝時選擇 Codex 技能。</li>
+        <li>開啟新的 Codex 對話。若仍看不到 <code>openmeeting</code> 技能，請重新啟動 Codex。</li>
+      </ol>
+      <h3>方式 B：從原始碼安裝</h3>
+      <pre><code>git clone https://github.com/jaylooloomi/open-meeting-agent.git
+cd open-meeting-agent
+npm install
+npm run setup -- --target codex</code></pre>
+      <p>Codex 技能預設安裝到 <code>$CODEX_HOME/skills/openmeeting</code>；若未設定 <code>CODEX_HOME</code>，則安裝到使用者資料夾下的 <code>.codex/skills/openmeeting</code>。若你的 Codex 從其他資料夾讀取技能，可用 <code>--skills-dir</code> 指定該技能根目錄。同一份技能只安裝在一個位置。若安裝時略過了音訊準備，Teams 首次加入時會檢查並補裝，也可以自己執行 <code>node bin/openmeeting.js setup-audio</code>。完成後檢查環境：</p>
+      <pre><code>node bin/openmeeting.js doctor</code></pre>
+    </section>
+
+    <section class="block" aria-labelledby="steps-title">
+      <h2 id="steps-title">錄製 Teams 會議的步驟</h2>
+      <ol>
+        <li>
+          <p><strong>開啟新的 Codex 對話，貼上完整的 Teams 連結。</strong> 連結中的查詢參數，例如 <code>?p=</code>，請保留。也可以直接指定技能名稱：</p>
+          <pre><code>$openmeeting https://teams.live.com/meet/your-meeting-link</code></pre>
+          <p>Codex 會透過專案的 CLI 加入會議。不要加上 <code>--no-open</code>。這個參數會略過 Teams 字幕視窗，只剩下兩路音訊與離線的 Paraformer 備援辨識。</p>
+          <pre><code>node bin/openmeeting.js join 'https://teams.live.com/meet/your-meeting-link?p=your-parameters'</code></pre>
+        </li>
+        <li>
+          <p><strong>記下會議 ID 與即時頁面。</strong> 輸出會包含 <code>MEETING_ID</code>、<code>MEETING_DIR</code> 與 <code>LIVE_URL</code>。之後每一步，Codex 都應使用這個確切的 ID。</p>
+        </li>
+        <li>
+          <p><strong>以你自己的身分登入並加入。</strong> 專用的 Teams 視窗會使用獨立的 Chrome 設定檔開啟。請用你的 Teams 帳號登入、加入會議，並完成權限提示。這個視窗同樣以關閉的麥克風與鏡頭入場，可能需要主持人放行。它不會代替你發言。</p>
+        </li>
+        <li>
+          <p><strong>檢查狀態。</strong> 可以請 Codex 讀取該 ID 的狀態，或自己執行。要看的欄位不只一個：</p>
+          <pre><code>node bin/openmeeting.js status &lt;MEETING_ID&gt;</code></pre>
+          <ul>
+            <li><code>teamsBrowser.state</code>：顯示瀏覽器是需要登入、加入中、等待放行，還是已在會議中。</li>
+            <li><code>nativeCaptions</code>：顯示是否已收到 Teams 字幕。</li>
+            <li><code>captureDevices</code> 與 <code>audioHealth</code>：顯示使用的音訊裝置與訊號狀態。</li>
+          </ul>
+          <p>頂層的 <code>in_call</code> 只代表音訊程序已經啟動，並不能證明你已經加入 Teams。</p>
+        </li>
+        <li>
+          <p><strong>發言並核對聲音。</strong> 請在這台電腦上說一句測試句，再從第二台裝置說另一句，然後分別確認兩路音訊都有收到。一段時間沒有聲音不算錯誤；但你說話後仍然持續沒有訊號，就需要檢查。</p>
+        </li>
+        <li>
+          <p><strong>結束記錄。</strong> 請 Codex 離開會議，或執行下方的指令。若 Teams 視窗顯示通話已結束，它會自動收尾。單純關閉視窗並不等於 <code>leave</code>，如果錄製沒有結束，請用確切的 ID 執行 <code>leave</code>。</p>
+          <pre><code>node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
+        </li>
+        <li>
+          <p><strong>確認裝置。</strong> 當你聽過兩路錄音，確認各自都有你與對方的聲音後，請告訴 Codex 用 <code>audio-confirm &lt;MEETING_ID&gt;</code> 保存裝置設定。Codex 只會在你確認後才執行這個指令。它並不能判斷是誰在說話。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="devices-title">
+      <h2 id="devices-title">音訊裝置與兩路音軌</h2>
+      <p>Teams 錄製使用兩路音軌。這台電腦的麥克風會存進 <code>audio-microphone.wav</code>，標示為講者 A。從 Windows 輸出裝置播放出來的聲音（也就是 Teams 裡對方的聲音）會存進 <code>audio-system.wav</code>，從講者 B 開始標示。此外還會保存混合後的 <code>audio.wav</code>。Codex 不會猜測哪一路是哪個人。</p>
+      <pre><code>node bin/openmeeting.js audio-devices
+node bin/openmeeting.js join 'https://teams.live.com/meet/your-meeting-link?p=your-parameters' --input &lt;輸入裝置ID&gt; --output &lt;輸出裝置ID&gt;</code></pre>
+      <p>CLI 不會讀取 Teams 私有的裝置設定，所以 <code>teamsDeviceDetected</code> 會維持 <code>false</code>。若 Teams 使用的麥克風或喇叭與 Windows 不同，請在 Windows 中切換，或用 <code>audio-devices</code> 列出的 ID 搭配 <code>--input</code> 與 <code>--output</code>。保存的設定是以名稱、聲道與取樣率比對，不是比對會變動的 ID。若有多個裝置符合，CLI 不會猜測，會退回 Windows 預設裝置。</p>
+    </section>
+
+    <section class="block" aria-labelledby="codex-title">
+      <h2 id="codex-title">Codex 與 Claude Code 的差異</h2>
+      <p class="intro">底層都是同一套本機 CLI。差別在於 Teams 專屬的步驟，以及 Codex 如何完成會後筆記。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">Teams 的 Codex 技能</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>叫用方式</td><td>使用 <code>openmeeting</code> 技能，可以直接指名，也可以貼上 Teams 連結。Claude Code 則是使用 <code>/openmeeting:meet</code> 外掛指令。</td></tr>
+            <tr><td>音訊確認</td><td>Codex 會等你確認兩路音軌之後，才執行 <code>audio-confirm</code>。只看到峰值數字並不足夠。</td></tr>
+            <tr><td>筆記範本</td><td>分為四大部分：基本資訊、討論內容、行動方案，以及結尾與附錄。另外有「未確認事項與風險」一節。負責人或期限未明確提到時，一律寫「未指定」。</td></tr>
+            <tr><td>來源連結</td><td>每項決議與待辦都會附上 <code>transcript.jsonl</code> 中的原文與時間。若無法唯一對應到單一段落，就標示「未連結」或「時間未知」。</td></tr>
+            <tr><td>郵件草稿</td><td>Codex 會用 <code>mail-draft</code> 保存本機草稿。只有你明確要求，且有郵件工具權限時，才會寄出。</td></tr>
+            <tr><td>找出待整理的會議</td><td>在對話中輸入<strong>「會議紀錄整理」</strong>，Codex 會列出尚未整理的會議。沒有這個關鍵字時，它不會自行盤點歷史會議。</td></tr>
+            <tr><td>會後接手</td><td>若宿主支援背景追蹤，排程可在會議結束後把工作交回同一個對話。這種排程是定時檢查，不是即時觸發，而且電腦與 Codex 都必須在運作。若沒有背景追蹤，請回到同一個對話，說「整理這場會議」。</td></tr>
+            <tr><td>自動摘要</td><td>工作台可在會議後，改由已登入的 Codex CLI 執行摘要。執行方式是唯讀、不開啟 shell，也不保存對話。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="summary-title">
+      <h2 id="summary-title">會後：筆記、來源與郵件</h2>
+      <ol>
+        <li><strong>Codex 讀取來源。</strong> 它會讀取 <code>status</code>、完整的 <code>transcript.md</code> 以及音訊核對結果，然後在會議資料夾中寫出 <code>summary.md</code>。筆記內容依據逐字稿撰寫，不憑記憶補寫。</li>
+        <li><strong>閱讀「未確認事項」一節。</strong> 懸而未決的問題與風險會放在獨立的段落。沒有被提到的風險會寫成「未提及」，而不是寫成「沒有風險」。</li>
+        <li><strong>核對連結。</strong> 決議與待辦會指向引用的原文與時間。原文可能含有語音辨識錯誤，重要內容請對照錄音確認。</li>
+        <li><strong>檢視郵件草稿。</strong> 草稿保存在本機，除非你另外要求，否則不會寄出。</li>
+      </ol>
+      <p>語音辨識結果也取決於語言。中文會議可以用本機的中文 Paraformer 辨識器作為備援。其他語言則只有在這台電腦已安裝對應的 Whisper 模型時才能備援；否則逐字稿主要依賴 Teams 字幕與已保存的錄音。</p>
+    </section>
+
+    <section class="block" id="data" aria-labelledby="data-title">
+      <h2 id="data-title">資料存在哪裡，哪些內容會離開電腦</h2>
+      <p class="intro">每場會議的檔案都放在同一個資料夾。Teams 的登入資料則保存在獨立的設定檔資料夾中。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">存放位置或去向</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>安裝版的資料資料夾</td><td><code>%LOCALAPPDATA%\DuckMeeting\data</code>。每場會議位於 <code>meetings\&lt;MEETING_ID&gt;\</code>。</td></tr>
+            <tr><td>從原始碼執行的資料資料夾</td><td>專案中的 <code>.local</code> 資料夾，Git 不會追蹤。設定 <code>OPENMEETING_HOME</code> 可以改位置。</td></tr>
+            <tr><td>Teams 瀏覽器設定檔</td><td>位於資料資料夾中的 <code>chrome-profile\teams-notetaker</code>。它與你平常使用的 Chrome 設定檔分開，但保存著你在這台電腦上的 Teams 登入狀態。請保持私密。</td></tr>
+            <tr><td>會議檔案</td><td><code>transcript.md</code>、<code>transcript.jsonl</code>、<code>transcript-native.jsonl</code>、<code>transcript-paraformer.jsonl</code>、<code>summary.md</code>、<code>status.json</code>、<code>audio.wav</code>、<code>audio-microphone.wav</code> 與 <code>audio-system.wav</code>。</td></tr>
+            <tr><td>通話本身</td><td>如同一般通話，在 Microsoft Teams 上進行。</td></tr>
+            <tr><td>即時翻譯</td><td>只有你開啟時才會使用。文字會送到 Google 翻譯。</td></tr>
+            <tr><td>語音辨識</td><td>安裝模型後，會在本機對已保存的音訊進行辨識。唯一需要網路的步驟是模型下載。</td></tr>
+            <tr><td>筆記</td><td>逐字稿會由你已登入的 Codex 讀取，並在你自己的帳號下處理。方案的條款請向 OpenAI 確認。</td></tr>
+            <tr><td>郵件</td><td>草稿保存在本機。除非你要求有郵件工具的 Agent 執行，否則不會寄出。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="limits-title">
+      <h2 id="limits-title">限制</h2>
+      <ul>
+        <li>Teams 一次只能記錄一場通話。Google Meet 則最多可同時記錄三場。</li>
+        <li>Teams 錄音會擷取整個播放裝置。同一個輸出裝置上播放的音樂、通知或其他應用程式聲音，也可能被錄進去。錄音並未與 Teams 隔離，通話期間請關閉其他聲音。</li>
+        <li>Teams 字幕來自 Teams 本身的介面。Teams 介面改版時可能受影響；若字幕語言的設定無法讀回，會維持「未驗證」。</li>
+        <li>只有 Teams 提供講者名稱時才會顯示。未知的講者不會被猜測。</li>
+        <li>Whisper 的段落沒有講者標記。不要把字幕中的講者名稱套用到 Whisper 段落上。</li>
+        <li>Teams 以額外的與會者身分加入，可能需要主持人放行。它無法代替你發言。</li>
+        <li>專案中最近一次的真人 Teams 測試，確認了兩路音訊的錄製。原生字幕路徑仍待新的真人驗證，因此在你自己的通話中實際確認之前，請把字幕輸出視為未驗證。</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="consent-title">
+      <h2 id="consent-title">錄音前：取得同意</h2>
+      <p>請告知每一位與會者，這場通話會被錄製並轉為逐字稿；遲到加入的人也要告知。專案的指南要求你在錄音前通知與會者。Teams 與你的組織可能另有規範。錄音與同意的規定，依國家、任職單位與會議型態而異，請自行確認。本頁不構成法律意見。</p>
+    </section>
+
+    <section class="block" aria-labelledby="trouble-title">
+      <h2 id="trouble-title">常見問題排解</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">看到的訊息</th><th scope="col">請確認</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Codex 看不到技能</td><td>開啟新對話。若仍看不到，重新啟動 Codex。確認技能只安裝在一個位置。</td></tr>
+            <tr><td><code>invalid_arguments</code> 或 <code>not_a_meet_url</code></td><td>檢查連結並加上引號。選項缺少值會造成 <code>invalid_arguments</code>，錄製不會啟動。</td></tr>
+            <tr><td>Teams 狀態一直停在登入</td><td>請在專用的 Teams 視窗中完成登入，並保持視窗開啟。通話進行中不要關閉它。</td></tr>
+            <tr><td>等待放行</td><td>請主持人放行 Teams 視窗，然後再次查看 <code>teamsBrowser.state</code>。</td></tr>
+            <tr><td>某一路沒有訊號</td><td>先說話，再執行 <code>audio-devices</code>。確認列出的裝置是否就是你實際使用的；只有不一致時，才用 <code>--input</code> 與 <code>--output</code> 重試。</td></tr>
+            <tr><td>逐字稿錯誤或是空的</td><td>查看 <code>nativeCaptions</code>，再聽已保存的音軌。本機模型已安裝時，可用 <code>transcribe &lt;MEETING_ID&gt;</code> 做第二次核對。</td></tr>
+            <tr><td><code>already_recording</code></td><td>Teams 一次只能記錄一場。請查看 <code>ACTIVE_MEETING_ID</code>，並先結束那場通話。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="sources-title">
+      <h2 id="sources-title">驗證狀態與資料來源</h2>
+      <p>本指南依照 v0.3.19 的專案內容撰寫。Teams 與 Codex 的步驟來自技能指示、Teams 架構說明與音訊指南。Teams 的驗證尚未全部完成，因此請把這些步驟當成已記錄的行為，並在你自己的通話中確認輸出。</p>
+      <ul>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/README.zh-TW.md">繁體中文 README</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md">安裝指南</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/integrations/skill/openmeeting/SKILL.md">Codex 技能（SKILL.md）</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/cli.md">CLI 參考</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/architecture/teams-native-captions.md">Teams 原生字幕架構說明</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/qa/validation/teams-audio-validation.md">Teams 音訊驗證紀錄</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/participant-audio.md">分軌收音與旁聽</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/meeting-languages.md">會議語言</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.19.md">v0.3.19 版本說明</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/cli/config.js">資料路徑設定</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/notes/summary-cli.js">摘要 CLI 原始碼</a></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="related-title">
+      <h2 id="related-title">延伸閱讀</h2>
+      <p>想用 Claude Code 錄製 Google Meet，請看<a href="../record-google-meet-with-claude-code/">用 Claude Code 錄製 Google Meet</a>。資料、語言與授權的簡短說明，請見<a href="../../faq/">常見問題</a>。</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Open Meeting Agent 採用 Open Meeting Agent Community License 1.0（非 MIT）授權。作者：Arthur Wang。</span>
+    <nav aria-label="頁尾">
+      <a href="https://github.com/jaylooloomi/open-meeting-agent">GitHub</a> ·
+      <a href="https://github.com/jaylooloomi/open-meeting-agent/issues">問題回報</a> ·
+      <a href="../../">首頁</a> ·
+      <a href="../../../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

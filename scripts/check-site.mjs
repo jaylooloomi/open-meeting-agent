@@ -181,6 +181,31 @@ for (const file of htmlFiles) {
     }
   }
 
+  // Guides: TechArticle and BreadcrumbList must match the visible heading and breadcrumb.
+  if (/(^|\/)guides\/[^/]+\/index\.html$/.test(file)) {
+    const article = byType('TechArticle');
+    const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
+    if (!article) fail(where, 'TechArticle JSON-LD is missing');
+    else {
+      if (h1 && article.headline !== text(h1)) fail(where, 'TechArticle headline differs from the visible h1');
+      const lang = (html.match(/<html[^>]*\blang="([^"]+)"/i) || [])[1];
+      if (article.inLanguage !== lang) fail(where, `TechArticle inLanguage ${article.inLanguage} does not match <html lang="${lang}">`);
+    }
+    const crumbs = byType('BreadcrumbList');
+    const visibleCrumb = (html.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/i) || [])[1];
+    if (!crumbs) fail(where, 'BreadcrumbList JSON-LD is missing');
+    else if (visibleCrumb) {
+      const visible = text(visibleCrumb).split(' / ');
+      const names = crumbs.itemListElement.map(item => item.name);
+      if (visible.length !== names.length || visible.some((part, i) => part !== names[i])) {
+        fail(where, `breadcrumb text "${visible.join(' / ')}" differs from BreadcrumbList "${names.join(' / ')}"`);
+      }
+      for (const item of crumbs.itemListElement) {
+        if (!exists(fileForUrl(item.item))) fail(where, `breadcrumb target missing: ${item.item}`);
+      }
+    }
+  }
+
   // Images, links and fragments.
   for (const img of tagsOf(html, 'img')) {
     if (img.alt === undefined) fail(where, `<img src="${img.src}"> has no alt attribute`);

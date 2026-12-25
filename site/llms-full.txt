@@ -35,6 +35,25 @@
 - Offering a paid external service, reselling the software, or bundling it in a commercial product requires notifying the author first. The license imposes no fee.
 - Previously published releases through v0.3.17 and copies received under MIT keep their MIT permissions.
 
+## Guide: Record Google Meet with Claude Code
+
+- Answer: Claude Code cannot record a Google Meet call by itself. The Claude Code plugin joins the call in a dedicated Chrome window on Windows, saves captions and audio locally, and Claude Code starts the job, reads the transcript and writes the notes.
+- Requirements: Windows 10/11 x64, Google Chrome, and the claude CLI on PATH. Install by the Windows installer (Claude Code plugin) or by `npm run setup -- --target claude` from a source checkout.
+- Use: paste `Record this meeting <Google Meet link>` or run `/openmeeting:meet <link>`, note the MEETING_ID and LIVE_URL, admit the bot if the host must, tell attendees the meeting is recorded, and ask Claude to leave the meeting when it ends.
+- Claude Code specifics: the wait runs as a background task; the repository does not promise a wake-up after the starting session has ended. The plugin's own summary template has no source links or email draft; the workspace's automatic summary with the Claude Code CLI returns linked decisions and actions plus a local email draft.
+- Data: installer data folder %LOCALAPPDATA%\DuckMeeting\data, meetings under meetings\<MEETING_ID>\. Live translation sends text to Google Translate when on. Summaries send meeting text to the signed-in Claude Code CLI. Email drafts stay local.
+- Limits: Windows x64 installer only; up to three Google Meet recordings at once; sign-in and host admission cannot be bypassed; captions can err; live two-endpoint Meet acceptance is pending in v0.3.19.
+
+## Guide: Record Microsoft Teams with Codex
+
+- Answer: Codex cannot record a Microsoft Teams call by itself. The Codex skill joins the Teams call in a dedicated window, saves two audio tracks (this PC's microphone as speaker A, Teams playback as speaker B from there) and Teams captions when available, and Codex reads the saved transcript and writes the notes.
+- Requirements: Windows 10/11 x64, Google Chrome, a local Codex that can run commands, Node.js 22+ for source installs, and the user's own Teams account.
+- Use: start a new Codex chat and send `$openmeeting <full Teams link>` or the link with "record this meeting". Do not use --no-open. Check teamsBrowser.state, nativeCaptions, captureDevices and audioHealth with status. Leave with the exact ID. Codex runs audio-confirm only after the user confirms both tracks.
+- Codex specifics: four-section notes template with an unconfirmed-matters section; decisions and actions link to exact transcript lines and times or say "not linked"; email draft saved locally with mail-draft and sent only on explicit request with a mailbox tool; say "會議紀錄整理" to list unsummarized meetings; scheduled takeover depends on host support and runs on a timer.
+- Teams specifics: one call at a time; the recording captures the whole playback device, so other app sound can be included; Teams device settings are not read (teamsDeviceDetected=false), so use --input and --output when needed; speaker names only when Teams provides them; Whisper segments have no speaker labels. The latest real-person check confirmed two-track capture; native-caption real-person validation is still pending.
+- Data: installer data folder %LOCALAPPDATA%\DuckMeeting\data; Teams sign-in in chrome-profile\teams-notetaker inside that folder. Notes are processed by the signed-in Codex.
+- Limits: Windows x64 installer only; consent and recording rules depend on place and meeting; this is not legal advice.
+
 ## Links
 
 - Website (English): https://jaylooloomi.github.io/open-meeting-agent/
