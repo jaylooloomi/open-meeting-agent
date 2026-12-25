@@ -1,6 +1,6 @@
 # Open Meeting Agent
 
-> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.19 (Windows 10/11 x64).
+> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.19 (Windows 10/11 x64). The project was formerly named Duck Meeting (old repository name i-want-to-duck-meeting, now redirecting to jaylooloomi/open-meeting-agent); it is the same project.
 
 ## What it does
 
@@ -31,6 +31,7 @@
 
 ## Licensing
 
+- Current license: Open Meeting Agent Community License 1.0 (LICENSE in the repository). It is not MIT, and no OSI approval is claimed.
 - Personal use and use within one's own organization need no notice.
 - Offering a paid external service, reselling the software, or bundling it in a commercial product requires notifying the author first. The license imposes no fee.
 - Previously published releases through v0.3.17 and copies received under MIT keep their MIT permissions.
