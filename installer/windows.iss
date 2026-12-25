@@ -33,9 +33,11 @@ InfoAfterFile=first-use.txt
 SetupLogging=yes
 
 [Tasks]
-Name: "codex"; Description: "Install Codex skill"; Flags: checkedonce
+; Checked on a first install. Upgrades reuse the previous choice, so do not add checkedonce:
+; it clears the box on every upgrade and leaves the installed skill outdated.
+Name: "codex"; Description: "Install Codex skill"
 Name: "claude"; Description: "Install Claude Code plugin (requires Claude CLI)"; Flags: unchecked
-Name: "desktopicon"; Description: "Create desktop shortcut"; Flags: checkedonce
+Name: "desktopicon"; Description: "Create desktop shortcut"
 
 [Files]
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
