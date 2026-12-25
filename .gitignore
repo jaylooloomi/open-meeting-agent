@@ -31,3 +31,4 @@ summary-cli.json*
 # Local agent run state
 .agent-pipeline/
 .local/
+_site/

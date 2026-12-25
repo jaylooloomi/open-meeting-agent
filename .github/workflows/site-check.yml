@@ -1,0 +1,37 @@
+name: Site checks
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'scripts/build-site.mjs'
+      - 'scripts/check-site.mjs'
+      - 'scripts/render-social-images.mjs'
+      - 'docs/media/open-meeting-agent-intro-*.mp4'
+      - 'docs/images/duck-meeting-icon.svg'
+      - 'docs/images/open-meeting-agent-v0.3.19/workspace-*.png'
+      - 'package.json'
+      - '.github/workflows/site-check.yml'
+      - '.github/workflows/pages.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/build-site.mjs'
+      - 'scripts/check-site.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+      - name: Build the Pages output
+        run: node scripts/build-site.mjs
+      - name: Check metadata, JSON-LD, sitemap, robots, llms.txt and links
+        run: node scripts/check-site.mjs --external
+      - name: Validate HTML
+        run: npx --yes html-validate@8 "_site/**/*.html"

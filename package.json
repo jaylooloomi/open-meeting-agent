@@ -23,7 +23,10 @@
     "install-plugin": "node scripts/install-plugin.js",
     "build:windows": "node scripts/build-windows.js",
     "test:ui:recent": "node scripts/test-ui.js --recent",
-    "test:ui": "node scripts/test-ui.js"
+    "test:ui": "node scripts/test-ui.js",
+    "site:build": "node scripts/build-site.mjs",
+    "site:check": "node scripts/build-site.mjs && node scripts/check-site.mjs",
+    "site:social": "node scripts/render-social-images.mjs"
   },
   "dependencies": {
     "playwright-core": "^1.63.0"
