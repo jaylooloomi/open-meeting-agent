@@ -1,7 +1,7 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent duck mascot logo" width="36" height="36"></h1>
 
 <p align="center"><strong>One meeting workspace for your AI agents.</strong><br>
-Record once. Switch between Codex, Claude Code, and Antigravity. Keep your meeting history.</p>
+Capture decisions, tasks and email drafts from Google Meet, Teams or in-person meetings. Switch agents and keep the same transcript.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="License: Open Meeting Agent Community License 1.0"></a>
@@ -13,12 +13,22 @@ Record once. Switch between Codex, Claude Code, and Antigravity. Keep your meeti
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/">Website</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@5bdc9bc83eea8b8157819f7bfe539a8d06c3c719/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/">Website</a></p>
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Claude Code, Codex and Antigravity call one duck to take meeting notes and use the same local transcript."></a><br>
-  <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Click the animation to watch the 20-second video with sound (MP4)</a></sub>
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@5bdc9bc83eea8b8157819f7bfe539a8d06c3c719/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Claude Code, Codex and Antigravity call one duck to take meeting notes and use the same local transcript."></a><br>
+  <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@5bdc9bc83eea8b8157819f7bfe539a8d06c3c719/docs/media/open-meeting-agent-intro-en.mp4">Click the animation to watch the 20-second video with sound (MP4)</a></sub>
 </p>
+
+## Install with one prompt
+
+On Windows 10/11 x64, paste this into **Codex, Claude Code, or Antigravity** with local terminal access.
+
+```text
+Follow https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md to check or install Open Meeting Agent for my current agent, verify it and guide me through my first meeting, asking before joining or recording.
+```
+
+First-time setup requires internet access. Your agent checks for an existing installation and may ask for permissions or a new chat. [Guided setup](docs/guides/agent-setup.md) · [Manual install](#install)
 
 ## One recording, different agents
 
@@ -28,6 +38,14 @@ Ask Claude Code to record a customer call. The next day, ask Codex to check the 
 - **Local storage.** Recordings and transcripts stay on your computer. Live translation sends text to Google Translate, and AI summaries send meeting text to your chosen agent.
 - **Check the source.** Follow a linked decision back to the transcript. If audio is available, replay the original exchange.
 - **Keep your history.** Switch AI providers without migrating past meetings or losing access to your local files.
+
+**Try a handoff.** On the same PC, point each integration at the same meeting directory. Replace MEETING_ID with the exact ID from step 1 so a newer call cannot change which transcript you use.
+
+1. **Claude Code** — “List today’s meetings. Let me select the customer call and give me its ID.”
+2. **Codex** — “Read the transcript for MEETING_ID. Compare it with this project and list missing requirements with timestamps. Leave the code unchanged.”
+3. **Antigravity** — “Read the transcript for MEETING_ID. List owners and deadlines, leaving unspecified fields blank.”
+
+Each agent needs access to the transcript. Chat history does not sync automatically.
 
 <p align="center"><img src="docs/images/meeting-hero-en.png" width="900" alt="Split illustration comparing a meeting before and after. Left: a focused woman with headphones takes handwritten notes beside a video call on her laptop, with sticky notes and papers piled on the desk, captioned Focus on the meeting. Right: an orange octopus mascot wearing a headset, with a microphone, a phone showing a video call, a laptop, and documents with checklists, while glowing audio waveforms and a notes panel float above, captioned Let AI take notes."><br>
 <sub>Illustration, not a screenshot.</sub></p>
@@ -171,7 +189,31 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 | Audio evidence | A non-empty file or a waveform does not prove both sides were audible. Check the saved file yourself. |
 | Live verification | Two-endpoint live call acceptance is still pending (see [Verification status](#verification-status)). |
 
+## How does this compare with Claude Meetings?
+
+Claude Code can operate Open Meeting Agent. Claude Meetings is a separate service from Anthropic.
+
+| Workflow | Open Meeting Agent | Claude Meetings |
+| --- | --- | --- |
+| Capture | Google Meet, Teams and in-person recording on Windows | The official guide describes Google Meet |
+| Review | Local transcript and playback when audio is available | Transcript, summary and screen descriptions. Audio is not saved |
+| Collaboration | Local agents can retrieve the same transcript by meeting ID | Ask Claude about accessible meetings and create whiteboards or slides during calls |
+
+See [Anthropic’s official guide](https://support.claude.com/en/articles/18325154-use-claude-meetings). Claude Meetings is in beta and availability can change.
+
 ## FAQ
+
+**How do I resume after restarting?**
+
+Ask “Load openmeeting, run doctor and help me set up my first meeting. Ask before joining or recording.” If the integration is missing, start a new Codex chat, reload Claude Code plugins or open the [Antigravity workspace](docs/guides/antigravity.md) containing the skill.
+
+**Setup stalled or audio missing?**
+
+Ask the agent to run `node bin/openmeeting.js doctor` from the checkout and report the first failing check. If audio setup was deferred, run `node bin/openmeeting.js setup-audio`. Check the actual input and transcript during your first recording even if diagnostics pass. [Setup and repair](docs/guides/installation.md)
+
+**Another agent cannot find the meeting?**
+
+Check access to the same PC and meeting directory. Compare IDs from `openmeeting list` in each environment. A cloud session does not automatically see local files.
 
 **Do I need an API key?**
 No separate summary API key. Summaries run through the Codex CLI or Claude Code CLI you are already signed in to, so Agent usage limits apply.
