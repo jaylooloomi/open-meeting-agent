@@ -56,6 +56,7 @@
   "sameAs": ["https://github.com/jaylooloomi/open-meeting-agent"]
 }
 </script>
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,33 +70,33 @@
       <a href="faq/">FAQ</a>
       <a href="zh-TW/" lang="zh-TW">繁體中文</a>
     </nav>
+    <a class="github" href="https://github.com/jaylooloomi/open-meeting-agent" aria-label="Open Meeting Agent · GitHub" title="GitHub"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.54.74.54 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Record meetings. Let your Agent take notes.</h1>
-      <p class="lead">Paste a meeting link into Codex, Claude Code or Antigravity. Follow the conversation, then leave with decisions, action items and an email draft. Recordings and transcripts are saved on your computer.</p>
-      <div class="quick-start" id="install">
-        <div class="quick-heading">
-          <h2>Paste into Codex, Claude Code or Antigravity</h2>
-          <button hidden type="button" class="btn btn-primary" data-copy>Copy prompt</button>
-        </div>
-        <p id="prompt">Follow https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md to install or verify Open Meeting Agent for my current agent and guide me through my first meeting. Ask before joining or recording.</p>
+      <div class="pitch">
+        <div class="eyebrow"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg> Windows 10 / 11 · x64</div>
+        <h1 id="hero-title">Your meetings.<br><em>Your choice of AI.</em></h1>
+        <p class="lead">Record Google Meet, Teams and in-person conversations. Keep transcripts on your PC and turn them into decisions and tasks with your favorite AI agent.</p>
+        <div class="actions"><a href="#demo"><span aria-hidden="true">▶</span> Watch the 20s intro</a><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Windows download ↓</a></div>
+      </div>
+      <div class="start" id="install">
+        <div class="start-top"><img src="assets/duck-meeting-icon.svg" width="44" height="44" alt=""><h2>Start with one prompt</h2></div>
+        <p class="send">Paste into Codex, Claude Code or Antigravity.</p>
+        <p id="prompt">Follow the <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md">setup guide</a> to install or verify Open Meeting Agent. Guide me through my first meeting and ask before joining or recording.</p>
+        <button hidden data-copy type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy prompt</span></button>
         <span role="status"></span>
+        <noscript>Include the guide URL when copying.</noscript>
       </div>
-      <div class="cta">
-        <a class="btn btn-ghost" href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a>
-        <a class="btn btn-ghost" href="#demo">Watch the intro</a>
-      </div>
-      <p class="meta-line">Free · Windows 10/11 x64 · Current release v0.3.19</p>
     </section>
 
     <section class="block" id="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">See it in 20 seconds</h2>
+      <h2 id="demo-title">From conversation to notes</h2>
       <div class="video-frame">
-        <video controls preload="metadata" playsinline aria-describedby="demo-caption">
+        <video poster="assets/meeting-en.jpg" controls preload="metadata" playsinline aria-describedby="demo-caption">
           <source src="assets/media/open-meeting-agent-intro-en.mp4" type="video/mp4">
           Your browser cannot play this video. <a href="assets/media/open-meeting-agent-intro-en.mp4">Download the MP4</a>.
         </video>
@@ -104,8 +105,11 @@
     </section>
 
     <section class="block" id="use-cases" aria-labelledby="use-cases-title">
-      <h2 id="use-cases-title">What you can do with it</h2>
-      <p class="intro">Each row is a common situation, what to ask your Agent or do in the app, and what you get back.</p>
+      <h2 id="use-cases-title">Trace decisions back to the conversation</h2>
+      <figure class="shot">
+        <img src="assets/shots/workspace-en.png" alt="Open Meeting Agent workspace in English, showing a bilingual transcript and structured meeting notes side by side, with fictional meeting data." width="1800" height="1140" loading="lazy">
+        <figcaption>Workspace overview, v0.3.19, with fictional meeting data.</figcaption>
+      </figure>
       <div class="table-wrap">
         <table>
           <thead>
@@ -140,10 +144,7 @@
           </tbody>
         </table>
       </div>
-      <figure class="shot">
-        <img src="assets/shots/workspace-en.png" alt="Open Meeting Agent workspace in English, showing a bilingual transcript and structured meeting notes side by side, with fictional meeting data." width="1800" height="1140" loading="lazy">
-        <figcaption>Workspace overview, v0.3.19, with fictional meeting data.</figcaption>
-      </figure>
+
     </section>
 
     <section class="block" aria-labelledby="agents-title">
@@ -178,7 +179,7 @@
     </section>
 
     <section class="block" id="status" aria-labelledby="status-title">
-      <h2 id="status-title">What is verified, and what is not yet</h2>
+      <h2 id="status-title">Release checks and limitations</h2>
       <p class="intro">Stated plainly, from the v0.3.19 release notes.</p>
       <div class="status-grid">
         <article class="card">
@@ -227,6 +228,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/copy.js"></script>
+<script src="assets/quick-start.js"></script>
 </body>
 </html>
