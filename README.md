@@ -13,7 +13,7 @@ Record once. Switch between Codex, Claude Code, and Antigravity. Keep your meeti
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/">Website</a></p>
 
 <p align="center">
   <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Claude Code, Codex and Antigravity call one duck to take meeting notes and use the same local transcript."></a><br>

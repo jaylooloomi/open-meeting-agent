@@ -1,0 +1,47 @@
+# Open Meeting Agent
+
+> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.19 (Windows 10/11 x64).
+
+## What it does
+
+- Paste a meeting link into Codex, Claude Code or Antigravity, for example: Record this meeting <your Google Meet or Teams link>.
+- A dedicated Chrome window joins the call and captures captions or audio. Google Meet supports up to three meetings at once; Teams supports one call at a time.
+- A local workspace shows captions, translations, recordings and a transcript with speaker labels and timestamps.
+- After the meeting, the signed-in Agent reads the saved sources and writes a summary, decisions, tasks with owners and due dates, and an editable email draft. Missing information is marked as unspecified.
+- Each decision and task links back to its transcript source so the original wording can be checked.
+
+## Privacy and data boundaries
+
+- Recordings and transcripts are saved on the user's computer.
+- Live translation, when enabled, sends text to Google Translate.
+- Summaries send the meeting text to the Agent the user chose (Codex CLI or Claude Code CLI). No separate summary API key is required; Agent usage limits apply.
+- Email drafts stay local until the user explicitly asks an Agent with mailbox tools to act.
+
+## Requirements and limits
+
+- Windows 10 or 11 (x64), Google Chrome, and a local Codex, Claude Code or Antigravity installation. The Claude Code integration needs the claude CLI.
+- The published installer targets Windows x64 only. Source setup is documented for Windows PowerShell; other platforms are not verified.
+- Captions and local speech recognition can make mistakes. Login and host admission cannot be bypassed.
+- v0.3.19 verification: 630 offline unit tests and 36 related offline integration tests pass. Live two-endpoint Google Meet call acceptance is still pending.
+
+## Languages
+
+- Interface: Traditional Chinese, English, Japanese, Korean.
+- Meeting language options: Chinese (default), English, German, Japanese, Korean. Default translation: English.
+
+## Licensing
+
+- Personal use and use within one's own organization need no notice.
+- Offering a paid external service, reselling the software, or bundling it in a commercial product requires notifying the author first. The license imposes no fee.
+- Previously published releases through v0.3.17 and copies received under MIT keep their MIT permissions.
+
+## Links
+
+- Website (English): https://jaylooloomi.github.io/open-meeting-agent/
+- FAQ (English): https://jaylooloomi.github.io/open-meeting-agent/faq/
+- Website (繁體中文): https://jaylooloomi.github.io/open-meeting-agent/zh-TW/
+- FAQ (繁體中文): https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/
+- README: https://github.com/jaylooloomi/open-meeting-agent/blob/main/README.md
+- Installation guide: https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md
+- Architecture: https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/architecture/agent-architecture.md
+- Latest release: https://github.com/jaylooloomi/open-meeting-agent/releases/latest

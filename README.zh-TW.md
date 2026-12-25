@@ -13,7 +13,7 @@
   <a href="README.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=English&amp;color=22c55e&amp;style=flat" alt="Switch to English README"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看介紹影片</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看介紹影片</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/">網站</a></p>
 
 <p align="center">
   <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="Claude Code、Codex 和 Antigravity 呼叫同一隻鴨子記錄會議，共用本機逐字稿。"></a><br>

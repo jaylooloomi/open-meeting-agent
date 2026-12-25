@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常見問題：Google Meet、Teams、資料儲存與語言 | Open Meeting Agent</title>
+<meta name="description" content="關於如何用 Claude Code 或 Codex 錄製 Google Meet 與 Teams、會議資料存在哪裡、支援哪些語言、是否需要 API 金鑰、麥克風與授權的常見問題。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/">
+<link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/faq/">
+<link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/">
+<link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/faq/">
+<link rel="icon" href="../../assets/duck-meeting-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Meeting Agent">
+<meta property="og:title" content="常見問題：Google Meet、Teams、資料儲存與語言 | Open Meeting Agent">
+<meta property="og:description" content="關於用 Claude Code 或 Codex 錄製 Google Meet 與 Teams、資料儲存位置、支援語言與授權的常見問題。">
+<meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/">
+<meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="常見問題 | Open Meeting Agent">
+<meta name="twitter:description" content="Google Meet、Teams、資料儲存、語言與授權的常見問題。">
+<meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/",
+  "inLanguage": "zh-TW",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "如何用 Claude Code 錄製 Google Meet？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "從最新的 GitHub Release下載 Windows 安裝程式，選擇 Claude Code 外掛。重新載入外掛或重新啟動 Claude Code，然後開啟新對話，輸入 Record this meeting，後面接上你的 Google Meet 連結。Claude Code 整合需要本機已安裝 claude CLI。需要登入或等待主持人准許時請依指示完成，錄製期間請保持專用的 Chrome 視窗開啟。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "也支援 Codex 與 Antigravity 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支援。安裝程式可以加入 Codex 技能，需要開啟新的 Codex 對話後 openmeeting 技能才會生效。Antigravity 則是使用安裝在 .agents/skills 的可攜式 Skill 加上 CLI，在具備終端機存取權的本機對話中使用。請參考 Antigravity 指南。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Open Meeting Agent 是 Otter、Fireflies 或 tl;dv 的本機替代方案嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "它是一個本機工具。錄音與逐字稿保存在你的 Windows 電腦上，摘要則透過你已登入的 Codex CLI 或 Claude Code CLI 執行。本頁不比較其他服務的價格、功能或資料處理方式，做決定前請參閱它們各自的文件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支援 Microsoft Teams 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支援。Teams 會議會在專用視窗中加入。Teams 一次只能處理一場通話，Google Meet 則最多可同時錄製三場會議。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "會議資料存在哪裡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "錄音與逐字稿保存在你的電腦上。Windows 安裝版的資料通常位於 AppData\\Local\\DuckMeeting\\data 之下。若從原始碼目錄執行，會議與設定則保存在 .local 資料夾，Git 不會追蹤該資料夾。開啟即時翻譯時，文字會送到 Google 翻譯；產生摘要時，會議文字會送到你所選的 Agent。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支援哪些語言？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "介面提供繁體中文、英文、日文與韓文。會議本身可選擇中文（預設）、英文、德文、日文或韓文，預設翻譯為英文。字幕與語音辨識可能出錯，請對照錄音確認人名、數字與期限。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "需要 API 金鑰嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要另外的摘要 API 金鑰。摘要透過你已登入的 Codex CLI 或 Claude Code CLI 執行，因此仍受你的 Agent 使用額度限制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "加入會議時麥克風會開啟嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一般的 Google Meet 加入會預設靜音，獲准入場後你可以自行解除靜音。若只想聽不想發言，可以使用僅聆聽模式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支援 macOS 或 Linux 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "已發布的安裝程式只支援 x64 架構的 Windows 10 與 11。從原始碼執行的步驟以 Windows PowerShell 為準，其他平台尚未驗證。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "已經過真實通話測試了嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v0.3.19 版本有 630 項離線單元測試與 36 項相關離線整合測試通過。雙端真實 Google Meet 通話驗收（雙向真實音訊）仍在待辦中。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以商業使用嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "個人使用與組織內部使用不需通知。對外提供付費服務、轉售軟體或將其納入商業產品，須先通知作者。本授權不收費。閱讀授權細節。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Open Meeting Agent", "item": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"},
+    {"@type": "ListItem", "position": 2, "name": "常見問題", "item": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../assets/duck-meeting-icon.svg" alt="" width="32" height="32">Open Meeting Agent</a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="../#install">安裝</a>
+      <a href="../#privacy">隱私</a>
+      <a href="./">常見問題</a>
+      <a href="../../faq/" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="麵包屑"><a href="../">首頁</a> / 常見問題</nav>
+    <header class="page-title">
+      <h1>常見問題</h1>
+      <p class="lead page-lead">答案依據專案 README、使用指南與 v0.3.19 版本說明。尚未驗證的事項會直接標示。</p>
+    </header>
+
+    <section class="block" aria-label="問題列表">
+      <section class="faq-item" id="claude-code-google-meet">
+        <h3>如何用 Claude Code 錄製 Google Meet？</h3>
+        <div class="faq-answer"><p>從<a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">最新的 GitHub Release</a>下載 Windows 安裝程式，選擇 Claude Code 外掛。重新載入外掛或重新啟動 Claude Code，然後開啟新對話，輸入 <code>Record this meeting</code>，後面接上你的 Google Meet 連結。Claude Code 整合需要本機已安裝 <code>claude</code> CLI。需要登入或等待主持人准許時請依指示完成，錄製期間請保持專用的 Chrome 視窗開啟。</p></div>
+      </section>
+
+      <section class="faq-item" id="codex-antigravity">
+        <h3>也支援 Codex 與 Antigravity 嗎？</h3>
+        <div class="faq-answer"><p>支援。安裝程式可以加入 Codex 技能，需要開啟新的 Codex 對話後 <code>openmeeting</code> 技能才會生效。Antigravity 則是使用安裝在 <code>.agents/skills</code> 的可攜式 Skill 加上 CLI，在具備終端機存取權的本機對話中使用。請參考 <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/antigravity.md">Antigravity 指南</a>。</p></div>
+      </section>
+
+      <section class="faq-item" id="local-alternative">
+        <h3>Open Meeting Agent 是 Otter、Fireflies 或 tl;dv 的本機替代方案嗎？</h3>
+        <div class="faq-answer"><p>它是一個本機工具。錄音與逐字稿保存在你的 Windows 電腦上，摘要則透過你已登入的 Codex CLI 或 Claude Code CLI 執行。本頁不比較其他服務的價格、功能或資料處理方式，做決定前請參閱它們各自的文件。</p></div>
+      </section>
+
+      <section class="faq-item" id="teams">
+        <h3>支援 Microsoft Teams 嗎？</h3>
+        <div class="faq-answer"><p>支援。Teams 會議會在專用視窗中加入。Teams 一次只能處理一場通話，Google Meet 則最多可同時錄製三場會議。</p></div>
+      </section>
+
+      <section class="faq-item" id="data">
+        <h3>會議資料存在哪裡？</h3>
+        <div class="faq-answer"><p>錄音與逐字稿保存在你的電腦上。Windows 安裝版的資料通常位於 <code>AppData\Local\DuckMeeting\data</code> 之下。若從原始碼目錄執行，會議與設定則保存在 <code>.local</code> 資料夾，Git 不會追蹤該資料夾。開啟即時翻譯時，文字會送到 Google 翻譯；產生摘要時，會議文字會送到你所選的 Agent。</p></div>
+      </section>
+
+      <section class="faq-item" id="languages">
+        <h3>支援哪些語言？</h3>
+        <div class="faq-answer"><p>介面提供繁體中文、英文、日文與韓文。會議本身可選擇中文（預設）、英文、德文、日文或韓文，預設翻譯為英文。字幕與語音辨識可能出錯，請對照錄音確認人名、數字與期限。</p></div>
+      </section>
+
+      <section class="faq-item" id="api-key">
+        <h3>需要 API 金鑰嗎？</h3>
+        <div class="faq-answer"><p>不需要另外的摘要 API 金鑰。摘要透過你已登入的 Codex CLI 或 Claude Code CLI 執行，因此仍受你的 Agent 使用額度限制。</p></div>
+      </section>
+
+      <section class="faq-item" id="microphone">
+        <h3>加入會議時麥克風會開啟嗎？</h3>
+        <div class="faq-answer"><p>一般的 Google Meet 加入會預設靜音，獲准入場後你可以自行解除靜音。若只想聽不想發言，可以使用僅聆聽模式。</p></div>
+      </section>
+
+      <section class="faq-item" id="platforms">
+        <h3>支援 macOS 或 Linux 嗎？</h3>
+        <div class="faq-answer"><p>已發布的安裝程式只支援 x64 架構的 Windows 10 與 11。從原始碼執行的步驟以 Windows PowerShell 為準，其他平台尚未驗證。</p></div>
+      </section>
+
+      <section class="faq-item" id="verification">
+        <h3>已經過真實通話測試了嗎？</h3>
+        <div class="faq-answer"><p>v0.3.19 版本有 630 項離線單元測試與 36 項相關離線整合測試通過。雙端真實 Google Meet 通話驗收（雙向真實音訊）仍在待辦中。</p></div>
+      </section>
+
+      <section class="faq-item" id="commercial">
+        <h3>可以商業使用嗎？</h3>
+        <div class="faq-answer"><p>個人使用與組織內部使用不需通知。對外提供付費服務、轉售軟體或將其納入商業產品，須先通知作者。本授權不收費。<a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/licensing.md">閱讀授權細節</a>。</p></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Open Meeting Agent 採用 Open Meeting Agent Community License 1.0（非 MIT）授權。作者：Arthur Wang。</span>
+    <nav aria-label="頁尾">
+      <a href="https://github.com/jaylooloomi/open-meeting-agent">GitHub</a> ·
+      <a href="https://github.com/jaylooloomi/open-meeting-agent/issues">問題回報</a> ·
+      <a href="../">首頁</a> ·
+      <a href="../../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
