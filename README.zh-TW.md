@@ -28,6 +28,10 @@
 請依照以下官方指南，幫我設定 Open Meeting Agent：
 https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md
 
+如果目前目錄是這個官方專案，請直接讀取本機 docs/guides/agent-setup.md。
+否則請讀取上方連結；若網頁無法開啟，請下載官方專案後讀取同一份指南。
+請在本機終端機實際操作，遇到權限或登入需求時再請我協助。
+
 請先辨識我目前使用的 Agent，檢查這台電腦的環境與既有安裝。
 如果尚未安裝，請只安裝目前 Agent 所需的整合；若已安裝，請先驗證，避免重裝。
 完成後請執行 doctor，確認能從目前的 Agent 呼叫工具，並告訴我檢查結果。

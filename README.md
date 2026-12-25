@@ -28,6 +28,11 @@ On Windows 10/11 x64, paste this prompt into **Codex, Claude Code or Antigravity
 Please set up Open Meeting Agent using the official guide:
 https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md
 
+If this is the official checkout, read docs/guides/agent-setup.md locally.
+Otherwise use the link above. If the page is unavailable, download the
+official repository and read the same file. Perform setup in my local
+terminal and ask me for help with permissions or sign-in when needed.
+
 Identify the agent I’m using and check this PC for an existing installation.
 If it’s already installed, verify it first. Otherwise, install only the
 integration for my current agent. Run doctor, verify that my agent can
