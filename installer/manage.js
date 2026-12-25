@@ -18,13 +18,17 @@ export function assertIdle(home){
   for(const pid of [status.pid,status.workerPid])if(Number.isSafeInteger(pid)&&pid>0){try{process.kill(pid,0);throw new Error('Meeting still active: '+entry.name);}catch(error){if(error.code!=='ESRCH')throw error;}}
  }
 }
+const codexSkill=()=>path.join(process.env.CODEX_HOME||path.join(os.homedir(),'.codex'),'skills','openmeeting');
+// A Codex skill this installation owns is always refreshed, even when its task is not selected.
+export function installTarget(target,skillDir,installRoot){if(!['none','claude'].includes(target)||!ownedSkill(skillDir,installRoot))return target;return target==='claude'?'both':'codex';}
 function run(file,args){const result=spawnSync(file,args,{encoding:'utf8',windowsHide:true,env:{...process.env,PATH:[path.dirname(process.execPath),process.env.PATH].join(path.delimiter)}});fs.mkdirSync(dataRoot,{recursive:true});fs.appendFileSync(path.join(dataRoot,'installer.log'),(result.stdout||'')+(result.stderr||''));if(result.error||result.status!==0)throw new Error('Command failed: '+file+' ('+(result.error?.message||result.status)+'). See '+path.join(dataRoot,'installer.log'));}
 export function main(args){
  process.env.PATH=[path.dirname(process.execPath),process.env.PATH].join(path.delimiter);
- const command=args[0],target=args[1]||'none';assertIdle(dataRoot);
+ const command=args[0];let target=args[1]||'none';assertIdle(dataRoot);
  if(command==='check'){if(args[1]&&newer(JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version,args[1]))throw new Error('Downgrade refused; install the current or a newer version.');if(fs.existsSync(marker))run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(root,'installer/stop-desktop.ps1'),'-AppRoot',root,'-DataRoot',dataRoot]);return;}
  if(command==='install'){
   if(!['none','codex','claude','both'].includes(target))throw new Error('Invalid integration target');
+  target=installTarget(target,codexSkill(),root);
   fs.mkdirSync(dataRoot,{recursive:true});fs.writeFileSync(marker,JSON.stringify({schemaVersion:1,dataRoot,port:8792},null,2));
   const previous=fs.existsSync(receipt)?JSON.parse(fs.readFileSync(receipt,'utf8')):{targets:[]};
   if(target!=='none')run(process.execPath,[path.join(root,'scripts/install.js'),'--target',target,'--skip-audio']);
@@ -34,7 +38,7 @@ export function main(args){
  if(command==='uninstall'){
   const installed=fs.existsSync(receipt)?JSON.parse(fs.readFileSync(receipt,'utf8')):{targets:[]};
   if(installed.targets.includes('codex')){
-   const dir=path.join(process.env.CODEX_HOME||path.join(os.homedir(),'.codex'),'skills','openmeeting');
+   const dir=codexSkill();
    // Remove only our known files; preserve additions and another checkout's skill.
    if(ownedSkill(dir,root)){for(const name of ['SKILL.md','runtime.json','agents/openai.yaml','scripts/openmeeting.ps1']){const file=path.join(dir,name);if(fs.existsSync(file)&&!fs.lstatSync(file).isSymbolicLink())fs.unlinkSync(file);}for(const name of ['agents','scripts',''])try{fs.rmdirSync(path.join(dir,name));}catch{}}
   }

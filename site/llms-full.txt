@@ -1,6 +1,6 @@
 # Open Meeting Agent
 
-> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.20 (Windows 10/11 x64). The project was formerly named Duck Meeting (old repository name i-want-to-duck-meeting, now redirecting to jaylooloomi/open-meeting-agent); it is the same project.
+> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.21 (Windows 10/11 x64). The project was formerly named Duck Meeting (old repository name i-want-to-duck-meeting, now redirecting to jaylooloomi/open-meeting-agent); it is the same project.
 
 ## What it does
 
@@ -22,7 +22,7 @@
 - Windows 10 or 11 (x64), Google Chrome, and a local Codex, Claude Code or Antigravity installation. The Claude Code integration needs the claude CLI.
 - The published installer targets Windows x64 only. Source setup is documented for Windows PowerShell; other platforms are not verified.
 - Captions and local speech recognition can make mistakes. Login and host admission cannot be bypassed.
-- v0.3.20 verification: 639 offline unit tests pass, and the installer is checked on clean Windows. Live two-endpoint Google Meet call acceptance is still pending.
+- v0.3.21 verification: 640 offline unit tests pass, and the installer is checked on clean Windows. Live two-endpoint Google Meet call acceptance is still pending.
 
 ## Languages
 
@@ -43,7 +43,7 @@
 - Use: paste `Record this meeting <Google Meet link>` or run `/openmeeting:meet <link>`, note the MEETING_ID and LIVE_URL, admit the bot if the host must, tell attendees the meeting is recorded, and ask Claude to leave the meeting when it ends.
 - Claude Code specifics: the wait runs as a background task; the repository does not promise a wake-up after the starting session has ended. The plugin's own summary template has no source links or email draft; the workspace's automatic summary with the Claude Code CLI returns linked decisions and actions plus a local email draft.
 - Data: installer data folder %LOCALAPPDATA%\DuckMeeting\data, meetings under meetings\<MEETING_ID>\. Live translation sends text to Google Translate when on. Summaries send meeting text to the signed-in Claude Code CLI. Email drafts stay local.
-- Limits: Windows x64 installer only; up to three Google Meet recordings at once; sign-in and host admission cannot be bypassed; captions can err; live two-endpoint Meet acceptance is pending in v0.3.20.
+- Limits: Windows x64 installer only; up to three Google Meet recordings at once; sign-in and host admission cannot be bypassed; captions can err; live two-endpoint Meet acceptance is pending in v0.3.21.
 
 ## Guide: Record Microsoft Teams with Codex
 
