@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: Google Meet, Teams, data and languages | Open Meeting Agent</title>
+<meta name="description" content="Answers about recording Google Meet and Teams with Claude Code or Codex, where meeting data is stored, which languages are supported, API keys, microphone and licensing for Open Meeting Agent.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/faq/">
+<link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/faq/">
+<link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/">
+<link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/faq/">
+<link rel="icon" href="../assets/duck-meeting-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Meeting Agent">
+<meta property="og:title" content="FAQ: Google Meet, Teams, data and languages | Open Meeting Agent">
+<meta property="og:description" content="Answers about recording Google Meet and Teams with Claude Code or Codex, where meeting data is stored, supported languages and licensing.">
+<meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/faq/">
+<meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ | Open Meeting Agent">
+<meta name="twitter:description" content="Answers about Google Meet, Teams, data storage, languages and licensing.">
+<meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://jaylooloomi.github.io/open-meeting-agent/faq/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I record a Google Meet with Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the Windows installer from the latest GitHub Release and choose the Claude Code plugin. Reload plugins or restart Claude Code, then start a new chat and send Record this meeting followed by your Google Meet link. The Claude Code integration needs the claude CLI installed locally. Sign in or wait for the host to admit you if required, and keep the dedicated Chrome window open while the meeting is recorded. Claude Code cannot record by itself. Read the step-by-step Claude Code guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it also work with Codex and Antigravity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The installer can add a Codex skill, which needs a new Codex chat before the openmeeting skill is available. Antigravity uses a portable Skill installed in .agents/skills together with the CLI, from a local conversation that has terminal access. See the Antigravity guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Open Meeting Agent a local alternative to Otter, Fireflies or tl;dv?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a local tool. Recordings and transcripts are saved on your Windows computer, and summaries run through the Codex CLI or Claude Code CLI you are already signed in to. This page does not compare the pricing, features or data handling of other services, so check their own documentation before you decide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with Microsoft Teams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A Teams meeting is joined in a dedicated window. Teams supports one call at a time, while Google Meet supports up to three meetings recorded at once. Codex cannot record Teams by itself. Read the step-by-step Codex guide for Teams."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my meeting data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recordings and transcripts are saved on your computer. For the Windows installer, the data is usually under AppData\\Local\\DuckMeeting\\data. From a source checkout, meetings and settings are stored in the .local folder, which Git does not track. Live translation sends text to Google Translate when you turn it on, and a summary sends the meeting text to the Agent you chose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The interface is available in Traditional Chinese, English, Japanese and Korean. For the meeting itself you can choose Chinese (the default), English, German, Japanese or Korean. The default translation is English. Captions and speech recognition can make mistakes, so check names, numbers and deadlines against the recording."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No separate summary API key is required. Summaries run through the Codex CLI or Claude Code CLI you are signed in to, so your Agent's usage limits still apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it join with my microphone on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A normal Google Meet join starts muted, and you can unmute yourself after you are admitted. Listen-only mode is available if you want to listen without speaking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it run on macOS or Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The published installer targets Windows 10 and 11 on x64 only. Running from source is documented for Windows PowerShell, and other platforms have not been verified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Has it been tested on live calls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The v0.3.21 release passes 640 offline unit tests, and its installer is checked on clean Windows. Live two-endpoint Google Meet call acceptance, with real audio in both directions, is still pending."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What license does it use, and can I use it commercially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Meeting Agent uses the Open Meeting Agent Community License 1.0. It is not MIT, and no OSI approval is claimed. Personal use and use within your own organization need no notice. Offering a paid external service, reselling the software or bundling it in a commercial product requires notifying the author first. The license imposes no fee. Releases through v0.3.17, and copies received under MIT, keep their MIT permissions. Read the license details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Duck Meeting the same project as Open Meeting Agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The project was previously named open-meet-agent and Duck Meeting. The old repository name i-want-to-duck-meeting now redirects on GitHub to jaylooloomi/open-meeting-agent. Existing Windows installs keep their DuckMeeting installation and data directories, so upgrades keep your meeting records."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Open Meeting Agent", "item": "https://jaylooloomi.github.io/open-meeting-agent/"},
+    {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://jaylooloomi.github.io/open-meeting-agent/faq/"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/duck-meeting-icon.svg" alt="" width="32" height="32">Open Meeting Agent</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#install">Install</a>
+      <a href="../#privacy">Privacy</a>
+      <a href="./">FAQ</a>
+      <a href="../zh-TW/faq/" lang="zh-TW">繁體中文</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / FAQ</nav>
+    <header class="page-title">
+      <h1>Frequently asked questions</h1>
+      <p class="lead page-lead">Answers based on the project README, guides and the v0.3.21 release notes. Where something is not verified, the answer says so.</p>
+    </header>
+
+    <section class="block" aria-label="Questions">
+      <section class="faq-item" id="claude-code-google-meet">
+        <h3>How do I record a Google Meet with Claude Code?</h3>
+        <div class="faq-answer"><p>Download the Windows installer from the <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">latest GitHub Release</a> and choose the Claude Code plugin. Reload plugins or restart Claude Code, then start a new chat and send <code>Record this meeting</code> followed by your Google Meet link. The Claude Code integration needs the <code>claude</code> CLI installed locally. Sign in or wait for the host to admit you if required, and keep the dedicated Chrome window open while the meeting is recorded. Claude Code cannot record by itself. Read the <a href="../guides/record-google-meet-with-claude-code/">step-by-step Claude Code guide</a>.</p></div>
+      </section>
+
+      <section class="faq-item" id="codex-antigravity">
+        <h3>Does it also work with Codex and Antigravity?</h3>
+        <div class="faq-answer"><p>Yes. The installer can add a Codex skill, which needs a new Codex chat before the <code>openmeeting</code> skill is available. Antigravity uses a portable Skill installed in <code>.agents/skills</code> together with the CLI, from a local conversation that has terminal access. See the <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/antigravity.md">Antigravity guide</a>.</p></div>
+      </section>
+
+      <section class="faq-item" id="local-alternative">
+        <h3>Is Open Meeting Agent a local alternative to Otter, Fireflies or tl;dv?</h3>
+        <div class="faq-answer"><p>It is a local tool. Recordings and transcripts are saved on your Windows computer, and summaries run through the Codex CLI or Claude Code CLI you are already signed in to. This page does not compare the pricing, features or data handling of other services, so check their own documentation before you decide.</p></div>
+      </section>
+
+      <section class="faq-item" id="teams">
+        <h3>Does it work with Microsoft Teams?</h3>
+        <div class="faq-answer"><p>Yes. A Teams meeting is joined in a dedicated window. Teams supports one call at a time, while Google Meet supports up to three meetings recorded at once. Codex cannot record Teams by itself. Read the <a href="../guides/record-microsoft-teams-with-codex/">step-by-step Codex guide for Teams</a>.</p></div>
+      </section>
+
+      <section class="faq-item" id="data">
+        <h3>Where is my meeting data stored?</h3>
+        <div class="faq-answer"><p>Recordings and transcripts are saved on your computer. For the Windows installer, the data is usually under <code>AppData\Local\DuckMeeting\data</code>. From a source checkout, meetings and settings are stored in the <code>.local</code> folder, which Git does not track. Live translation sends text to Google Translate when you turn it on, and a summary sends the meeting text to the Agent you chose.</p></div>
+      </section>
+
+      <section class="faq-item" id="languages">
+        <h3>Which languages are supported?</h3>
+        <div class="faq-answer"><p>The interface is available in Traditional Chinese, English, Japanese and Korean. For the meeting itself you can choose Chinese (the default), English, German, Japanese or Korean. The default translation is English. Captions and speech recognition can make mistakes, so check names, numbers and deadlines against the recording.</p></div>
+      </section>
+
+      <section class="faq-item" id="api-key">
+        <h3>Do I need an API key?</h3>
+        <div class="faq-answer"><p>No separate summary API key is required. Summaries run through the Codex CLI or Claude Code CLI you are signed in to, so your Agent's usage limits still apply.</p></div>
+      </section>
+
+      <section class="faq-item" id="microphone">
+        <h3>Does it join with my microphone on?</h3>
+        <div class="faq-answer"><p>A normal Google Meet join starts muted, and you can unmute yourself after you are admitted. Listen-only mode is available if you want to listen without speaking.</p></div>
+      </section>
+
+      <section class="faq-item" id="platforms">
+        <h3>Does it run on macOS or Linux?</h3>
+        <div class="faq-answer"><p>The published installer targets Windows 10 and 11 on x64 only. Running from source is documented for Windows PowerShell, and other platforms have not been verified.</p></div>
+      </section>
+
+      <section class="faq-item" id="verification">
+        <h3>Has it been tested on live calls?</h3>
+        <div class="faq-answer"><p>The v0.3.21 release passes 640 offline unit tests, and its installer is checked on clean Windows. Live two-endpoint Google Meet call acceptance, with real audio in both directions, is still pending.</p></div>
+      </section>
+
+      <section class="faq-item" id="commercial">
+        <h3>What license does it use, and can I use it commercially?</h3>
+        <div class="faq-answer"><p>Open Meeting Agent uses the Open Meeting Agent Community License 1.0. It is not MIT, and no OSI approval is claimed. Personal use and use within your own organization need no notice. Offering a paid external service, reselling the software or bundling it in a commercial product requires notifying the author first. The license imposes no fee. Releases through v0.3.17, and copies received under MIT, keep their MIT permissions. Read the <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/licensing.md">license details</a>.</p></div>
+      </section>
+
+      <section class="faq-item" id="duck-meeting">
+        <h3>Is Duck Meeting the same project as Open Meeting Agent?</h3>
+        <div class="faq-answer"><p>Yes. The project was previously named <code>open-meet-agent</code> and Duck Meeting. The old repository name <code>i-want-to-duck-meeting</code> now redirects on GitHub to <a href="https://github.com/jaylooloomi/open-meeting-agent">jaylooloomi/open-meeting-agent</a>. Existing Windows installs keep their DuckMeeting installation and data directories, so upgrades keep your meeting records.</p></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Open Meeting Agent is licensed under the Open Meeting Agent Community License 1.0 (not MIT). Created by Arthur Wang.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/jaylooloomi/open-meeting-agent">GitHub</a> ·
+      <a href="https://github.com/jaylooloomi/open-meeting-agent/issues">Issues</a> ·
+      <a href="../">Home</a> ·
+      <a href="../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

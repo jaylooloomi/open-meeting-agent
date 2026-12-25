@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/zh-TW/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/faq/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/faq/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/"/>
+  </url>
+  <url>
+    <loc>https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/"/>
+  </url>
+</urlset>

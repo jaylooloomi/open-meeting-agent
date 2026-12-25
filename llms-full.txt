@@ -1,0 +1,67 @@
+# Open Meeting Agent
+
+> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.21 (Windows 10/11 x64). The project was formerly named Duck Meeting (old repository name i-want-to-duck-meeting, now redirecting to jaylooloomi/open-meeting-agent); it is the same project.
+
+## What it does
+
+- Paste a meeting link into Codex, Claude Code or Antigravity, for example: Record this meeting <your Google Meet or Teams link>.
+- A dedicated Chrome window joins the call and captures captions or audio. Google Meet supports up to three meetings at once; Teams supports one call at a time.
+- A local workspace shows captions, translations, recordings and a transcript with speaker labels and timestamps.
+- After the meeting, the signed-in Agent reads the saved sources and writes a summary, decisions, tasks with owners and due dates, and an editable email draft. Missing information is marked as unspecified.
+- Each decision and task links back to its transcript source so the original wording can be checked.
+
+## Privacy and data boundaries
+
+- Recordings and transcripts are saved on the user's computer.
+- Live translation, when enabled, sends text to Google Translate.
+- Summaries send the meeting text to the Agent the user chose (Codex CLI or Claude Code CLI). No separate summary API key is required; Agent usage limits apply.
+- Email drafts stay local until the user explicitly asks an Agent with mailbox tools to act.
+
+## Requirements and limits
+
+- Windows 10 or 11 (x64), Google Chrome, and a local Codex, Claude Code or Antigravity installation. The Claude Code integration needs the claude CLI.
+- The published installer targets Windows x64 only. Source setup is documented for Windows PowerShell; other platforms are not verified.
+- Captions and local speech recognition can make mistakes. Login and host admission cannot be bypassed.
+- v0.3.21 verification: 640 offline unit tests pass, and the installer is checked on clean Windows. Live two-endpoint Google Meet call acceptance is still pending.
+
+## Languages
+
+- Interface: Traditional Chinese, English, Japanese, Korean.
+- Meeting language options: Chinese (default), English, German, Japanese, Korean. Default translation: English.
+
+## Licensing
+
+- Current license: Open Meeting Agent Community License 1.0 (LICENSE in the repository). It is not MIT, and no OSI approval is claimed.
+- Personal use and use within one's own organization need no notice.
+- Offering a paid external service, reselling the software, or bundling it in a commercial product requires notifying the author first. The license imposes no fee.
+- Previously published releases through v0.3.17 and copies received under MIT keep their MIT permissions.
+
+## Guide: Record Google Meet with Claude Code
+
+- Answer: Claude Code cannot record a Google Meet call by itself. The Claude Code plugin joins the call in a dedicated Chrome window on Windows, saves captions and audio locally, and Claude Code starts the job, reads the transcript and writes the notes.
+- Requirements: Windows 10/11 x64, Google Chrome, and the claude CLI on PATH. Install by the Windows installer (Claude Code plugin) or by `npm run setup -- --target claude` from a source checkout.
+- Use: paste `Record this meeting <Google Meet link>` or run `/openmeeting:meet <link>`, note the MEETING_ID and LIVE_URL, admit the bot if the host must, tell attendees the meeting is recorded, and ask Claude to leave the meeting when it ends.
+- Claude Code specifics: the wait runs as a background task; the repository does not promise a wake-up after the starting session has ended. The plugin's own summary template has no source links or email draft; the workspace's automatic summary with the Claude Code CLI returns linked decisions and actions plus a local email draft.
+- Data: installer data folder %LOCALAPPDATA%\DuckMeeting\data, meetings under meetings\<MEETING_ID>\. Live translation sends text to Google Translate when on. Summaries send meeting text to the signed-in Claude Code CLI. Email drafts stay local.
+- Limits: Windows x64 installer only; up to three Google Meet recordings at once; sign-in and host admission cannot be bypassed; captions can err; live two-endpoint Meet acceptance is pending in v0.3.21.
+
+## Guide: Record Microsoft Teams with Codex
+
+- Answer: Codex cannot record a Microsoft Teams call by itself. The Codex skill joins the Teams call in a dedicated window, saves two audio tracks (this PC's microphone as speaker A, Teams playback as speaker B from there) and Teams captions when available, and Codex reads the saved transcript and writes the notes.
+- Requirements: Windows 10/11 x64, Google Chrome, a local Codex that can run commands, Node.js 22+ for source installs, and the user's own Teams account.
+- Use: start a new Codex chat and send `$openmeeting <full Teams link>` or the link with "record this meeting". Do not use --no-open. Check teamsBrowser.state, nativeCaptions, captureDevices and audioHealth with status. Leave with the exact ID. Codex runs audio-confirm only after the user confirms both tracks.
+- Codex specifics: four-section notes template with an unconfirmed-matters section; decisions and actions link to exact transcript lines and times or say "not linked"; email draft saved locally with mail-draft and sent only on explicit request with a mailbox tool; say "會議紀錄整理" to list unsummarized meetings; scheduled takeover depends on host support and runs on a timer.
+- Teams specifics: one call at a time; the recording captures the whole playback device, so other app sound can be included; Teams device settings are not read (teamsDeviceDetected=false), so use --input and --output when needed; speaker names only when Teams provides them; Whisper segments have no speaker labels. The latest real-person check confirmed two-track capture; native-caption real-person validation is still pending.
+- Data: installer data folder %LOCALAPPDATA%\DuckMeeting\data; Teams sign-in in chrome-profile\teams-notetaker inside that folder. Notes are processed by the signed-in Codex.
+- Limits: Windows x64 installer only; consent and recording rules depend on place and meeting; this is not legal advice.
+
+## Links
+
+- Website (English): https://jaylooloomi.github.io/open-meeting-agent/
+- FAQ (English): https://jaylooloomi.github.io/open-meeting-agent/faq/
+- Website (繁體中文): https://jaylooloomi.github.io/open-meeting-agent/zh-TW/
+- FAQ (繁體中文): https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/
+- README: https://github.com/jaylooloomi/open-meeting-agent/blob/main/README.md
+- Installation guide: https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md
+- Architecture: https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/architecture/agent-architecture.md
+- Latest release: https://github.com/jaylooloomi/open-meeting-agent/releases/latest

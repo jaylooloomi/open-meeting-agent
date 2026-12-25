@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Meeting Agent：本機會議記錄，交給 Codex 與 Claude Code 整理</title>
+<meta name="description" content="Open Meeting Agent 可在 Windows 電腦上錄製 Google Meet 與 Microsoft Teams 會議，由 Codex、Claude Code 或 Antigravity 整理出決議、待辦事項與郵件草稿。錄音與逐字稿保存在你的電腦上。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/">
+<link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/">
+<link rel="alternate" hreflang="zh-TW" href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://jaylooloomi.github.io/open-meeting-agent/">
+<link rel="icon" href="../assets/duck-meeting-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Meeting Agent">
+<meta property="og:title" content="Open Meeting Agent：本機會議記錄，交給 Codex 與 Claude Code 整理">
+<meta property="og:description" content="在 Windows 上錄製 Google Meet 與 Teams 會議，由你的 Agent 整理決議與待辦。錄音與逐字稿保存在你的電腦上。">
+<meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/">
+<meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open Meeting Agent：本機會議記錄">
+<meta name="twitter:description" content="在 Windows 上錄製 Google Meet 與 Teams 會議，由你的 Agent 整理決議與待辦。錄音與逐字稿保存在你的電腦上。">
+<meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Open Meeting Agent",
+  "alternateName": ["open-meet-agent", "Duck Meeting", "i-want-to-duck-meeting", "openmeeting"],
+  "description": "給 Codex 與 Claude Code 使用的本機會議記錄工具。可在 Windows 上錄製 Google Meet 與 Microsoft Teams 會議，錄音與逐字稿保存在本機，並由已登入的 Agent 撰寫決議、待辦事項與郵件草稿。",
+  "url": "https://jaylooloomi.github.io/open-meeting-agent/zh-TW/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "0.3.21",
+  "license": "https://github.com/jaylooloomi/open-meeting-agent/blob/main/LICENSE",
+  "downloadUrl": "https://github.com/jaylooloomi/open-meeting-agent/releases/latest",
+  "installUrl": "https://github.com/jaylooloomi/open-meeting-agent/releases/latest",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Arthur Wang",
+    "url": "https://github.com/jaylooloomi"
+  },
+  "inLanguage": ["zh-TW", "en"],
+  "sameAs": ["https://github.com/jaylooloomi/open-meeting-agent"]
+}
+</script>
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/duck-meeting-icon.svg" alt="" width="32" height="32">Open Meeting Agent</a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="#use-cases">使用情境</a>
+      <a href="#install">安裝</a>
+      <a href="#privacy">隱私</a>
+      <a href="faq/">常見問題</a>
+      <a href="../" lang="en">English</a>
+    </nav>
+    <a class="github" href="https://github.com/jaylooloomi/open-meeting-agent" aria-label="Open Meeting Agent · GitHub" title="GitHub"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.54.74.54 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="pitch">
+        <div class="eyebrow"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg> Windows 10 / 11 · x64</div>
+        <h1 id="hero-title">會議記錄，<br><em>交給你的 AI。</em></h1>
+        <p class="lead">用 Google Meet、Teams 或麥克風記錄會議。逐字稿存在你的電腦，換個 Agent 也能接手整理決議、追蹤待辦。</p>
+        <div class="actions"><a href="#demo"><span aria-hidden="true">▶</span> 觀看 20 秒介紹</a><a href="#tutorial">2 分鐘操作教學</a><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows 版 ↓</a></div>
+      </div>
+      <div class="start" id="install">
+        <div class="start-top"><img src="../assets/duck-meeting-icon.svg" width="44" height="44" alt=""><h2>一句話開始使用</h2></div>
+        <p class="send">貼給 Codex、Claude Code 或 Antigravity</p>
+        <p id="prompt">請依<a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md">安裝指南</a>幫我安裝或檢查 Open Meeting Agent，帶我開第一場會議。加入會議或錄音前，請先問我。</p>
+        <button hidden data-copy type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>複製提示詞</span></button>
+        <span role="status"></span>
+        <noscript>複製時請附上指南網址。</noscript>
+      </div>
+    </section>
+
+    <section class="block" id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">從一場對話到一份會議紀錄</h2>
+      <div class="video-frame">
+        <video poster="../assets/meeting-zh.jpg" controls preload="metadata" playsinline aria-describedby="demo-caption">
+          <source src="../assets/media/open-meeting-agent-intro-zh-TW.mp4" type="video/mp4">
+          你的瀏覽器無法播放此影片。<a href="../assets/media/open-meeting-agent-intro-zh-TW.mp4">下載 MP4</a>。
+        </video>
+      </div>
+      <p class="caption" id="demo-caption">20 秒介紹影片（含聲音，MP4）。動畫使用虛構的會議資料。</p>
+    </section>
+
+    <section class="block" id="tutorial" aria-labelledby="tutorial-title">
+      <h2 id="tutorial-title">一步一步記錄第一場會議</h2>
+      <div class="video-frame">
+        <video id="tutorial-video" poster="../assets/media/open-meeting-agent-tutorial-zh-TW.jpg" controls preload="none" playsinline aria-describedby="tutorial-caption">
+          <source src="../assets/media/open-meeting-agent-tutorial-zh-TW.mp4" type="video/mp4">
+          你的瀏覽器無法播放此影片。<a href="../assets/media/open-meeting-agent-tutorial-zh-TW.mp4">下載 MP4</a>
+        </video>
+      </div>
+      <div class="chapters" role="group" aria-label="教學章節" hidden>
+        <button type="button" data-start="0.0"><time>0:00</time>貼上連結</button>
+        <button type="button" data-start="18.5"><time>0:18</time>入會</button>
+        <button type="button" data-start="37.4"><time>0:37</time>即時逐字稿</button>
+        <button type="button" data-start="56.4"><time>0:56</time>會議整理</button>
+        <button type="button" data-start="80.7"><time>1:20</time>核對原文</button>
+        <button type="button" data-start="96.5"><time>1:36</time>後續郵件</button>
+      </div>
+      <p class="caption" id="tutorial-caption">2 分鐘操作教學，附中文旁白與字幕（MP4）。工作台是 v0.3.19 的實際介面；對話、登入與等候室為示意畫面，會議內容皆為虛構。</p>
+    </section>
+
+    <section class="block" id="use-cases" aria-labelledby="use-cases-title">
+      <h2 id="use-cases-title">從決議回查原話</h2>
+      <figure class="shot">
+        <img src="../assets/shots/workspace-zh-TW.png" alt="繁體中文介面的 Open Meeting Agent 工作台，並排顯示雙語逐字稿與結構化會議筆記，資料為虛構的會議內容。" width="1800" height="1140" loading="lazy">
+        <figcaption>工作台總覽，v0.3.19，資料為虛構的會議內容。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">情境</th><th scope="col">怎麼做</th><th scope="col">得到什麼</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Meet 或 Teams 會議</td>
+              <td>對 Agent 說 <code>Record this meeting &lt;URL&gt;</code>（錄下這場會議 &lt;網址&gt;）</td>
+              <td>一個專用的會議視窗與本機錄製工作台。</td>
+            </tr>
+            <tr>
+              <td>快速或多語言的討論</td>
+              <td>並排閱讀原文逐字稿與翻譯</td>
+              <td>說話者標籤、時間戳記，以及可加星號標記的重點段落。</td>
+            </tr>
+            <tr>
+              <td>實體會議</td>
+              <td>打開 <strong>新增錄音</strong>，選擇麥克風來源</td>
+              <td>本機錄音與逐字稿，取決於所選的辨識器。</td>
+            </tr>
+            <tr>
+              <td>需要確認某個決議</td>
+              <td>點選連結來源或逐字稿時間戳記</td>
+              <td>原始用詞；若有音訊檔，可直接播放。</td>
+            </tr>
+            <tr>
+              <td>會後追蹤</td>
+              <td>請 Agent 幫你整理摘要</td>
+              <td>摘要、決議、附負責人與期限的待辦事項，以及可編輯的郵件草稿。資訊不足的地方會標示為未指定。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <section class="block" aria-labelledby="agents-title">
+      <h2 id="agents-title">支援的 Agent 與會議平台</h2>
+      <div class="cards">
+        <article class="card"><h3>Codex CLI</h3><p>以技能形式安裝。摘要可使用已登入的 Codex CLI。</p></article>
+        <article class="card"><h3>Claude Code</h3><p>以外掛形式安裝。摘要可使用已登入的 Claude Code CLI。</p></article>
+        <article class="card"><h3>Antigravity</h3><p>可攜式 Skill 加上 CLI，在具備終端機存取權的本機對話中使用。</p></article>
+        <article class="card"><h3>Google Meet</h3><p>在專用的 Chrome 視窗中加入。同時最多三場會議。</p></article>
+        <article class="card"><h3>Microsoft Teams</h3><p>在專用視窗中加入，一次一場通話。</p></article>
+        <article class="card"><h3>本機麥克風</h3><p>適用於實體會議，使用所選語言的語音辨識器。</p></article>
+      </div>
+    </section>
+
+    <section class="block" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">隱私：會議資料去了哪裡</h2>
+      <p class="intro">Open Meeting Agent 把紀錄保存在你的電腦上，並由你既有的 Agent 負責整理。以下是專案文件說明的界線。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">資料</th><th scope="col">實際情況</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>錄音與逐字稿</td><td>保存在你的電腦上。</td></tr>
+            <tr><td>即時翻譯</td><td>只有在你開啟時才會發生，文字會送到 Google 翻譯。</td></tr>
+            <tr><td>AI 會議筆記</td><td>已登入的 Agent 會在其既有的帳號額度下處理會議文字，不需要另外的摘要 API 金鑰。</td></tr>
+            <tr><td>郵件</td><td>草稿留在本機，直到你明確要求具備信箱工具的 Agent 執行動作。本工具不會自行寄信。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta-line">本網站不含任何分析或追蹤程式碼。<a href="faq/#data">閱讀資料儲存的常見問題</a>。</p>
+    </section>
+
+    <section class="block" id="status" aria-labelledby="status-title">
+      <h2 id="status-title">版本驗證與限制</h2>
+      <p class="intro">依 v0.3.21 版本說明，直接列出。</p>
+      <div class="status-grid">
+        <article class="card">
+          <h3>已驗證</h3>
+          <ul>
+            <li>640 項離線單元測試通過，安裝檔也在乾淨的 Windows 環境檢查過。</li>
+            <li>Windows Chrome 命令列檢查、本機與遠端音軌擷取，以及模擬會議逐字稿。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>尚未驗證</h3>
+          <ul>
+            <li>Google Meet 真實雙端通話驗收：雙向真實音訊，以及主持人與加入者角色互換。</li>
+            <li>正式環境中的即時頁面行為。字幕與音量峰值無法證明通話對人而言聽起來正確。</li>
+          </ul>
+        </article>
+      </div>
+      <p class="meta-line"><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.21.md">v0.3.21 版本說明</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/qa/validation/windows-meet-verification.md">Windows Meet 驗證紀錄</a></p>
+    </section>
+
+    <section class="block" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">逐步指南</h2>
+      <p class="intro">兩個常見問題的完整說明：如何用 Claude Code 錄製 Google Meet，以及如何用 Codex 錄製 Microsoft Teams。</p>
+      <div class="cards">
+        <article class="card"><h3><a href="guides/record-google-meet-with-claude-code/">用 Claude Code 錄製 Google Meet</a></h3><p>Claude Code 本身無法錄製。安裝外掛、加入會議，逐字稿保存在你的電腦上。</p></article>
+        <article class="card"><h3><a href="guides/record-microsoft-teams-with-codex/">用 Codex 錄製 Microsoft Teams</a></h3><p>Codex 本身無法錄製。加入 Teams、分軌錄下兩路音訊與字幕，再取得附來源連結的筆記。</p></article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="faq-preview-title">
+      <h2 id="faq-preview-title">常見問題</h2>
+      <p class="intro">涵蓋運作方式、資料儲存位置、Teams 支援、語言與授權。</p>
+      <p><a class="btn btn-ghost" href="faq/">閱讀完整常見問題</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Open Meeting Agent 採用 Open Meeting Agent Community License 1.0（非 MIT）授權。作者：Arthur Wang。前身為 Duck Meeting（舊儲存庫名稱 i-want-to-duck-meeting），兩者是同一個專案。</span>
+    <nav aria-label="頁尾">
+      <a href="https://github.com/jaylooloomi/open-meeting-agent">GitHub</a> ·
+      <a href="https://github.com/jaylooloomi/open-meeting-agent/issues">問題回報</a> ·
+      <a href="faq/">常見問題</a> ·
+      <a href="../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/quick-start.js"></script>
+<script src="../assets/tutorial.js"></script>
+</body>
+</html>
