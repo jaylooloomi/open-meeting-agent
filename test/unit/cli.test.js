@@ -1003,3 +1003,14 @@ test('join playback policy matches worker for normal and listen-only CLI modes',
   assert.equal(workerConfig(freshEnv,status).listenOnly,listenOnly);
  }
 });
+
+test('doctor audio fails explicitly for a clean data directory while regular doctor stays usable', async () => {
+  const home = newHome();
+  const options = { home, env: { CHROME_PATH: process.execPath } };
+  const result = await run(['doctor', 'audio'], options);
+  assert.equal(result.code, 1);
+  assert.equal(kv(result.out).DOCTOR, 'fail');
+  assert.match(result.text, /AUDIO_CHECK=fail/);
+  assert.ok(result.text.includes(home));
+  assert.equal((await run(['doctor'], options)).code, 0);
+});

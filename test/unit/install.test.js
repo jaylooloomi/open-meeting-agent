@@ -164,3 +164,19 @@ test('linked skill files are rejected even with force', { skip: process.platform
   assert.equal(await main(['--target', 'codex', '--force'], f.deps), 1);
   assert.equal(fs.readFileSync(path.join(elsewhere, 'openmeeting.ps1'), 'utf8'), 'do not overwrite');
 });
+
+test('setup respects the Windows installer data root and a deliberate override', async t => {
+  const f = fixture(t);
+  const installed = path.join(f.home, 'shared library');
+  fs.writeFileSync(path.join(f.repo,'installation.json'), JSON.stringify({dataRoot:installed}));
+  for (const home of [installed, path.join(f.home,'override')]) {
+    const env = home === installed ? {} : {OPENMEETING_HOME:home};
+    let prepared;
+    const code = await main(['--target','codex'], {...f.deps, env, setupAudio: async config => {prepared = config;}});
+    assert.equal(code, 0);
+    assert.equal(prepared.home, home);
+    assert.equal(prepared.meetingsDir, path.join(home,'meetings'));
+    assert.equal(prepared.sttVenv, path.join(home,'.venv-stt'));
+    assert.equal(prepared.homeSource, home === installed ? 'installation.json' : 'OPENMEETING_HOME');
+  }
+});

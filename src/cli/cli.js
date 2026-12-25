@@ -106,7 +106,7 @@ const USAGE = `openmeeting — Open Meeting Agent 會議記錄 CLI（Google Meet
   transcript [id|latest]                                  印出逐字稿（進行中也可以）
   live [id|latest] [--port 8791]                           啟動本機即時逐字稿網頁（Ctrl+C 關閉網頁服務）
   login                                                   開啟機器人的 Chrome 讓你自己登入 Google
-  doctor                                                  檢查環境
+  doctor [audio]                                          檢查環境，選填 audio 驗證本機模型
   setup-stt                                               安裝離線語音辨識（uv + Python 3.12 + faster-whisper）
   setup-audio                                             自動準備 Teams／本機收音套件與模型
   audio-devices                                           列出本機收音裝置
@@ -1144,8 +1144,9 @@ async function cmdLogin(ctx) {
 }
 
 /** @param {Ctx} ctx */
-async function cmdDoctor(ctx) {
+async function cmdDoctor(ctx, checkAudio) {
   const { out, config, env } = ctx;
+  out(`DATA_ROOT=${config.home} (${config.homeSource})`);
   out(`LANGUAGE_PREFERENCES=${JSON.stringify(resolveMeetingLanguage(config))}`);
   /** @type {[string, 'OK'|'WARN'|'FAIL'|'INFO', string][]} */
   const rows = [];
@@ -1185,6 +1186,16 @@ async function cmdDoctor(ctx) {
     rows.push(['uv (選用)', uv.status === 0 ? 'OK' : 'INFO', uv.status === 0 ? String(uv.stdout).trim() : '找不到 uv（setup-stt 需要：https://docs.astral.sh/uv/）']);
   }
 
+  if (checkAudio) {
+    const { audioReady } = await import('../capture/setup-audio.js');
+    const language = resolveMeetingLanguage(config).asrLanguage || 'zh';
+    const ready = stt && await audioReady(config, { language });
+    out(`AUDIO_CHECK=${ready ? 'ok' : 'fail'} language=${language}`);
+    if (!ready) {
+      rows.push(['音訊模型', 'FAIL', '請確認 DATA_ROOT，然後執行 setup-audio']);
+      fatal = true;
+    }
+  }
   const w0 = Math.max(...rows.map((r) => displayWidth(r[0])));
   for (const [label, state, detail] of rows) out(`${padDisplay(label, w0 + 2)}${state.padEnd(6)}${detail}`);
   out(fatal ? 'DOCTOR=fail' : 'DOCTOR=ok');
@@ -1388,7 +1399,7 @@ export async function main(argv, io = {}) {
       case 'transcript': return await cmdTranscript(ctx, positionals);
       case 'login': return await cmdLogin(ctx);
       case 'preferences': {if(positionals.length&&positionals[0]!=='get'){err('用法：openmeeting preferences get');return 1;}out(JSON.stringify({...readMeetingPreferences(ctx.config.home),effective:resolveMeetingLanguage(ctx.config)},null,2));return 0;}
-      case 'doctor': return await cmdDoctor(ctx);
+      case 'doctor': return await cmdDoctor(ctx, positionals[0] === 'audio');
       case 'setup-stt': return await cmdSetupStt(ctx);
       case 'transcribe': return await cmdTranscribe(ctx, positionals, flags);
       case 'crosscheck':

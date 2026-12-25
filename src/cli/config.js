@@ -33,6 +33,7 @@ import { fileURLToPath } from 'node:url';
  * @property {boolean} trackMirror env OPENMEETING_TRACK_MIRROR === '1' (default off): install the RTCPeerConnection
  *   track mirror (src/capture/page/audio-capture.js). Off because wrapping RTCPeerConnection leaves a detectable
  *   main-world fingerprint, and Meet already plays remote audio through <audio>/<video> elements with a srcObject.
+ * @property {string} homeSource
  * @property {string} sttVenv    home/.venv-stt
  */
 
@@ -113,10 +114,14 @@ export function sourceCheckoutHome(repoRoot) {
   return local;
 }
 
-export function getConfig(env = process.env) {
+export function getConfig(env = process.env, repoRoot = REPO_ROOT) {
   let installedHome, installedPort;
-  try { const installed = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'installation.json'), 'utf8')); installedHome = installed.dataRoot; installedPort = installed.port; } catch { /* source checkouts keep their existing data root */ }
-  const home = env.OPENMEETING_HOME ? path.resolve(env.OPENMEETING_HOME) : typeof installedHome === 'string' && path.isAbsolute(installedHome) ? installedHome : sourceCheckoutHome(REPO_ROOT);
+  try { const installed = JSON.parse(fs.readFileSync(path.join(repoRoot, 'installation.json'), 'utf8')); installedHome = installed.dataRoot; installedPort = installed.port; } catch { /* source checkouts keep their existing data root */ }
+  const installed = typeof installedHome === 'string' && path.isAbsolute(installedHome);
+  const home = env.OPENMEETING_HOME ? path.resolve(env.OPENMEETING_HOME)
+    : installed ? installedHome : sourceCheckoutHome(repoRoot);
+  const homeSource = env.OPENMEETING_HOME ? 'OPENMEETING_HOME'
+    : installed ? 'installation.json' : home === repoRoot ? 'legacy' : 'checkout';
   /** @type {Record<string, number>} */
   const timeouts = {};
   for (const [key, def] of Object.entries(TIMEOUT_DEFAULTS)) {
@@ -126,7 +131,7 @@ export function getConfig(env = process.env) {
   return {
     meetingPreferences:savedLanguage,
     captionLangSource:env.OPENMEETING_CAPTION_LANG?'environment':savedLanguage.source,
-    repoRoot: REPO_ROOT,
+    repoRoot, homeSource,
     livePort: Number.isInteger(installedPort) && installedPort > 0 && installedPort <= 65535 ? installedPort : 8791,
     home,
     meetingsDir: path.join(home, 'meetings'),

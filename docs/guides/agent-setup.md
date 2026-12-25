@@ -6,6 +6,10 @@ Use the user's language. Execute the steps you can locally. Report observed resu
 
 ## 1. Check before installing · 先檢查
 
+For a writable local terminal, the setup request authorizes installing the current integration. Carry out the work rather than just listing commands. Never change machine security settings. If GitHub's HTML is inaccessible, read this file from the verified checkout or the official raw GitHub URL. Use an existing checkout when its package name and source match.
+
+Check the active workspace and configured skill directory before looking at other installs. For Codex, an explicit `CODEX_HOME` replaces the default `~/.codex`. A separate desktop installation alone does not establish that the current agent has a working integration. A remote terminal or read-only sandbox is not a successful install.
+
 - Identify the current host (Codex, Claude Code or Antigravity). Ask only if unclear. Verify local Windows x64 10/11 and Chrome. A remote sandbox cannot install onto the user's PC. Offer [Windows installer](https://github.com/jaylooloomi/open-meeting-agent/releases/latest) if local setup is unavailable.
 - Look for the existing openmeeting skill or plugin. Use its documented CLI bridge to run `doctor` first. If healthy, skip installation. If broken, repair only the reported issue. Preserve meeting data, profiles, settings and existing checkout changes. Never force an overwrite.
 - For a new source installation check Node.js 22+, npm, Git and, for Claude Code, the signed-in `claude` CLI. Explain missing prerequisites and any required permissions before proceeding. Offer the installer if source prerequisites are unavailable.
@@ -34,7 +38,11 @@ On Windows use `npm.cmd` if PowerShell blocks the npm script. If Node is missing
 
 If script execution is restricted, leave the execution policy unchanged. For a trusted installation, use the absolute nodePath from runtime.json to run bin/openmeeting.js under its repoRoot with the doctor argument. Report the CLI result separately and flag the blocked skill bridge for the user.
 
-Run `node bin/openmeeting.js doctor` from the source checkout. Check exit status, DOCTOR=ok and individual warnings. Separately verify the activated skill/plugin can run its own doctor command. A passing CLI check alone does not prove microphone capture, account access or plugin activation.
+Use `npm.cmd` on Windows. Run `node bin/openmeeting.js doctor` from the checkout used by the current integration. Check exit status, DOCTOR=ok and individual warnings. Separately verify the activated skill/plugin can run its own doctor command. A passing CLI check alone does not prove microphone capture, account access or plugin activation.
+
+Compare DATA_ROOT in setup and both checks before diagnosing a missing model. Priority is an explicit OPENMEETING_HOME, then installation.json dataRoot, then the checkout's .local directory (older checkouts can keep meetings at the root). If they differ, report both paths and ask which library to use. Do not merge, move or delete recordings. Use the same absolute OPENMEETING_HOME in each process when sharing a library intentionally.
+
+After audio setup, run `node bin/openmeeting.js doctor audio` and require AUDIO_CHECK=ok as well as DOCTOR=ok. This checks the model offline without recording. If absent or damaged, check the data root first, then run `node bin/openmeeting.js setup-audio` and retry. Older releases without AUDIO_CHECK cannot verify model readiness this way. If the user deferred audio, explicitly say that audio is unverified.
 
 If the chat must restart, give the user a handoff with the actual host, checkout path, completed checks and any pending issues. Include this copyable line in their language. On resume repeat the checks, skip completed work and continue at step 4.
 

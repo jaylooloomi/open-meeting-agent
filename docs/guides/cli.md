@@ -15,6 +15,7 @@
 | `live [id\|latest] [--port 8791]` | 啟動本機即時逐字稿網頁；Ctrl+C 收尾網頁的本機收音，保留獨立 Meet 機器人 | 0／1 |
 | `login` | 開啟機器人的 Chrome 設定檔讓你手動登入 Google，關閉視窗後結束 | 0 |
 | `doctor` | 檢查 Chrome、設定檔、登入狀態、Node 版本、語音辨識環境 | 0／1 |
+| `doctor audio` | 顯示資料目錄與來源，離線驗證目前語言的音訊模型。未就緒時回傳失敗，不啟用麥克風。 | 0／1 |
 | `setup-stt` | 用 uv 建立 Python 3.12 環境並安裝 faster-whisper（可重複執行，會就地修復） | 0／1 |
 | `transcribe <id\|latest> [--model M]` | 用 Whisper 離線轉錄 `audio.wav` | 0／1 |
 

@@ -13,6 +13,8 @@ description: "記錄 Google Meet 或 Teams 的逐字稿、發言者及錄音，�
 
 在 PowerShell 使用技能內的橋接腳本，從任何工作目錄都可操作既有專案：
 
+若執行原則阻擋腳本，請保留系統設定，改以已確認來源的 runtime.json 內的 nodePath 直接執行 repoRoot 下的 bin/openmeeting.js，沿用相同參數。先用 doctor 核對 DATA_ROOT；安裝音訊後用 doctor audio 確認 AUDIO_CHECK=ok。CLI 可用和橋接腳本可用須分開回報。
+
 ```powershell
 & '<技能目錄>/scripts/openmeeting.ps1' doctor
 & '<技能目錄>/scripts/openmeeting.ps1' join 'https://meet.google.com/abc-defg-hij'
