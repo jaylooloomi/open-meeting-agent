@@ -16,7 +16,7 @@
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看介紹影片</a></p>
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="戴著耳機的鴨子把六人會議的對話整理成便利貼，再歸納出決議、待辦與郵件草稿。"></a><br>
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="Claude Code、Codex 和 Antigravity 呼叫同一隻鴨子記錄會議，共用本機逐字稿。"></a><br>
   <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">點選動畫觀看 20 秒有聲介紹影片 (MP4)</a></sub>
 </p>
 

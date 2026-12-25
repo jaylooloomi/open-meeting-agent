@@ -16,7 +16,7 @@ Record once. Switch between Codex, Claude Code, and Antigravity. Keep your meeti
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a></p>
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="A duck wearing headphones turns six people’s conversation into sticky notes, a decision, tasks and an email draft."></a><br>
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Claude Code, Codex and Antigravity call one duck to take meeting notes and use the same local transcript."></a><br>
   <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Click the animation to watch the 20-second video with sound (MP4)</a></sub>
 </p>
 
