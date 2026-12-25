@@ -8,8 +8,12 @@ Open Meeting Agent is not a hosted service. Live translation sends text to Googl
 
 - [Home (English)](https://jaylooloomi.github.io/open-meeting-agent/): value proposition, use cases, install steps, privacy boundaries and verification status.
 - [FAQ (English)](https://jaylooloomi.github.io/open-meeting-agent/faq/): questions on Claude Code and Google Meet, Teams, data storage, languages, API keys and licensing.
+- [Guide: Record Google Meet with Claude Code](https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/): why Claude Code cannot record a Meet call by itself, plugin setup, commands, data locations, limits and troubleshooting.
+- [Guide: Record Microsoft Teams with Codex](https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/): why Codex cannot record a Teams call by itself, skill setup, two-track audio, captions, sourced notes, limits and troubleshooting.
 - [首頁（繁體中文）](https://jaylooloomi.github.io/open-meeting-agent/zh-TW/): 繁體中文版首頁。
 - [常見問題（繁體中文）](https://jaylooloomi.github.io/open-meeting-agent/zh-TW/faq/): 繁體中文版常見問題。
+- [指南：用 Claude Code 錄製 Google Meet（繁體中文）](https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-google-meet-with-claude-code/): 繁體中文版指南。
+- [指南：用 Codex 錄製 Microsoft Teams（繁體中文）](https://jaylooloomi.github.io/open-meeting-agent/zh-TW/guides/record-microsoft-teams-with-codex/): 繁體中文版指南。
 - [Full text for language models](https://jaylooloomi.github.io/open-meeting-agent/llms-full.txt): all site text in one file.
 
 ## Documentation
