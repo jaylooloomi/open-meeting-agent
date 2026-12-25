@@ -11,8 +11,8 @@ const trees=['bin','src','scripts','stt','integrations','.claude-plugin','instal
 for(const tree of trees)fs.cpSync(tree,path.join(payload,tree),{recursive:true,filter:source=>!source.includes('__pycache__')&&!source.endsWith('.pyc')&&!source.endsWith(path.join('meet','SKILL.md'))});
 fs.mkdirSync(path.join(payload,'docs','third-party'),{recursive:true});
 for(const file of ['before-you-do-LICENSE.txt','video-recording.md'])fs.copyFileSync(path.join('docs','third-party',file),path.join(payload,'docs','third-party',file));
-for(const file of ['package.json','package-lock.json','LICENSE','LICENSE-MIT-LEGACY','README.md','README.zh-TW.md'])fs.copyFileSync(file,path.join(payload,file));
-for(const file of ['guides/windows-meet-interface.md','qa/validation/windows-meet-verification.md','guides/transcript-review.md','guides/participant-audio.md','guides/antigravity.md','licensing.md','architecture/meeting-minutes.schema.json',`releases/v${version}.md`]){
+for(const file of ['package.json','package-lock.json','LICENSE','README.md','README.zh-TW.md'])fs.copyFileSync(file,path.join(payload,file));
+for(const file of ['guides/windows-meet-interface.md','qa/validation/windows-meet-verification.md','guides/transcript-review.md','guides/participant-audio.md','guides/antigravity.md','licensing.md','legacy-mit.md','architecture/meeting-minutes.schema.json',`releases/v${version}.md`]){
   fs.mkdirSync(path.dirname(path.join(payload,'docs',file)),{recursive:true});
   fs.copyFileSync(path.join('docs',file),path.join(payload,'docs',file));
 }
