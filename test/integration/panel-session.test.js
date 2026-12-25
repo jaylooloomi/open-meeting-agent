@@ -39,8 +39,11 @@ for (const listenOnly of [true,false]) test(`panel controls ${listenOnly?'listen
         assert.equal(readStatus(dir).recordingControl.enabled,false);
         await injectAudio(page, 19753);
         await page.evaluate(()=>window.__omCaptions({ts:Date.now()+1,blocks:[{id:'b',speaker:'測試',text:'暫停不應保存'}]}));
+        // Meet can remove the caption region for a moment and bring the same blocks back.
+        await page.evaluate(()=>window.__omCaptions({ts:Date.now()+1,blocks:null,region:false}));
         await page.getByRole('button',{name:'開始記錄',exact:true}).click();
-        await page.evaluate(()=>window.__omCaptions({ts:Date.now()+2,blocks:[{id:'b',speaker:'測試',text:'暫停不應保存，仍在畫面'},{id:'c',speaker:'測試',text:'恢復後2468'}]}));
+        await page.evaluate(()=>window.__omCaptions({ts:Date.now()+1,blocks:null,region:false}));
+        await page.evaluate(()=>window.__omCaptions({ts:Date.now()+2,blocks:[{id:'a',speaker:'測試',text:'開始後1357，暫停不應保存的續句'},{id:'b',speaker:'測試',text:'暫停不應保存，仍在畫面'},{id:'c',speaker:'測試',text:'恢復後2468'}]}));
         await page.getByRole('log',{name:'即時逐字稿'}).getByText(/恢復後2468/).waitFor({timeout:5000});
         await injectAudio(page, 19754);
         await page.getByRole('button',{name:'結束記錄',exact:true}).click();

@@ -190,7 +190,7 @@ export async function runSession(opts) {
   let captionsOpen = false;
   let recordingEnabled = !config.manualStart;
   let panel;
-  let visibleCaptionIds = new Set();
+  const seenCaptionIds = new Set();
   let pausedCaptionIds = new Set();
   let pageGone = false;
   /** @type {number|null} */ let joinedAtMs = null;
@@ -266,14 +266,14 @@ export async function runSession(opts) {
     if (!captionsOpen || !assembler) return;
     try {
       let blocks = p && Array.isArray(p.blocks) ? p.blocks : [];
-      visibleCaptionIds = new Set(blocks.map(block => block.id));
-      if (!recordingEnabled) {
-        pausedCaptionIds = visibleCaptionIds;
-        return;
+      for (const {id} of blocks) {
+        seenCaptionIds.add(id);
+        if (!recordingEnabled) pausedCaptionIds.add(id);
       }
+      if (!recordingEnabled) return;
       // Meet can retain the same caption block across resume. Wait for a new block
-      // so text accumulated during the pause isn't saved as a new utterance.
-      pausedCaptionIds = new Set([...pausedCaptionIds].filter(id => visibleCaptionIds.has(id)));
+      // so text accumulated during the pause isn't saved as a new utterance. Ids are never
+      // reused, and a block can disappear and return, so an excluded id stays excluded.
       blocks = blocks.filter(block => !pausedCaptionIds.has(block.id));
       if (blocks && blocks.length) {
         lastCaptionActivity = Date.now();
@@ -648,7 +648,7 @@ export async function runSession(opts) {
           if (!enabled) {
             if (assembler) emit(assembler.flush(mono(Date.now())));
             assembler = new CaptionAssembler();
-            pausedCaptionIds = visibleCaptionIds;
+            pausedCaptionIds = new Set(seenCaptionIds);
           }
           recordingEnabled = enabled;
           intervals.push({enabled, at: new Date().toISOString()});

@@ -15,7 +15,7 @@
   "src/platforms/meet/failure-guidance.js": "8e0616876c09ad64f57fdc36199eda8def86cd840f3f04d51fec03a6ee03b026",
   "src/platforms/meet/join.js": "e86fcf818fa60ef4e344c3807556ba74dcf0054b787bf1e77fc3fcee37b3748e",
   "src/platforms/meet/login.js": "a24e35ca621053b6ac3771ed84b734a0b9b9e8c7d12f0f868f3874247cee7459",
-  "src/capture/session.js": "056ef8c058a187d47d018da9f1157610fb96cf8fb48ee358ef0b983ddc187ba2",
+  "src/capture/session.js": "dc697032abbf5040ab36478d496742607bd22035285be9c5131c2e97792883c6",
   "src/platforms/teams/recording.js": "941ef39e809a1149f328eada30ca996e8397705a89b7cc3fe5c6590719ffb0e9",
   "src/cli/worker.js": "532b94f51d1d8bf5f23cb83dd18b06bc0245aba5857df08edb0c579f3c27bb48",
   "src/notes/agent-summary.js": "f6272990e4013a8317823a2d5c766b1c1f444789c8f16d992311525d6ce1595f",
