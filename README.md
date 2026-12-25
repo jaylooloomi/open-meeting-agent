@@ -1,7 +1,7 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent duck mascot logo" width="36" height="36"></h1>
 
-<p align="center"><strong>Record meetings. Let your Agent take notes.</strong><br>
-Paste a meeting link. Follow the conversation. Leave with decisions, action items, and an email draft.</p>
+<p align="center"><strong>One meeting workspace for your AI agents.</strong><br>
+Record once. Switch between Codex, Claude Code, and Antigravity. Keep your meeting history.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="License: Open Meeting Agent Community License 1.0"></a>
@@ -16,9 +16,18 @@ Paste a meeting link. Follow the conversation. Leave with decisions, action item
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a></p>
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="A duck wearing headphones turns six people’s conversation into sticky notes, a decision, tasks and an email draft."></a><br>
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4"><img src="docs/media/open-meeting-agent-demo-en.gif" width="900" alt="Claude Code, Codex and Antigravity call one duck to take meeting notes and use the same local transcript."></a><br>
   <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-en.mp4">Click the animation to watch the 20-second video with sound (MP4)</a></sub>
 </p>
+
+## One recording, different agents
+
+Ask Claude Code to record a customer call. The next day, ask Codex to check the requirements against your codebase. Both can read the same transcript without an export or a second recording.
+
+- **Shared workspace.** Connect Codex, Claude Code, and Antigravity to the same Open Meeting Agent data directory on your PC.
+- **Local storage.** Recordings and transcripts stay on your computer. Live translation sends text to Google Translate, and AI summaries send meeting text to your chosen agent.
+- **Check the source.** Follow a linked decision back to the transcript. If audio is available, replay the original exchange.
+- **Keep your history.** Switch AI providers without migrating past meetings or losing access to your local files.
 
 <p align="center"><img src="docs/images/meeting-hero-en.png" width="900" alt="Split illustration comparing a meeting before and after. Left: a focused woman with headphones takes handwritten notes beside a video call on her laptop, with sticky notes and papers piled on the desk, captioned Focus on the meeting. Right: an orange octopus mascot wearing a headset, with a microphone, a phone showing a video call, a laptop, and documents with checklists, while glowing audio waveforms and a notes panel float above, captioned Let AI take notes."><br>
 <sub>Illustration, not a screenshot.</sub></p>
