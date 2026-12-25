@@ -24,28 +24,16 @@
 
 在 Windows 10/11 x64 上，把下方提示詞貼給能使用本機終端機的 **Codex、Claude Code 或 Antigravity**。
 
-> 請依 GitHub 專案 **jaylooloomi/open-meeting-agent** 的 [docs/guides/agent-setup.md](docs/guides/agent-setup.md)，幫我安裝或檢查目前的 Agent 整合。驗證後帶我開第一場會議，入會或錄音前請先徵求我的同意。
-
-<details>
-<summary><strong>展開並複製安裝提示詞</strong></summary>
-
 ```text
-GitHub：jaylooloomi
-專案名稱：
-open-meeting-agent
-目錄：docs/guides
-檔案：agent-setup.md
+GitHub: jaylooloomi
+App: open-meeting-agent
+Dir: docs/guides
+File: agent-setup.md
 
-請按照指南：
-1. 檢查目前的 Agent。
-2. 必要時安裝整合。
-3. 驗證安裝結果。
-4. 帶我開第一場會議。
-
+請依指南安裝並驗證，
+帶我開第一場會議。
 入會或錄音前先問我。
 ```
-
-</details>
 
 首次安裝需要網路。[官網複製提示詞](https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#install) · [手動安裝](#安裝)
 

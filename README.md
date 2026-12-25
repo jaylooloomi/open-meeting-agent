@@ -24,29 +24,19 @@ Capture decisions, tasks and email drafts from Google Meet, Teams or in-person m
 
 On Windows 10/11 x64, paste this prompt into **Codex, Claude Code or Antigravity** with local terminal access.
 
-> Follow [docs/guides/agent-setup.md](docs/guides/agent-setup.md) in the **jaylooloomi/open-meeting-agent** GitHub repository to install or check my current agent’s integration. Verify it and guide me through my first meeting. Ask before joining or recording.
-
-<details>
-<summary><strong>Expand to copy the setup prompt</strong></summary>
-
 ```text
 GitHub: jaylooloomi
-Project name:
-open-meeting-agent
-Folder: docs/guides
+App: open-meeting-agent
+Dir: docs/guides
 File: agent-setup.md
 
-Follow this guide:
-1. Check my agent.
-2. Install if needed.
-3. Verify setup.
-4. Guide my first call.
-
-Before joining or
-recording, ask me.
+Use this setup guide.
+Install if needed.
+Verify my setup.
+Guide my first call.
+Ask before joining.
+Ask before recording.
 ```
-
-</details>
 
 First-time setup requires internet access. [Copy from the website](https://jaylooloomi.github.io/open-meeting-agent/#install) · [Manual install](#install)
 
