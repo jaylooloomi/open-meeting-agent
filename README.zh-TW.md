@@ -8,7 +8,7 @@
   <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="最新 GitHub 發行版"></a>
   <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010%2F11%20x64&amp;color=64748b&amp;style=flat" alt="平台：Windows 10 或 11，x64"></a>
   <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=agent&amp;message=Codex%20%2B%20Claude%20Code%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="支援 Codex、Claude Code 與 Antigravity"></a>
-  <a href="docs/releases/v0.3.20.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=639%20passing%20(v0.3.20)&amp;color=brightgreen&amp;style=flat" alt="v0.3.20 離線單元測試 639 項通過"></a>
+  <a href="docs/releases/v0.3.21.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=640%20passing%20(v0.3.21)&amp;color=brightgreen&amp;style=flat" alt="v0.3.21 離線單元測試 640 項通過"></a>
   <a href="#相容性與限制"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="介面語言：繁體中文、英文、日文、韓文"></a>
   <a href="README.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=English&amp;color=22c55e&amp;style=flat" alt="Switch to English README"></a>
 </p>
@@ -147,16 +147,16 @@ npm run setup -- --target codex
 
 ## 驗證狀態
 
-以下只列出儲存庫中有紀錄的內容。資料來源為 v0.3.20 發行說明：
+以下只列出儲存庫中有紀錄的內容。資料來源為 v0.3.21 發行說明：
 
 | 已驗證 | 尚未驗證 |
 | --- | --- |
-| 639 項離線單元測試通過，安裝檔也在乾淨的 Windows 環境檢查過。 | 真人雙端 Google Meet 通話驗收：雙向實際聽到聲音、主持與加入角色互換，以及與一般 Chrome 的對照。 |
+| 640 項離線單元測試通過，安裝檔也在乾淨的 Windows 環境檢查過。 | 真人雙端 Google Meet 通話驗收：雙向實際聽到聲音、主持與加入角色互換，以及與一般 Chrome 的對照。 |
 | Windows Chrome 命令列檢查、本機與遠端音軌擷取，以及模擬會議逐字稿。 | 正式環境的實際頁面行為。字幕與音訊峰值不代表人實際聽到的效果。 |
 
 上方介紹影片與動畫 GIF 使用虛構範例資料展示流程，不代表獨立的實測基準。本頁不包含特定會議的數據。
 
-來源：[v0.3.20 發行說明](docs/releases/v0.3.20.md) · [Windows Meet 驗證紀錄](docs/qa/validation/windows-meet-verification.md)
+來源：[v0.3.21 發行說明](docs/releases/v0.3.21.md) · [Windows Meet 驗證紀錄](docs/qa/validation/windows-meet-verification.md)
 
 ## 為什麼需要它
 
@@ -305,7 +305,7 @@ npm run test:integration # 整合測試
 
 ### 改名相容性
 
-目前 Windows 發行版：**v0.3.20**，詳見[發行說明](docs/releases/v0.3.20.md)。
+目前 Windows 發行版：**v0.3.21**，詳見[發行說明](docs/releases/v0.3.21.md)。
 
 `open-meeting-agent` 先前名為 `open-meet-agent` / Duck Meeting。既有 Windows 安裝保留應用程式 ID 與 `DuckMeeting` 安裝與資料目錄，因此升級時會議紀錄會保留。Skill／plugin ID 與 `OPENMEETING_*` 環境變數仍是支援的相容介面。若舊版更新程式拒絕改名後的下載網址，請從 Releases 下載最新安裝程式，並覆蓋安裝到既有應用程式上；請勿解除安裝或刪除其資料目錄。
 
