@@ -42,6 +42,15 @@ https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-se
 
 首次安裝需要網路。[查看安裝指南](docs/guides/agent-setup.md) · [官網複製提示詞](https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#install) · [手動安裝](#安裝)
 
+## 觀看操作教學
+
+用一場會議看完整個流程：貼上連結、入會、查看即時逐字稿、對照原文檢查會議紀錄，最後修改郵件草稿。
+
+<p align="center">
+  <a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#tutorial"><img src="docs/media/open-meeting-agent-tutorial-zh-TW.jpg" width="900" alt="操作教學影片封面：記錄你的第一場會議。標題與播放鈕後方是 Open Meeting Agent 工作台。"></a><br>
+  <sub><a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#tutorial">觀看 2 分鐘教學，可選章節</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/assets/media/open-meeting-agent-tutorial-zh-TW.mp4">開啟 MP4</a> · 中文旁白與字幕，會議內容皆為虛構。</sub>
+</p>
+
 ## 同一場會議，交給不同的 Agent 接手
 
 今天請 Claude Code 記錄客戶會議，明天再請 Codex 對照程式碼，確認哪些需求已經實作。兩個 Agent 都能讀取同一份逐字稿，免匯出、免重錄。

@@ -35,6 +35,13 @@ section.block h2 {font-size:clamp(25px,3vw,36px);letter-spacing:-.03em;line-heig
 #demo h2:after {content:"";flex:1;height:1px;background:#c8dad1}
 .video-frame,.shot img {width:100%;border-radius:20px;box-shadow:0 12px 30px -16px #164f4144}
 video {aspect-ratio:16/9}
+#tutorial {border:none;padding-top:0}
+.chapters:not([hidden]) {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.chapters button {min-height:44px;padding:8px 16px;border:1px solid #b9d3c7;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chapters button:hover {background:#e2f3eb}
+.chapters button[aria-current] {background:#103e36;border-color:#103e36;color:#fff}
+.chapters button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.chapters time {opacity:.75;margin-right:6px;font-variant-numeric:tabular-nums}
 .shot {margin-bottom:32px}
 .shot figcaption {text-align:center}
 .cards {grid-template-columns:repeat(3,1fr)}

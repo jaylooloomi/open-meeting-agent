@@ -81,7 +81,7 @@
         <div class="eyebrow"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg> Windows 10 / 11 · x64</div>
         <h1 id="hero-title">會議記錄，<br><em>交給你的 AI。</em></h1>
         <p class="lead">用 Google Meet、Teams 或麥克風記錄會議。逐字稿存在你的電腦，換個 Agent 也能接手整理決議、追蹤待辦。</p>
-        <div class="actions"><a href="#demo"><span aria-hidden="true">▶</span> 觀看 20 秒介紹</a><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows 版 ↓</a></div>
+        <div class="actions"><a href="#demo"><span aria-hidden="true">▶</span> 觀看 20 秒介紹</a><a href="#tutorial">2 分鐘操作教學</a><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows 版 ↓</a></div>
       </div>
       <div class="start" id="install">
         <div class="start-top"><img src="../assets/duck-meeting-icon.svg" width="44" height="44" alt=""><h2>一句話開始使用</h2></div>
@@ -102,6 +102,25 @@
         </video>
       </div>
       <p class="caption" id="demo-caption">20 秒介紹影片（含聲音，MP4）。動畫使用虛構的會議資料。</p>
+    </section>
+
+    <section class="block" id="tutorial" aria-labelledby="tutorial-title">
+      <h2 id="tutorial-title">一步一步記錄第一場會議</h2>
+      <div class="video-frame">
+        <video id="tutorial-video" poster="../assets/media/open-meeting-agent-tutorial-zh-TW.jpg" controls preload="none" playsinline aria-describedby="tutorial-caption">
+          <source src="../assets/media/open-meeting-agent-tutorial-zh-TW.mp4" type="video/mp4">
+          你的瀏覽器無法播放此影片。<a href="../assets/media/open-meeting-agent-tutorial-zh-TW.mp4">下載 MP4</a>
+        </video>
+      </div>
+      <div class="chapters" role="group" aria-label="教學章節" hidden>
+        <button type="button" data-start="0.0"><time>0:00</time>貼上連結</button>
+        <button type="button" data-start="18.5"><time>0:18</time>入會</button>
+        <button type="button" data-start="37.4"><time>0:37</time>即時逐字稿</button>
+        <button type="button" data-start="56.4"><time>0:56</time>會議整理</button>
+        <button type="button" data-start="80.7"><time>1:20</time>核對原文</button>
+        <button type="button" data-start="96.5"><time>1:36</time>後續郵件</button>
+      </div>
+      <p class="caption" id="tutorial-caption">2 分鐘操作教學，附中文旁白與字幕（MP4）。工作台是 v0.3.19 的實際介面；對話、登入與等候室為示意畫面，會議內容皆為虛構。</p>
     </section>
 
     <section class="block" id="use-cases" aria-labelledby="use-cases-title">
@@ -229,5 +248,6 @@
   </div>
 </footer>
 <script src="../assets/quick-start.js"></script>
+<script src="../assets/tutorial.js"></script>
 </body>
 </html>

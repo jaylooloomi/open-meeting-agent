@@ -12,6 +12,10 @@ const out = path.join(root, '_site');
 const copies = [
   ['docs/media/open-meeting-agent-intro-en.mp4', 'assets/media/open-meeting-agent-intro-en.mp4'],
   ['docs/media/open-meeting-agent-intro-zh-TW.mp4', 'assets/media/open-meeting-agent-intro-zh-TW.mp4'],
+  ['docs/media/open-meeting-agent-tutorial-en.mp4', 'assets/media/open-meeting-agent-tutorial-en.mp4'],
+  ['docs/media/open-meeting-agent-tutorial-en.jpg', 'assets/media/open-meeting-agent-tutorial-en.jpg'],
+  ['docs/media/open-meeting-agent-tutorial-zh-TW.mp4', 'assets/media/open-meeting-agent-tutorial-zh-TW.mp4'],
+  ['docs/media/open-meeting-agent-tutorial-zh-TW.jpg', 'assets/media/open-meeting-agent-tutorial-zh-TW.jpg'],
   ['docs/images/open-meeting-agent-v0.3.19/workspace-en.png', 'assets/shots/workspace-en.png'],
   ['docs/images/open-meeting-agent-v0.3.19/workspace-zh-TW.png', 'assets/shots/workspace-zh-TW.png'],
   ['docs/images/duck-meeting-icon.svg', 'assets/duck-meeting-icon.svg'],

@@ -1,0 +1,146 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:UI;src:url('../../src/workspace/web/fonts/roboto-variable.ttf');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#07111d;color:#eaf2fb;font-family:UI,'Microsoft JhengHei UI','Microsoft JhengHei',sans-serif}
+#top{position:absolute;left:160px;right:160px;top:0;height:92px;display:flex;align-items:center;gap:20px}
+#title{font-size:34px;font-weight:700;white-space:nowrap}
+#label{font-size:18px;color:#a9bdd1;border:1px solid #33506a;border-radius:99px;padding:4px 14px;white-space:nowrap}
+#chapters{margin-left:auto;display:flex;gap:10px}
+#chapters i{width:64px;height:7px;border-radius:9px;background:#22384d;overflow:hidden;display:block}
+#chapters b{display:block;height:100%;background:#5fe0c3;width:0}
+#frame{position:absolute;left:160px;top:92px;width:1600px;height:900px;border-radius:16px;overflow:hidden;background:#0c1928;box-shadow:0 0 0 1px #2b4359}
+.layer{position:absolute;inset:0;opacity:0}
+#world{transform-origin:0 0}
+#world img{position:absolute;inset:0;width:1600px;height:900px}
+.ring{position:absolute;border:4px solid #ffcf62;border-radius:12px;opacity:0;box-shadow:0 0 0 2000px #040a1200}
+#caption{position:absolute;left:80px;right:80px;top:992px;height:88px;display:grid;place-items:center;text-align:center;font-size:33px;font-weight:500;line-height:1.25}
+#cursor{position:absolute;left:0;top:0;width:44px;height:44px;opacity:0;filter:drop-shadow(0 3px 5px #000a)}
+#pulse{position:absolute;width:70px;height:70px;margin:-35px;border-radius:50%;border:5px solid #ffcf62;opacity:0}
+#mock{padding:0}
+.center{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:26px;background:radial-gradient(circle at 50% 30%,#124238 0,#0c1928 62%)}
+.center img{width:210px}
+.center h1{font-size:84px;letter-spacing:-2px}
+.center p{font-size:36px;color:#c4d5e5}
+.flow{display:flex;align-items:center;gap:18px;font-size:29px;margin-top:18px}
+.flow span{background:#173349;padding:16px 28px;border-radius:14px}
+.flow em{color:#5fe0c3;font-style:normal}
+.bar{height:66px;background:#13263a;display:flex;align-items:center;gap:12px;padding:0 26px;font-size:23px;color:#c4d5e5}
+.bar u{width:15px;height:15px;border-radius:50%;background:#3d5870}
+.bar strong{margin-left:14px;color:#eaf2fb;font-weight:600}
+.agents{margin-left:auto;display:flex;gap:10px}
+.agents span{padding:6px 16px;border-radius:9px;background:#1d3750;font-size:21px}
+.chat{height:834px;padding:44px 150px 0;position:relative}
+.bubble{margin-left:auto;width:fit-content;max-width:1080px;background:#255ad8;border-radius:22px 22px 5px;padding:22px 32px;font-size:33px;line-height:1.4;overflow-wrap:anywhere}
+.agent{margin-top:32px;font-size:31px;display:grid;gap:20px;justify-items:start}
+.agent div{display:flex;gap:18px;align-items:center}
+.tick{color:#5fe0c3;font-weight:700}
+.input{position:absolute;left:150px;right:150px;bottom:44px;height:98px;border:2px solid #38546d;border-radius:20px;background:#13263a;display:flex;align-items:center;padding:0 22px 0 32px;font-size:33px}
+.input .ph{color:#8ba3b9}
+.input button{margin-left:auto;width:62px;height:62px;border-radius:50%;border:0;background:#5fe0c3;color:#07231d;font-size:32px;font-weight:800}
+.caret{display:inline-block;width:3px;height:38px;background:#5fe0c3;vertical-align:-7px;margin-left:3px}
+.chip{background:#173349;border-radius:14px;padding:14px 24px}
+table{border-collapse:collapse;font-size:28px;background:#13263a;border-radius:14px;overflow:hidden}
+td,th{padding:16px 30px;text-align:left}th{background:#1a3349;color:#b7cadb;font-weight:500}
+.un{color:#ffcf62}
+.browser{height:834px;background:#eef3f7;color:#142534;display:grid;place-items:center}
+.card{background:#fff;border-radius:26px;box-shadow:0 18px 50px #1c37502b;padding:52px 64px;width:760px}
+.card h2{font-size:42px;margin-bottom:10px}.card p{font-size:27px;color:#486072}
+.field{border:2px solid #9cb0c0;border-radius:12px;height:78px;margin-top:26px;display:flex;align-items:center;padding:0 24px;font-size:29px}
+.card .go{margin-top:28px;background:#0b6b56;color:#fff;border-radius:12px;height:74px;display:grid;place-items:center;font-size:29px;font-weight:700}
+.note{margin-top:22px;font-size:25px!important;color:#0b6b56!important;font-weight:600}
+.rooms{height:900px;padding:60px 70px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-content:start}
+.room{background:#13263a;border-radius:22px;padding:38px;height:500px;display:grid;justify-items:center;align-content:space-between;text-align:center}
+.room h3{font-size:32px;font-weight:600}.room img{width:120px}
+.room p{font-size:29px}.room .b{height:70px;padding:0 44px;border-radius:12px;background:#255ad8;display:grid;place-items:center;font-size:28px;font-weight:700}
+.room .in{background:#17594b}
+.tell{grid-column:1/3;background:#fff3cf;color:#30270c;border-radius:20px;padding:32px 40px;font-size:33px;font-weight:600;display:flex;gap:22px;align-items:center;justify-content:center}
+.url{font-size:34px!important;background:#173349;border-radius:14px;padding:20px 34px;color:#eaf2fb!important}
+#poster{position:absolute;inset:0;display:none;background:linear-gradient(90deg,#07111d 0,#07111df5 56%,#07111d40);padding:0 130px;align-content:center;gap:34px}
+#poster img{width:130px}#poster h1{font-size:112px;line-height:1.12;letter-spacing:-3px;max-width:1150px}
+#poster p{font-size:44px;color:#d3e1ed}
+#poster .play{width:170px;height:170px;border-radius:50%;background:#ffcf62;display:grid;place-items:center}
+#poster .play:after{content:'';border-left:62px solid #10251f;border-block:38px solid transparent;margin-left:16px}
+</style></head><body>
+<div id="top"><div id="title"></div><div id="label"></div><div id="chapters"></div></div>
+<div id="frame"><div id="ui" class="layer"><div id="world" class="layer" style="opacity:1"><img id="under"><img id="over"></div><div class="ring" id="ring"></div></div><div id="mock" class="layer"></div><div id="pulse"></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z" fill="#fff" stroke="#0b1826" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div id="caption"></div>
+<div id="poster"><img src="../../docs/images/duck-meeting-icon.svg"><h1></h1><p></p><div class="play"></div></div>
+<script>
+const $=id=>document.getElementById(id),clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x)),mix=(a,b,k)=>a+(b-a)*k;
+const DUCK='../../docs/images/duck-meeting-icon.svg';
+let D,zh,base,cache=new Map();
+const L=(en,z)=>zh?z:en,show=(t,at)=>`style="opacity:${ease((t-at)/.35)};transform:translateY(${mix(14,0,ease((t-at)/.35))}px)"`;
+window.init=(data,uiBase)=>{D=data;base=uiBase;zh=D.lang==='zh-TW';document.documentElement.lang=D.lang;
+  $('chapters').innerHTML=D.chapters.map(()=>'<i><b></b></i>').join('');
+  $('poster').querySelector('h1').textContent=L('Record your first meeting','記錄你的第一場會議');
+  $('poster').querySelector('p').textContent=L('Step-by-step tutorial','操作教學')+' · '+Math.floor(D.duration/60)+':'+String(Math.floor(D.duration%60)).padStart(2,'0');};
+async function image(name){if(!cache.has(name)){const i=new Image();i.src=`${base}/${name}.png`;cache.set(name,i);await i.decode();if(cache.size>4)cache.delete(cache.keys().next().value);}return `${base}/${name}.png`;}
+async function put(el,src){if(el.getAttribute('src')!==src){el.src=src;await el.decode();}}
+const last=(list,t)=>{let i=0;list.forEach((x,n)=>{if(t>=x[0])i=n;});return i;};
+const target=(name,s)=>{if(!name)return {s:1,x:0,y:0};const b=D.boxes[name],cx=b.x+b.width/2,cy=b.y+b.height/2;return {s,x:Math.min(0,Math.max(1600-1600*s,800-cx*s)),y:Math.min(0,Math.max(900-900*s,450-cy*s))};};
+// Real interface: shots [time,image], cams [time,box,scale], moves [time,box,click?], ring [from,to,box].
+async function ui(t,{shots,cams=[[0,null,1]],moves=[],rings=[]}){
+  const n=last(shots,t),k=n?ease((t-shots[n][0])/.22):1;
+  await put($('under'),await image(shots[Math.max(0,n-1)][1]));await put($('over'),await image(shots[n][1]));$('over').style.opacity=k;
+  const c=last(cams,t),to=target(cams[c][1],cams[c][2]),from=c?target(cams[c-1][1],cams[c-1][2]):to,q=ease((t-cams[c][0])/.9);
+  const v={s:mix(from.s,to.s,q),x:mix(from.x,to.x,q),y:mix(from.y,to.y,q)};
+  $('world').style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`;
+  const pos=name=>{const b=D.boxes[name];return {x:(b.x+b.width/2)*v.s+v.x,y:(b.y+b.height/2)*v.s+v.y};};
+  $('ring').style.opacity=0;
+  for(const [a,z,name] of rings)if(t>=a&&t<=z){const b=D.boxes[name],p=8;Object.assign($('ring').style,{left:b.x*v.s+v.x-p+'px',top:b.y*v.s+v.y-p+'px',width:b.width*v.s+2*p+'px',height:b.height*v.s+2*p+'px',opacity:Math.min(ease((t-a)/.25),ease((z-t)/.25))});}
+  pointer(t,moves.map(([at,name,click])=>[at,name?pos(name):{x:1250,y:820},click]));
+}
+// Each move arrives 0.75s after its time and, when marked, clicks 0.2s later.
+function pointer(t,moves){
+  $('cursor').style.opacity=0;$('pulse').style.opacity=0;if(!moves.length||t<moves[0][0])return;
+  const n=last(moves,t),to=moves[n][1],from=n?moves[n-1][1]:{x:1150,y:860},k=ease((t-moves[n][0])/.75),x=mix(from.x,to.x,k),y=mix(from.y,to.y,k);
+  const r=(t-moves[n][0]-.95)/.45;
+  $('cursor').style.opacity=n?1:ease((t-moves[0][0])/.2);$('cursor').style.transform=`translate(${x-6}px,${y-4}px) scale(${moves[n][2]&&r>-.2&&r<.3?.86:1})`;
+  if(moves[n][2]&&r>=0&&r<=1)Object.assign($('pulse').style,{left:to.x+'px',top:to.y+'px',opacity:1-r,transform:`scale(${.4+r})`});
+}
+const bar=(name,extra='')=>`<div class="bar"><u></u><u></u><u></u><strong>${name}</strong>${extra}</div>`;
+const agents=`<div class="agents"><span>Codex</span><span>Claude Code</span><span>Antigravity</span></div>`;
+const step=(t,at,text)=>`<div ${show(t,at)}><span class="tick">✓</span>${text}</div>`;
+function chat(t,message,{type,sent,reply}){
+  const typed=message.slice(0,Math.floor(message.length*clamp((t-type)/(sent-type-.9)))),done=t>=sent;
+  $('mock').innerHTML=bar(L('Your AI agent','你的 AI Agent'),agents)+`<div class="chat">${done?`<div class="bubble" ${show(t,sent)}>${message}</div><div class="agent">${reply}</div>`:''}
+    <div class="input">${done||!typed?`<span class="ph">${L('Message your agent…','輸入訊息…')}</span>`:`<span>${typed}<i class="caret"></i></span>`}<button>↑</button></div></div>`;
+  pointer(t,t<sent+.6?[[sent-.95,{x:1397,y:807},true]]:[]);
+}
+const scenes={
+  intro(t,c){$('mock').innerHTML=`<div class="center"><img src="${DUCK}"><h1>Open Meeting Agent</h1><p>${L('Record a meeting and get your notes','記錄一場會議，整理成會議紀錄')}</p><div class="flow">${L('Paste a link|Live transcript|Notes|Email draft','貼上連結|即時逐字稿|會議整理|郵件草稿').split('|').map((x,i)=>`${i?`<em ${show(t,c[1]+i*.55)}>→</em>`:''}<span ${show(t,c[1]+i*.55)}>${x}</span>`).join('')}</div></div>`;},
+  paste(t,c){chat(t,L('Record this meeting https://meet.google.com/abc-defg-hij','記錄這場會議 https://meet.google.com/abc-defg-hij'),{type:.9,sent:c[1]-.1,reply:
+    `${step(t,c[1]+.8,L('Opening a dedicated window for the meeting','正在開啟會議專用視窗'))}<div ${show(t,c[1]+1.7)}><span class="chip">Google Meet</span><span class="chip">Microsoft Teams</span></div>`});},
+  signin(t,c){const dots='•'.repeat(Math.floor(10*clamp((t-c[1]-1)/1.6)));$('mock').innerHTML=bar(L('Dedicated Chrome window','專用 Chrome 視窗'))+`<div class="browser"><div class="card" ${show(t,.5)}><h2>${L('Sign in','登入')}</h2><p>${L('to continue to your meeting','繼續前往會議')}</p><div class="field">recorder@example.com</div><div class="field">${dots||`<span style="color:#667d8f">${L('Password','密碼')}</span>`}</div><div class="go">${L('Next','下一步')}</div><p class="note" ${show(t,c[1]+.3)}>${L('You enter the password and verification yourself.','密碼和驗證由你親自完成。')}</p></div></div>`;
+    pointer(t,[[c[1],{x:760,y:470},true],[c[1]+2.8,{x:800,y:577},true]]);},
+  admit(t,c){const ok=[c[1]+1.5,c[1]+2.8],room=(name,i)=>`<div class="room"><h3>${name}</h3><img src="${DUCK}"><p>${t>=ok[i]?L('The recorder has joined','記錄端已加入'):L('The recorder is waiting to join','記錄端正在等候加入')}</p><div class="b ${t>=ok[i]?'in':''}">${t>=ok[i]?'✓ '+L('Admitted','已允許'):L('Admit','允許加入')}</div></div>`;
+    $('mock').innerHTML=`<div class="rooms">${room('Google Meet',0)}${room('Microsoft Teams',1)}<div class="tell" ${show(t,c[0]+.6)}>${L('“This meeting will be recorded and transcribed. Is everyone OK with that?”','「這場會議會錄音，並轉成逐字稿。大家都同意嗎？」')}</div></div>`;
+    pointer(t,[[ok[0]-.95,{x:424,y:488},true],[ok[1]-.95,{x:1176,y:488},true]]);},
+  live:(t,c)=>ui(t,{shots:[[0,'live-0'],[1.6,'live-1'],[3.2,'live-2'],[c[1]+1.3,'live-3'],[c[2]+1,'live-4']],cams:[[0,null,1],[c[1]-.6,'live-row-1',1.55]],rings:[[c[1]+.7,c[2],'live-row-1-translation']]}),
+  star:(t,c)=>ui(t,{shots:[[0,'live-4'],[c[1]+1,'starred']],cams:[[0,'live-row-1',1.55],[.2,'star',1.55]],moves:[[c[1]-.1,'star',true]]}),
+  finish(t,c){chat(t,L('The meeting is over. Please write the notes.','會議結束了，請幫我整理會議紀錄。'),{type:.7,sent:c[1]-.7,reply:
+    `${step(t,c[1],L('Read the transcript and starred lines','讀取逐字稿和標記的重點'))}${step(t,c[1]+1.3,L('Write a summary, decisions and tasks','整理摘要、決議和待辦'))}${step(t,c[1]+2.6,L('Link each one to its source','逐項附上原文來源'))}<div ${show(t,c[2])}><table><tr><th>${L('Task','待辦')}</th><th>${L('Owner','負責人')}</th><th>${L('Due','期限')}</th></tr><tr><td>${L('Confirm the release date','確認正式上線日期')}</td><td class="un">${L('Unspecified','未指定')}</td><td class="un">${L('Unspecified','未指定')}</td></tr></table></div>`});},
+  review:(t,c)=>ui(t,{shots:[[0,'results'],[c[1]+2,'results-actions']],cams:[[0,null,1],[c[1]-.4,'notes-summary',1.5]]}),
+  source:(t,c)=>ui(t,{shots:[[0,'results-actions'],[c[0]+3,'quote-dialog'],[c[1]+1.7,'located']],cams:[[0,'quote',1.5],[c[0]+2.9,'locate',1.12],[c[1]+1.6,'located-row',1.4]],moves:[[c[0]+1.9,'quote',true],[c[1]+.5,'locate',true]],rings:[[c[1]+2.7,99,'located-row']]}),
+  play:(t,c)=>ui(t,{shots:[[0,'located'],...[0,1,2,3,4].map(i=>[c[1]-.4+i,`playing-${i}`])],cams:[[0,'located-row',1.4],[c[1]+.1,'player',1.4]],moves:[[c[1]-1.6,'play-time',true]],rings:[[c[1]+1,99,'player']]}),
+  mail:(t,c)=>ui(t,{shots:[[0,'results'],[1.5,'mail-0'],[2.3,'mail-select'],...Array.from({length:10},(_,i)=>[2.8+i*.16,`mail-type-${i}`]),[c[1]-.2,'mail-before-save'],[c[1]+1.2,'mail-saved']],cams:[[0,null,1],[1.4,'mail-body',1.5],[c[1]-.2,'mail-save',1.5]],moves:[[.5,'mail-tab',true],[1.6,'mail-body',true],[c[1]+.1,'mail-save',true]]}),
+  send(t,c){chat(t,L('Send the latest draft to team@example.com','請把最新草稿寄到 team@example.com'),{type:.7,sent:c[1]-1.6,reply:
+    `${step(t,c[1]-1,L('Read the latest saved draft','讀取最新儲存的草稿'))}${step(t,c[1]-.1,L('Check the recipient: team@example.com','核對收件人：team@example.com'))}${step(t,c[1]+.8,L('Hand it to your connected mailbox tool','交給你已連接的郵件工具'))}`});},
+  outro(t,c){$('mock').innerHTML=`<div class="center"><img src="${DUCK}"><h1>${L('Try it with your next meeting','下一場會議，就試試看')}</h1><p ${show(t,c[1])}>${L('Copy the setup prompt from the README or website','到 README 或官網複製安裝提示詞')}</p><p class="url" ${show(t,c[1]+.6)}>github.com/jaylooloomi/open-meeting-agent</p></div>`;}
+};
+const real=new Set(['live','star','review','source','play','mail']);
+window.setTime=async T=>{
+  let n=0;D.scenes.forEach((s,i)=>{if(T>=s.start)n=i;});const s=D.scenes[n],t=T-s.start,isUi=real.has(s.id);
+  $('title').textContent=s.title;$('label').textContent=isUi?L('Real interface · fictional data','實際介面 · 虛構資料'):L('Illustration','示意畫面');
+  D.chapters.forEach((c,i)=>{$('chapters').children[i].firstChild.style.width=100*clamp((T-c.start)/(c.end-c.start))+'%';});
+  const cue=s.cues.findLast(c=>t>=c.start-.1);$('caption').textContent=cue?cue.text:'';
+  $('ui').style.opacity=isUi?1:0;$('mock').style.opacity=isUi?0:1;$('ring').style.opacity=0;$('cursor').style.opacity=0;$('pulse').style.opacity=0;if(isUi)$('mock').innerHTML='';
+  await scenes[s.id](t,s.cues.map(c=>c.start));
+  const same=n&&real.has(D.scenes[n-1].id)&&isUi;$('frame').style.opacity=same?1:mix(.0,1,ease(t/.3));
+  await Promise.all([...document.images].filter(i=>i.getAttribute('src')&&!i.complete).map(i=>i.decode()));
+};
+window.setPoster=async()=>{const s=D.scenes.find(x=>x.id==='review');await setTime(s.start+1.5);$('poster').style.display='grid';$('caption').textContent='';};
+</script></body></html>
