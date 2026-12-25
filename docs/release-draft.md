@@ -32,9 +32,9 @@ Dropped from the existing `package.json` keywords on purpose: `developer-tools`,
 
 ## Items to confirm before publishing
 
-1. **Version and tag.** Choose `vX.Y.Z`. The current source is v0.3.19 (`package.json` and release notes).
+1. **Version and tag.** Choose `vX.Y.Z`. The current source is v0.3.20 (`package.json` and release notes).
 2. **Mascot mismatch.** The reused hero and review illustrations show an orange octopus mascot, while the project logo (`docs/images/duck-meeting-icon.svg`) is a duck. Decide whether to keep the octopus artwork or make a duck version.
-3. **Test count badge.** The badge shows `630 passing (v0.3.19)`, taken from the v0.3.19 release notes. Update it on the next release.
+3. **Test count badge.** The badge shows `639 passing (v0.3.20)`, taken from the v0.3.20 release notes. Update it on the next release.
 4. **Default entry mute.** The FAQ says a normal Meet join starts muted and the user can unmute after admission. This comes from `docs/guides/participant-audio.md`; confirm it still matches the code.
 5. **Demo GIF.** Optional. A short recording would help the "How it works" section.
 6. **Screenshots.** The workspace and notes screenshots are v0.3.17. Replace them when the UI changes.

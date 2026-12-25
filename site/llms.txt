@@ -1,8 +1,8 @@
 # Open Meeting Agent
 
-> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.19 (Windows 10/11 x64). The project was formerly named Duck Meeting (old repository name i-want-to-duck-meeting, now redirecting to jaylooloomi/open-meeting-agent); it is the same project.
+> Open Meeting Agent is a free Windows tool for local meeting notes with Codex, Claude Code and Antigravity. It records Google Meet and Microsoft Teams calls through a dedicated Chrome window, saves recordings and transcripts on the user's computer, and lets the user's already signed-in Agent write decisions, action items and an email draft. It is licensed under the Open Meeting Agent Community License 1.0, which is not MIT. Current release: v0.3.20 (Windows 10/11 x64). The project was formerly named Duck Meeting (old repository name i-want-to-duck-meeting, now redirecting to jaylooloomi/open-meeting-agent); it is the same project.
 
-Open Meeting Agent is not a hosted service. Live translation sends text to Google Translate when enabled, and summaries send the meeting text to the Agent the user chose. Google Meet and Teams joins need the user's sign-in or host admission when required. The published installer targets Windows x64 only; other platforms are not verified. Live two-endpoint Google Meet call acceptance is still pending in v0.3.19.
+Open Meeting Agent is not a hosted service. Live translation sends text to Google Translate when enabled, and summaries send the meeting text to the Agent the user chose. Google Meet and Teams joins need the user's sign-in or host admission when required. The published installer targets Windows x64 only; other platforms are not verified. Live two-endpoint Google Meet call acceptance is still pending in v0.3.20.
 
 ## Website
 
@@ -26,7 +26,7 @@ Open Meeting Agent is not a hosted service. Live translation sends text to Googl
 - [Antigravity guide](https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/antigravity.md): portable Skill and CLI setup.
 - [Architecture: Agent workflow](https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/architecture/agent-architecture.md): how the local CLI, dedicated Chrome window, local ASR, translation and the Agent fit together.
 - [Architecture: tech stack](https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/architecture/tech-stack.md): components and dependencies.
-- [v0.3.19 release notes](https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.19.md): what was verified and what was not.
+- [v0.3.20 release notes](https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.20.md): what was verified and what was not.
 - [Licensing](https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/licensing.md): current Open Meeting Agent Community License 1.0 (not MIT); personal, internal and commercial use rules; releases through v0.3.17 keep MIT permissions.
 
 ## Source and downloads

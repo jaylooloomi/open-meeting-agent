@@ -8,7 +8,7 @@ Capture decisions, tasks and email drafts from Google Meet, Teams or in-person m
   <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a>
   <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010%2F11%20x64&amp;color=64748b&amp;style=flat" alt="Platform: Windows 10 or 11, x64"></a>
   <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=agent&amp;message=Codex%20%2B%20Claude%20Code%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Works with Codex, Claude Code and Antigravity"></a>
-  <a href="docs/releases/v0.3.19.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=630%20passing%20(v0.3.19)&amp;color=brightgreen&amp;style=flat" alt="630 offline unit tests passing in v0.3.19"></a>
+  <a href="docs/releases/v0.3.20.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=639%20passing%20(v0.3.20)&amp;color=brightgreen&amp;style=flat" alt="639 offline unit tests passing in v0.3.20"></a>
   <a href="#compatibility-and-limitations"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: Traditional Chinese, English, Japanese, Korean"></a>
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
@@ -150,16 +150,16 @@ More detail: [meeting workflows](docs/guides/meeting-workflows.md) · [transcrip
 
 ## Verification status
 
-We only list what the repository records. The release notes for v0.3.19 say:
+We only list what the repository records. The release notes for v0.3.20 say:
 
 | Verified | Not yet verified |
 | --- | --- |
-| 630 offline unit tests and 36 related offline integration tests pass. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
+| 639 offline unit tests pass, and the installer is checked on clean Windows. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
 | Windows Chrome command-line checks, local and remote audio-track capture, and simulated meeting transcripts. | Live production DOM behavior. Captions and audio peaks do not prove the call sounded right to a person. |
 
 The animation and video above use fictional fixture data rather than an independent field benchmark. Numbers from specific meetings are not included here.
 
-Source: [v0.3.19 release notes](docs/releases/v0.3.19.md) · [Windows Meet verification record](docs/qa/validation/windows-meet-verification.md)
+Source: [v0.3.20 release notes](docs/releases/v0.3.20.md) · [Windows Meet verification record](docs/qa/validation/windows-meet-verification.md)
 
 ## Why
 
@@ -308,7 +308,7 @@ When run from a source checkout, meetings and settings are stored in `.local/`, 
 
 ### Rename compatibility
 
-Current Windows release: **v0.3.19** — [release notes](docs/releases/v0.3.19.md).
+Current Windows release: **v0.3.20** — [release notes](docs/releases/v0.3.20.md).
 
 `open-meeting-agent` was previously named `open-meet-agent` / Duck Meeting. Existing Windows installs keep their application ID and `DuckMeeting` installation and data directories, so upgrades retain meeting records. Skill and plugin IDs and `OPENMEETING_*` environment variables remain supported compatibility interfaces. If an older updater rejects the renamed download URL, download the latest installer from Releases and install over the existing application. Do not uninstall it or delete its data directory.
 
