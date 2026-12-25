@@ -50,7 +50,7 @@ First-time setup requires internet access. [Setup guide](docs/guides/agent-setup
 See one meeting from start to finish: paste the link, join, follow the live transcript, check the notes against the original words, and edit the email draft.
 
 <p align="center">
-  <a href="https://jaylooloomi.github.io/open-meeting-agent/#tutorial"><img src="docs/media/open-meeting-agent-tutorial-en.jpg" width="900" alt="Tutorial video cover: Record your first meeting. The Open Meeting Agent workspace is visible behind the title and play button."></a><br>
+  <a href="https://jaylooloomi.github.io/open-meeting-agent/#tutorial"><img src="src/workspace/web/assets/tutorial/open-meeting-agent-tutorial-en.jpg" width="900" alt="Tutorial video cover: Record your first meeting. The Open Meeting Agent workspace is visible behind the title and play button."></a><br>
   <sub><a href="https://jaylooloomi.github.io/open-meeting-agent/#tutorial">Watch the 2-minute tutorial with chapters</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/assets/media/open-meeting-agent-tutorial-en.mp4">Open the MP4</a> · Narrated, with captions. All meeting data is fictional.</sub>
 </p>
 

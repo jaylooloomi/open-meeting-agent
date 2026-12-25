@@ -1,7 +1,6 @@
 import {taskBoard} from '../notes/task-board.js';
 import {openIssues} from '../notes/open-issues.js';
 import {readSummaryPlan,saveSummaryPlan,summaryInstructions,SUMMARY_TEMPLATES} from '../notes/summary-plan.js';
-import {createHash} from 'node:crypto';
 import {readMeetingPreferences,saveMeetingPreferences,resolveMeetingLanguage,LANGUAGES} from './meeting-preferences.js';
 import {VideoService,readVideo,safeVideoFile} from '../capture/video-recording.js';
 import {summaryItems,setSummarySource} from '../notes/summary-items.js';
@@ -740,16 +739,13 @@ export async function startLiveServer({ meetingsDir, port = 8791, microphone = n
         }
         json({ id: meeting.id, filename: `${meeting.id}-ai-prompt.md`, content: combined }); return;
       }
-      const routes = { '/meeting-tools.js':['meeting-tools.js','text/javascript'], '/meeting-cues.js':['meeting-cues.js','text/javascript'], '/followup.js':['followup.js','text/javascript'], '/tutorial.js':['tutorial.js','text/javascript'], '/tutorial.html':['tutorial.html','text/html'], '/meeting-preferences.js':['meeting-preferences.js','text/javascript'], '/video.js':['video.js','text/javascript'], '/note-sources.js':['note-sources.js','text/javascript'], '/mail.js':['mail.js','text/javascript'], '/locales.js':['locales.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/theme.js':['theme.js','text/javascript'], '/emerald.css':['emerald.css','text/css'], '/assets/duck.svg':['assets/duck.svg','image/svg+xml'], '/assets/chevron.svg':['assets/chevron.svg','image/svg+xml'], '/fonts/roboto-variable.ttf':['fonts/roboto-variable.ttf','font/ttf'], '/fonts/inter-variable.ttf':['fonts/inter-variable.ttf','font/ttf'], '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/microphone.js': ['microphone.js', 'text/javascript'], '/workspace.js':['workspace.js','text/javascript'], '/pcm-worklet.js': ['pcm-worklet.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+      const routes = { '/meeting-tools.js':['meeting-tools.js','text/javascript'], '/meeting-cues.js':['meeting-cues.js','text/javascript'], '/followup.js':['followup.js','text/javascript'], '/tutorial.js':['tutorial.js','text/javascript'], '/assets/tutorial/chapters.json':['assets/tutorial/chapters.json','application/json'], '/meeting-preferences.js':['meeting-preferences.js','text/javascript'], '/video.js':['video.js','text/javascript'], '/note-sources.js':['note-sources.js','text/javascript'], '/mail.js':['mail.js','text/javascript'], '/locales.js':['locales.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/theme.js':['theme.js','text/javascript'], '/emerald.css':['emerald.css','text/css'], '/assets/duck.svg':['assets/duck.svg','image/svg+xml'], '/assets/chevron.svg':['assets/chevron.svg','image/svg+xml'], '/fonts/roboto-variable.ttf':['fonts/roboto-variable.ttf','font/ttf'], '/fonts/inter-variable.ttf':['fonts/inter-variable.ttf','font/ttf'], '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/microphone.js': ['microphone.js', 'text/javascript'], '/workspace.js':['workspace.js','text/javascript'], '/pcm-worklet.js': ['pcm-worklet.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
       for (const file of ['wave-light.png','wave-dark.png','orbit-light.png','orbit-dark.png','ripple-light.png','ripple-dark.png','banner.css','manifest.json','preview.css','preview-light.html','preview-dark.html']) routes['/assets/banners/'+file]=['assets/banners/'+file,file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'application/json'];
+      for (const language of ['en','zh-TW']) for (const [extension,type] of [['mp4','video/mp4'],['jpg','image/jpeg']]) { const file=`assets/tutorial/open-meeting-agent-tutorial-${language}.${extension}`; routes['/'+file]=[file,type]; }
       const asset = routes[url.pathname];
       if (!asset) { res.writeHead(404).end(); return; }
+      if (asset[1]==='video/mp4') { streamAudio(req, res, fileURLToPath(new URL(asset[0], assets)), asset[1]); return; }
       let content=fs.readFileSync(new URL(asset[0], assets));
-      if(asset[0]==='tutorial.html'){
-        const html=content.toString('utf8');
-        const hashes=tag=>[...html.matchAll(new RegExp('<'+tag+'[^>]*>([\\s\\S]*?)</'+tag+'>','g'))].map(match=>"'sha256-"+createHash('sha256').update(match[1].replace(/\r\n?/g,'\n')).digest('base64')+"'").join(' ');
-        res.setHeader('Content-Security-Policy',`default-src 'none'; script-src ${hashes('script')}; style-src ${hashes('style')}; img-src data:; media-src data:; frame-ancestors 'self'`);
-      }
       res.writeHead(200, { 'Content-Type': `${asset[1]}; charset=utf-8` });
       if(asset[0]==='index.html'){
         const version=JSON.parse(fs.readFileSync(new URL('../../package.json',import.meta.url),'utf8')).version;

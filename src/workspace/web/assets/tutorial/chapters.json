@@ -1,0 +1,54 @@
+{
+  "en": [
+    {
+      "start": 0.0,
+      "title": "Paste a link"
+    },
+    {
+      "start": 17.7,
+      "title": "Join"
+    },
+    {
+      "start": 37.0,
+      "title": "Live transcript"
+    },
+    {
+      "start": 55.3,
+      "title": "Notes"
+    },
+    {
+      "start": 78.9,
+      "title": "Check sources"
+    },
+    {
+      "start": 94.1,
+      "title": "Follow up"
+    }
+  ],
+  "zh-TW": [
+    {
+      "start": 0.0,
+      "title": "貼上連結"
+    },
+    {
+      "start": 18.5,
+      "title": "入會"
+    },
+    {
+      "start": 37.4,
+      "title": "即時逐字稿"
+    },
+    {
+      "start": 56.4,
+      "title": "會議整理"
+    },
+    {
+      "start": 80.7,
+      "title": "核對原文"
+    },
+    {
+      "start": 96.5,
+      "title": "後續郵件"
+    }
+  ]
+}

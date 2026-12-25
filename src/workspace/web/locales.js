@@ -80,6 +80,7 @@ window.DuckLocaleCatalog={
  "這份紀錄未列出待確認事項與風險；不代表沒有風險。":["No open questions or risks were listed; this does not establish that none exist.", "未確認事項・リスクの記載がありません。リスクがない意味ではありません。", "미확인 사항·위험이 기재되지 않았으며 위험이 없다는 뜻은 아닙니다."],
 
  "操作教學":["Tutorial","操作チュートリアル","사용 가이드"],
+ "教學章節":["Tutorial chapters","チュートリアルの章","가이드 챕터"],
  "關閉教學":["Close tutorial","チュートリアルを閉じる","가이드 닫기"],
  "從此處播放 ": ["Play from here ", "ここから再生 ", "여기서 재생 "],
  "會議資訊": ["Meeting information", "会議情報", "회의 정보"],

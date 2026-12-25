@@ -26,7 +26,7 @@ npm run test:ui
 | 跨會議待辦欄位錯位、手機溢出 | recent-ui.test.js；followup.test.js |
 | 待辦提示遮住錄音控制 | status-feedback.test.js |
 | 按鈕與文字看不清楚 | control-contrast.test.js |
-| 教學播放完自動重播、控制列不跟主題 | recent-ui.test.js；tutorial.test.js |
+| 教學播放完自動重播、章節列不跟主題、影片語言不跟介面 | recent-ui.test.js；tutorial.test.js |
 | 郵件頁底部按鈕看不到、切頁計數改變 | mail-footer.test.js；mail-draft.test.js |
 | 逐字稿／會議紀錄不能捲動 | transcript-scroll.test.js |
 | 決議／待辦點擊來源定位與高亮 | decision-source.test.js；source-picker.test.js |

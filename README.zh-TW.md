@@ -47,7 +47,7 @@ https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-se
 用一場會議看完整個流程：貼上連結、入會、查看即時逐字稿、對照原文檢查會議紀錄，最後修改郵件草稿。
 
 <p align="center">
-  <a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#tutorial"><img src="docs/media/open-meeting-agent-tutorial-zh-TW.jpg" width="900" alt="操作教學影片封面：記錄你的第一場會議。標題與播放鈕後方是 Open Meeting Agent 工作台。"></a><br>
+  <a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#tutorial"><img src="src/workspace/web/assets/tutorial/open-meeting-agent-tutorial-zh-TW.jpg" width="900" alt="操作教學影片封面：記錄你的第一場會議。標題與播放鈕後方是 Open Meeting Agent 工作台。"></a><br>
   <sub><a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/#tutorial">觀看 2 分鐘教學，可選章節</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/assets/media/open-meeting-agent-tutorial-zh-TW.mp4">開啟 MP4</a> · 中文旁白與字幕，會議內容皆為虛構。</sub>
 </p>
 

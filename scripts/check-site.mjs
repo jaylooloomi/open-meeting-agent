@@ -149,6 +149,13 @@ for (const file of htmlFiles) {
   const byType = type => ld.find(o => o['@type'] === type);
 
   if (isHome) {
+    const lang = file.startsWith('zh-TW/') ? 'zh-TW' : 'en';
+    const expected = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src/workspace/web/assets/tutorial/chapters.json'), 'utf8'))[lang];
+    const shown = [...html.matchAll(/<button[^>]*data-start="([\d.]+)"[^>]*><time>([^<]+)<\/time>([^<]+)</g)];
+    const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    if (shown.length !== expected.length || expected.some((c, i) => Number(shown[i][1]) !== c.start || shown[i][2] !== clock(c.start) || shown[i][3] !== c.title)) {
+      fail(where, 'tutorial chapter buttons do not match chapters.json');
+    }
     const app = byType('SoftwareApplication');
     if (!app) fail(where, 'SoftwareApplication JSON-LD is missing');
     else {

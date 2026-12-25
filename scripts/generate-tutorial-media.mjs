@@ -15,7 +15,8 @@ import {chromium} from 'playwright-core';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const work = path.join(root, 'test/.tmp/tutorial-media');
-const media = path.join(root, 'docs/media');
+// The workspace player, both READMEs and the website all use these files.
+const media = path.join(root, 'src/workspace/web/assets/tutorial');
 const script = JSON.parse(fs.readFileSync(path.join(root, 'scripts/tutorial/script.json'), 'utf8'));
 const reuse = process.argv.includes('--reuse');
 const stills = Number(process.argv.find(a => a.startsWith('--stills='))?.split('=')[1] || 0);
@@ -130,6 +131,10 @@ async function main() {
       await page.screenshot({type: 'jpeg', quality: 86, path: path.join(media, `open-meeting-agent-tutorial-${lang}.jpg`)});
     }));
   } finally { await Promise.all(browsers.map(b => b.close())); }
+
+  // scripts/check-site.mjs reports website chapter buttons that no longer match these times.
+  if (!stills) fs.writeFileSync(path.join(media, 'chapters.json'), JSON.stringify(Object.fromEntries(languages.map(lang =>
+    [lang, plans[lang].data.chapters.map(c => ({start: Number(c.start.toFixed(1)), title: c.title}))])), null, 2) + '\n');
 
   await Promise.all(languages.map(async lang => {
     const {data} = plans[lang];
