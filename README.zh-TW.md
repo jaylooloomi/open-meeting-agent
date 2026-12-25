@@ -25,12 +25,13 @@
 在 Windows 10/11 x64 上，複製這句話貼給能操作本機終端機的 **Codex、Claude Code 或 Antigravity**。
 
 ```text
-請依 GitHub 專案
-jaylooloomi/open-meeting-agent
-的 docs/guides/agent-setup.md
-檢查或安裝目前的 Agent 整合。
-驗證後帶我開始第一次會議，
-入會或錄音前請先問我。
+GitHub: jaylooloomi/
+open-meeting-agent
+請依 docs/guides 下的
+agent-setup.md 指引
+檢查或安裝 Agent 整合，
+驗證後帶我開會。
+入會或錄音前先問我。
 ```
 
 首次安裝需要網路。Agent 會先檢查既有安裝，必要時提示你授權或重開對話。[查看引導流程](docs/guides/agent-setup.md) · [手動安裝](#安裝)

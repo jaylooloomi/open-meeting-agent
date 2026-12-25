@@ -30,6 +30,10 @@ Choose **one** row. Preview with `--dry-run` appended to the command, then run w
 
 ## 3. Verify and resume · 驗證與續接
 
+On Windows use `npm.cmd` if PowerShell blocks the npm script. If Node is missing from PATH, check the standard Node installation directory. When multiple skills exist, verify the intended installation by checking its runtime.json paths before running anything. Keep the same OPENMEETING_HOME across checks if configured.
+
+If script execution is restricted, leave the execution policy unchanged. For a trusted installation, use the absolute nodePath from runtime.json to run bin/openmeeting.js under its repoRoot with the doctor argument. Report the CLI result separately and flag the blocked skill bridge for the user.
+
 Run `node bin/openmeeting.js doctor` from the source checkout. Check exit status, DOCTOR=ok and individual warnings. Separately verify the activated skill/plugin can run its own doctor command. A passing CLI check alone does not prove microphone capture, account access or plugin activation.
 
 If the chat must restart, give the user a handoff with the actual host, checkout path, completed checks and any pending issues. Include this copyable line in their language. On resume repeat the checks, skip completed work and continue at step 4.
