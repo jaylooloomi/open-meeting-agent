@@ -1,7 +1,7 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent 鴨子吉祥物標誌" width="36" height="36"></h1>
 
-<p align="center"><strong>記錄會議，交給你已有的 Agent 整理。</strong><br>
-貼上會議連結，掌握即時對話。散會後帶走決議、待辦與郵件草稿。</p>
+<p align="center"><strong>一個工作區，讓不同的 AI Agent 共用會議紀錄。</strong><br>
+錄製一次，就能在 Codex、Claude Code 和 Antigravity 之間切換，保留過去的會議紀錄。</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="授權：Open Meeting Agent Community License 1.0"></a>
@@ -19,6 +19,15 @@
   <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="戴著耳機的鴨子把六人會議的對話整理成便利貼，再歸納出決議、待辦與郵件草稿。"></a><br>
   <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">點選動畫觀看 20 秒有聲介紹影片 (MP4)</a></sub>
 </p>
+
+## 同一場會議，交給不同的 Agent 接手
+
+今天請 Claude Code 記錄客戶會議，明天再請 Codex 對照程式碼，確認哪些需求已經實作。兩個 Agent 都能讀取同一份逐字稿，免匯出、免重錄。
+
+- **共用工作區。** 讓 Codex、Claude Code 和 Antigravity 在同一台電腦上使用相同的 Open Meeting Agent 資料目錄。
+- **本機保存。** 錄音與逐字稿存放在自己的電腦上。開啟即時翻譯時，文字會送到 Google Translate。產生 AI 摘要時，會議文字會送給你選擇的 Agent。
+- **回查原始發言。** 點選決議的來源連結，跳回對應的逐字稿。有錄音時，還能回放當時的對話。
+- **自由更換 AI。** 換了 AI 供應商，過去的會議紀錄仍可在本機查看，無須搬移資料。
 
 <p align="center"><img src="docs/images/meeting-hero-zh.png" width="900" alt="左右對比的示意圖。左側：專注的女生戴著耳機，在筆記本上寫字，旁邊是視訊會議畫面，桌上堆著便利貼與文件，標語為「專心開會」。右側：橘色章魚吉祥物戴著耳機，旁有麥克風、顯示視訊會議的手機、筆電與附清單的文件，上方浮現發光的音波與紀錄面板，標語為「記錄交給 AI」。"><br>
 <sub>示意圖，非實際截圖。</sub></p>
