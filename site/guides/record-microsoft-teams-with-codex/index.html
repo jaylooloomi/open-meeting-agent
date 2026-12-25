@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Record Microsoft Teams with Codex | Open Meeting Agent</title>
-<meta name="description" content="Codex cannot record a Microsoft Teams call by itself. Open Meeting Agent's Codex skill joins the Teams call, captures two audio tracks and captions on your Windows PC, then Codex writes the notes. Setup, commands, limits and privacy.">
+<meta name="description" content="Codex cannot record Microsoft Teams by itself. Open Meeting Agent's skill records two audio tracks and captions on your PC; Codex writes the notes. Setup and limits.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/">
 <link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Open Meeting Agent">
 <meta property="og:title" content="Record Microsoft Teams with Codex | Open Meeting Agent">
-<meta property="og:description" content="Codex cannot record a Microsoft Teams call by itself. Here is how the Codex skill records the call on your PC and writes the notes.">
+<meta property="og:description" content="Codex cannot record Microsoft Teams by itself. Open Meeting Agent's skill records two audio tracks and captions on your PC; Codex writes the notes. Setup and limits.">
 <meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/">
 <meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Record Microsoft Teams with Codex">
-<meta name="twitter:description" content="Codex cannot record Microsoft Teams by itself. Open Meeting Agent records the call locally and Codex writes the notes.">
+<meta name="twitter:description" content="Codex cannot record Microsoft Teams by itself. Open Meeting Agent's skill records two audio tracks and captions on your PC; Codex writes the notes. Setup and limits.">
 <meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
 
 <script type="application/ld+json">
@@ -33,7 +33,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Record Microsoft Teams with Codex",
-  "description": "Codex cannot record a Microsoft Teams call by itself. Open Meeting Agent's Codex skill joins the Teams call, captures two audio tracks and captions on your Windows PC, then Codex writes the notes. Setup, commands, limits and privacy.",
+  "description": "Codex cannot record Microsoft Teams by itself. Open Meeting Agent's skill records two audio tracks and captions on your PC; Codex writes the notes. Setup and limits.",
   "url": "https://jaylooloomi.github.io/open-meeting-agent/guides/record-microsoft-teams-with-codex/",
   "inLanguage": "en",
   "dateModified": "2026-12-26",
@@ -96,6 +96,10 @@
 
     <section class="block" aria-labelledby="install-title">
       <h2 id="install-title">Install the Codex skill</h2>
+      <p class="intro">Install with one prompt: on Windows 10/11 x64, paste this into <strong>Codex, Claude Code, or Antigravity</strong> with local terminal access.</p>
+      <pre><code>Follow https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md to check or install Open Meeting Agent for my current agent, verify it and guide me through my first meeting, asking before joining or recording.</code></pre>
+      <p>First-time setup requires internet access. Your agent checks for an existing installation and may ask for permissions or a new chat.</p>
+
       <h3>Option A: Windows installer</h3>
       <ol>
         <li>Open the <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">latest GitHub Release</a> and download the Windows installer.</li>
@@ -168,7 +172,7 @@ node bin/openmeeting.js join 'https://teams.live.com/meet/your-meeting-link?p=yo
           <tbody>
             <tr><td>How it is invoked</td><td>The <code>openmeeting</code> skill, by name or by a pasted Teams link. Claude Code uses the <code>/openmeeting:meet</code> plugin command.</td></tr>
             <tr><td>Audio confirmation</td><td>Codex waits for you to confirm the two tracks before it runs <code>audio-confirm</code>. Peak values alone are not enough.</td></tr>
-            <tr><td>Notes template</td><td>Four sections: basic information, discussion, action items, and closing notes. It adds a section for unconfirmed matters and risks, and keeps unspecified owners or deadlines as unspecified.</td></tr>
+            <tr><td>Notes template</td><td>Four sections: basic information, discussion, action items, and an appendix. It adds a section for unconfirmed matters and risks, and keeps unspecified owners or deadlines as unspecified.</td></tr>
             <tr><td>Source links</td><td>Each decision and action item carries the exact source line and time from <code>transcript.jsonl</code>. If a single line cannot be matched, the entry says "not linked" or "time unknown".</td></tr>
             <tr><td>Email draft</td><td>Codex saves a local draft with <code>mail-draft</code>. It is sent only if you explicitly ask for it, and only with a mailbox tool.</td></tr>
             <tr><td>Finding meetings to summarize</td><td>Say <strong>會議紀錄整理</strong> in the chat to list meetings that still lack a summary. Codex does not start on its own without that request.</td></tr>
@@ -202,7 +206,7 @@ node bin/openmeeting.js join 'https://teams.live.com/meet/your-meeting-link?p=yo
             <tr><td>Installer data folder</td><td><code>%LOCALAPPDATA%\DuckMeeting\data</code>. Meetings are under <code>meetings\&lt;MEETING_ID&gt;\</code>.</td></tr>
             <tr><td>Source checkout data folder</td><td>The <code>.local</code> folder in the project, which Git does not track. Setting <code>OPENMEETING_HOME</code> moves it.</td></tr>
             <tr><td>Teams browser profile</td><td><code>chrome-profile\teams-notetaker</code> inside the data folder. It is separate from your everyday Chrome profile and holds your Teams sign-in on this PC. Keep it private.</td></tr>
-            <tr><td>Meeting files</td><td><code>transcript.md</code>, <code>transcript.jsonl</code>, <code>transcript-native.jsonl</code>, <code>transcript-paraformer.jsonl</code>, <code>summary.md</code>, <code>status.json</code>, <code>audio.wav</code>, <code>audio-microphone.wav</code> and <code>audio-system.wav</code>.</td></tr>
+            <tr><td>Main files (not a complete list): <code>transcript.md</code>, <code>transcript.jsonl</code>, <code>transcript-native.jsonl</code>, <code>transcript-paraformer.jsonl</code>, <code>transcript-whisper.md</code>, <code>transcript-whisper.json</code>, <code>transcript-whisper-live.jsonl</code>, <code>summary.md</code>, <code>status.json</code>, <code>mail-draft.json</code>, <code>mail-draft.md</code>, <code>audio.wav</code>, <code>audio-microphone.wav</code> and <code>audio-system.wav</code>.</td></tr>
             <tr><td>The call itself</td><td>Runs on Microsoft Teams, as any call does.</td></tr>
             <tr><td>Live translation</td><td>Only when you turn it on. The text is sent to Google Translate.</td></tr>
             <tr><td>Speech recognition</td><td>Runs locally on the saved audio after the model is installed. The model download is the only network step for recognition.</td></tr>

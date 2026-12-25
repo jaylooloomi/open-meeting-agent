@@ -95,6 +95,10 @@
 
     <section class="block" aria-labelledby="install-title">
       <h2 id="install-title">安裝 Claude Code 外掛</h2>
+      <p class="intro">一句話安裝：在 Windows 10/11 x64 上，複製這句話貼給能操作本機終端機的 <strong>Codex、Claude Code 或 Antigravity</strong>。</p>
+      <pre><code>請依 https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md 檢查或安裝目前 Agent 的 Open Meeting Agent 整合，驗證後一步步帶我使用，加入會議或錄音前先徵求我的同意。</code></pre>
+      <p>首次安裝需要網路。Agent 會先檢查既有安裝，必要時提示你授權或重開對話。</p>
+
       <p>兩種方式擇一即可。</p>
       <h3>方式 A：Windows 安裝程式</h3>
       <ol>
@@ -185,10 +189,10 @@ node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
             <tr><th scope="col">項目</th><th scope="col">存放位置或去向</th></tr>
           </thead>
           <tbody>
-            <tr><td>安裝版的資料資料夾</td><td><code>%LOCALAPPDATA%\DuckMeeting\data</code>。每場會議位於 <code>meetings\&lt;MEETING_ID&gt;\</code>。</td></tr>
-            <tr><td>從原始碼執行的資料資料夾</td><td>專案中的 <code>.local</code> 資料夾，Git 不會追蹤。設定 <code>OPENMEETING_HOME</code> 可以改位置。</td></tr>
-            <tr><td>會議檔案</td><td><code>transcript.md</code>、<code>transcript.jsonl</code>、<code>summary.md</code>、<code>status.json</code>、<code>audio.wav</code>、<code>audio-microphone.wav</code> 與 <code>audio-system.wav</code>。</td></tr>
-            <tr><td>機器人的 Chrome 設定檔</td><td>位於同一個資料資料夾中的 <code>chrome-profile</code>。裡面保存機器人在這台電腦上的 Google 登入狀態。請保持私密，不要複製給他人。</td></tr>
+            <tr><td>安裝版資料夾</td><td><code>%LOCALAPPDATA%\DuckMeeting\data</code>。每場會議位於 <code>meetings\&lt;MEETING_ID&gt;\</code>。</td></tr>
+            <tr><td>原始碼版資料夾</td><td>專案中的 <code>.local</code> 資料夾，Git 不會追蹤。設定 <code>OPENMEETING_HOME</code> 可以改位置。</td></tr>
+            <tr><td>主要檔案（並非完整清單）：<code>transcript.md</code>、<code>transcript.jsonl</code>、離線辨識執行後的 <code>transcript-whisper.md</code>、<code>summary.md</code>、<code>status.json</code>、整理摘要後的 <code>mail-draft.json</code> 與 <code>mail-draft.md</code>、<code>audio.wav</code>、<code>audio-microphone.wav</code> 與 <code>audio-system.wav</code>。診斷檔有 <code>bot.log</code>、<code>worker.out</code> 與 <code>screens/</code>。</td></tr>
+            <tr><td>機器人的 Chrome 設定檔</td><td>位於同一個資料夾中的 <code>chrome-profile</code>。裡面保存機器人在這台電腦上的 Google 登入狀態。請保持私密，不要複製給他人。</td></tr>
             <tr><td>通話本身</td><td>如同一般通話，在 Google Meet 上進行。</td></tr>
             <tr><td>即時翻譯</td><td>只有你開啟時才會使用。文字會送到 Google 翻譯。</td></tr>
             <tr><td>摘要</td><td>會議文字會交給你已登入的 Claude Code CLI，並在你自己的 Claude 帳號下處理。</td></tr>
@@ -232,9 +236,13 @@ node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
             <tr><td><code>ERROR=not_a_meet_url</code></td><td>請貼上 <code>meet.google.com</code> 連結，或 <code>abc-defg-hij</code> 這類會議代碼。</td></tr>
             <tr><td><code>ERROR=already_recording</code></td><td>已有另一場會議在記錄中。請查看 <code>ACTIVE_MEETING_ID</code>，要換場時請先結束原來那場。</td></tr>
             <tr><td><code>signin_required</code></td><td>請在專用視窗中完成登入，並保持視窗開啟。預設等待十分鐘。關閉視窗或逾時都會結束這次嘗試。</td></tr>
+            <tr><td><code>not_found</code></td><td>找不到這場會議（連結錯誤或已過期）。請確認連結是否正確。</td></tr>
+            <tr><td><code>blocked</code></td><td>Google 不讓機器人加入。未登入的訪客常被擋，組織也可能禁止外部人員。請用 <code>login</code> 登入專用帳號後重試；或請主持人允許外部訪客，稍後再試。</td></tr>
             <tr><td><code>denied</code> 或 <code>lobby_timeout</code></td><td>主持人沒有在時限內放行機器人。請主持人檢查加入要求後再試一次。</td></tr>
             <tr><td><code>chrome_launch_failed</code></td><td>機器人的設定檔正在被使用。請關閉機器人的登入視窗，不要為了它關掉所有 Chrome。</td></tr>
+            <tr><td><code>chrome_not_found</code></td><td>找不到 Google Chrome。請安裝 Chrome，或設定環境變數 <code>CHROME_PATH</code> 指向 <code>chrome.exe</code> 的完整路徑。</td></tr>
             <tr><td><code>crashed</code>，且沒有 <code>MEETING_ID</code></td><td>請查看會議資料夾中的 <code>worker.out</code> 與 <code>bot.log</code>。</td></tr>
+            <tr><td><code>join_failed</code></td><td>加入流程失敗，可能是 Meet 介面改版。請查看會議資料夾中的 <code>bot.log</code> 與 <code>screens/</code> 內的截圖。</td></tr>
             <tr><td>逐字稿是空的（結束代碼 2）</td><td>確認是否有開啟字幕、字幕語言是否與實際說話的語言相符，以及是否真的有人發言。也請檢查 <code>audio.wav</code>。</td></tr>
             <tr><td><code>audioPeak</code> 為 0</td><td>錄音端沒有收到任何聲音。請確認發言者已解除靜音並已入場，再檢查錄音檔。</td></tr>
           </tbody>
@@ -249,6 +257,7 @@ node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/README.zh-TW.md">繁體中文 README</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md">安裝指南</a></li>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/integrations/claude-code/skills/meet/SKILL.md.tmpl">Claude Code 技能範本</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/cli.md">CLI 參考</a></li>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/meeting-workflows.md">多場會議與會議助理</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/participant-audio.md">分軌收音與旁聽</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.19.md">v0.3.19 版本說明</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/cli/cli.js">CLI 錯誤訊息</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/integrations/claude-code/skills/meet/SKILL.md.tmpl">技能錯誤表</a></li>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/notes/summary-cli.js">摘要 CLI 原始碼</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/cli/config.js">資料路徑設定</a></li>
       </ul>
     </section>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Record Google Meet with Claude Code | Open Meeting Agent</title>
-<meta name="description" content="Claude Code cannot record Google Meet by itself. Open Meeting Agent's Claude Code plugin joins the call, saves the transcript on your Windows PC and lets Claude write the notes. Setup, commands, privacy and limits.">
+<meta name="description" content="Claude Code cannot record Google Meet by itself. Open Meeting Agent's plugin records the call on your PC and Claude writes the notes. Setup, commands and limits.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/">
 <link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Open Meeting Agent">
 <meta property="og:title" content="Record Google Meet with Claude Code | Open Meeting Agent">
-<meta property="og:description" content="Claude Code cannot record Google Meet by itself. Here is how the Claude Code plugin records the call on your PC and writes the notes.">
+<meta property="og:description" content="Claude Code cannot record Google Meet by itself. Open Meeting Agent's plugin records the call on your PC and Claude writes the notes. Setup, commands and limits.">
 <meta property="og:url" content="https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/">
 <meta property="og:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Record Google Meet with Claude Code">
-<meta name="twitter:description" content="Claude Code cannot record Google Meet by itself. Open Meeting Agent records the call locally and Claude writes the notes.">
+<meta name="twitter:description" content="Claude Code cannot record Google Meet by itself. Open Meeting Agent's plugin records the call on your PC and Claude writes the notes. Setup, commands and limits.">
 <meta name="twitter:image" content="https://jaylooloomi.github.io/open-meeting-agent/assets/social-preview.png">
 
 <script type="application/ld+json">
@@ -33,7 +33,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Record Google Meet with Claude Code",
-  "description": "Claude Code cannot record Google Meet by itself. Open Meeting Agent's Claude Code plugin joins the call, saves the transcript on your Windows PC and lets Claude write the notes. Setup, commands, privacy and limits.",
+  "description": "Claude Code cannot record Google Meet by itself. Open Meeting Agent's plugin records the call on your PC and Claude writes the notes. Setup, commands and limits.",
   "url": "https://jaylooloomi.github.io/open-meeting-agent/guides/record-google-meet-with-claude-code/",
   "inLanguage": "en",
   "dateModified": "2026-12-26",
@@ -95,6 +95,10 @@
 
     <section class="block" aria-labelledby="install-title">
       <h2 id="install-title">Install the Claude Code plugin</h2>
+      <p class="intro">Install with one prompt: on Windows 10/11 x64, paste this into <strong>Codex, Claude Code, or Antigravity</strong> with local terminal access.</p>
+      <pre><code>Follow https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/agent-setup.md to check or install Open Meeting Agent for my current agent, verify it and guide me through my first meeting, asking before joining or recording.</code></pre>
+      <p>First-time setup requires internet access. Your agent checks for an existing installation and may ask for permissions or a new chat.</p>
+
       <p>Choose one of two routes.</p>
       <h3>Option A: Windows installer</h3>
       <ol>
@@ -187,7 +191,7 @@ node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
           <tbody>
             <tr><td>Installer data folder</td><td><code>%LOCALAPPDATA%\DuckMeeting\data</code>. Meetings are under <code>meetings\&lt;MEETING_ID&gt;\</code>.</td></tr>
             <tr><td>Source checkout data folder</td><td>The <code>.local</code> folder in the project, which Git does not track. Setting <code>OPENMEETING_HOME</code> moves it.</td></tr>
-            <tr><td>Meeting files</td><td><code>transcript.md</code>, <code>transcript.jsonl</code>, <code>summary.md</code>, <code>status.json</code>, <code>audio.wav</code>, <code>audio-microphone.wav</code> and <code>audio-system.wav</code>.</td></tr>
+            <tr><td>Main files (not a complete list): <code>transcript.md</code>, <code>transcript.jsonl</code>, <code>transcript-whisper.md</code> when offline recognition has run, <code>summary.md</code>, <code>status.json</code>, <code>mail-draft.json</code> and <code>mail-draft.md</code> after a summary, <code>audio.wav</code>, <code>audio-microphone.wav</code> and <code>audio-system.wav</code>. Diagnostics: <code>bot.log</code>, <code>worker.out</code> and <code>screens/</code>.</td></tr>
             <tr><td>Bot Chrome profile</td><td>A <code>chrome-profile</code> folder in the same data folder. It holds the bot's Google sign-in session on your PC. Keep it private and do not copy it.</td></tr>
             <tr><td>The call itself</td><td>Runs on Google Meet, as any call does.</td></tr>
             <tr><td>Live translation</td><td>Only when you turn it on. The text is sent to Google Translate.</td></tr>
@@ -232,9 +236,13 @@ node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
             <tr><td><code>ERROR=not_a_meet_url</code></td><td>Send a <code>meet.google.com</code> link or a meeting code such as <code>abc-defg-hij</code>.</td></tr>
             <tr><td><code>ERROR=already_recording</code></td><td>Another meeting is recording. Check <code>ACTIVE_MEETING_ID</code>. Leave that meeting first if you want to switch.</td></tr>
             <tr><td><code>signin_required</code></td><td>Finish sign-in in the dedicated window and keep it open. The wait is 10 minutes by default. Closing the window or timing out ends the attempt.</td></tr>
+            <tr><td><code>not_found</code></td><td>The meeting does not exist, the code is wrong, or the link has expired. Ask the sender to confirm the link.</td></tr>
+            <tr><td><code>blocked</code></td><td>Google does not let the bot in. Signed-out guests are often blocked, and some organizations forbid outside participants. Sign the bot account in with <code>login</code> and retry, ask the host to allow outside guests, or wait and retry later.</td></tr>
             <tr><td><code>denied</code> or <code>lobby_timeout</code></td><td>The host did not admit the bot in time. Ask the host to check the join requests, then try again.</td></tr>
             <tr><td><code>chrome_launch_failed</code></td><td>The bot's profile is already in use. Close the bot's sign-in window. Do not close every Chrome window to force it.</td></tr>
+            <tr><td><code>chrome_not_found</code></td><td>Google Chrome was not found. Install Chrome, or set <code>CHROME_PATH</code> to the full path of <code>chrome.exe</code>.</td></tr>
             <tr><td><code>crashed</code> with no <code>MEETING_ID</code></td><td>Read <code>worker.out</code> and <code>bot.log</code> in the meeting folder.</td></tr>
+            <tr><td><code>join_failed</code></td><td>The join flow failed, possibly because the Meet page changed. Read <code>bot.log</code> and the screenshots in <code>screens/</code> in the meeting folder.</td></tr>
             <tr><td>Transcript is empty (exit code 2)</td><td>Check whether captions were on, whether the caption language matches what was spoken, and whether anyone spoke. Check <code>audio.wav</code> too.</td></tr>
             <tr><td><code>audioPeak</code> is 0</td><td>No sound reached the recorder. Check that the speaker was unmuted and admitted, then check the recording.</td></tr>
           </tbody>
@@ -249,6 +257,7 @@ node bin/openmeeting.js leave &lt;MEETING_ID&gt;</code></pre>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/README.md">README</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/installation.md">installation guide</a></li>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/integrations/claude-code/skills/meet/SKILL.md.tmpl">Claude Code skill template</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/cli.md">CLI reference</a></li>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/meeting-workflows.md">meeting workflows</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/guides/participant-audio.md">participant audio</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/docs/releases/v0.3.19.md">v0.3.19 release notes</a></li>
+        <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/cli/cli.js">CLI error messages</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/integrations/claude-code/skills/meet/SKILL.md.tmpl">skill error table</a></li>
         <li><a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/notes/summary-cli.js">summary CLI source</a> · <a href="https://github.com/jaylooloomi/open-meeting-agent/blob/main/src/cli/config.js">data path configuration</a></li>
       </ul>
     </section>
