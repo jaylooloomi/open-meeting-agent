@@ -1,3 +1,8 @@
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="720" alt="戴著耳機的鴨子把六人會議的對話整理成便利貼，再歸納出決議、待辦與郵件草稿。"></a><br>
+  <sub><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">點選動畫觀看 20 秒有聲介紹影片 (MP4)</a></sub>
+</p>
+
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent 鴨子吉祥物標誌" width="36" height="36"></h1>
 
 <p align="center"><strong>記錄會議，交給你已有的 Agent 整理。</strong><br>
@@ -13,7 +18,7 @@
   <a href="README.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=English&amp;color=22c55e&amp;style=flat" alt="Switch to English README"></a>
 </p>
 
-<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="#如何運作">觀看介紹影片與動態示範</a></p>
+<p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看介紹影片</a></p>
 
 <p align="center"><img src="docs/images/meeting-hero-zh.png" width="900" alt="左右對比的示意圖。左側：專注的女生戴著耳機，在筆記本上寫字，旁邊是視訊會議畫面，桌上堆著便利貼與文件，標語為「專心開會」。右側：橘色章魚吉祥物戴著耳機，旁有麥克風、顯示視訊會議的手機、筆電與附清單的文件，上方浮現發光的音波與紀錄面板，標語為「記錄交給 AI」。"><br>
 <sub>示意圖，非實際截圖。</sub></p>
@@ -101,7 +106,7 @@ npm run setup -- --target codex
 | 630 項離線單元測試與 36 項相關離線整合測試通過。 | 真人雙端 Google Meet 通話驗收：雙向實際聽到聲音、主持與加入角色互換，以及與一般 Chrome 的對照。 |
 | Windows Chrome 命令列檢查、本機與遠端音軌擷取，以及模擬會議逐字稿。 | 正式環境的實際頁面行為。字幕與音訊峰值不代表人實際聽到的效果。 |
 
-下方介紹影片與示範 GIF 使用虛構範例資料展示流程，不代表獨立的實測基準。本頁不包含特定會議的數據。
+上方介紹影片與動畫 GIF 使用虛構範例資料展示流程，不代表獨立的實測基準。本頁不包含特定會議的數據。
 
 來源：[v0.3.19 發行說明](docs/releases/v0.3.19.md) · [Windows Meet 驗證紀錄](docs/qa/validation/windows-meet-verification.md)
 
@@ -133,11 +138,6 @@ npm run setup -- --target codex
 | 郵件 | 草稿留在本機，除非你明確要求信箱動作。 |
 
 [Agent 工作流程與架構](docs/architecture/agent-architecture.md) · [即時逐字稿](docs/architecture/live-transcription.md) · [技術棧](docs/architecture/tech-stack.md)
-
-<p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4"><img src="docs/media/open-meeting-agent-demo-zh-TW.gif" width="900" alt="Open Meeting Agent v0.3.19 動態展示：在 Agent 貼上會議連結、即時雙語逐字稿與重點標記、附來源連結的會議紀錄，以及本機郵件草稿。使用虛構範例資料。"></a><br>
-  <sub>動態操作示範 · v0.3.19 · 虛構範例資料 · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@main/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看完整 1280×720 HD 有聲介紹影片（MP4）</a></sub>
-</p>
 
 ## 搭配使用
 
