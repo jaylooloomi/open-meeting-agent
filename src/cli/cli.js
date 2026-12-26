@@ -111,7 +111,7 @@ const USAGE = `openmeeting — Open Meeting Agent 會議記錄 CLI（Google Meet
   setup-stt                                               安裝離線語音辨識（uv + Python 3.12 + faster-whisper）
   setup-audio                                             自動準備 Teams／本機收音套件與模型
   audio-devices                                           列出本機收音裝置
-  slipring [status|toggle|mute|retake]                    控制 Linux 上的 Slipring，隱身不會靜音
+  slipring [status [--json]|toggle|mute|retake]           控制 Linux 上的 Slipring，隱身不會靜音
   audio-confirm <id>                                      確認雙方內容後保存該場成功裝置
   notes-list                                              盤點所有會議與是否已整理會議紀錄（供「會議紀錄整理」指令使用）
   notes-follow <id>                                        將本場交給目前 Codex 對話自動追蹤收尾

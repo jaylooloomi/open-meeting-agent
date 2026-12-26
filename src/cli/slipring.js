@@ -5,9 +5,11 @@ const execute = promisify(execFile);
 const actions = new Set(['status', 'toggle', 'mute', 'retake']);
 
 export async function controlSlipring({ env, out, err }, args, run = execute, platform = process.platform) {
+  const json = args.at(-1) === '--json';
+  if (json) args = args.slice(0, -1);
   const [action = 'status'] = args;
-  if (args.length > 1 || !actions.has(action)) {
-    err('用法：openmeeting slipring [status|toggle|mute|retake]');
+  if ((json && action !== 'status') || args.length > 1 || !actions.has(action)) {
+    err('用法：openmeeting slipring [status [--json]|toggle|mute|retake]');
     return 1;
   }
   const host = env.OPENMEETING_SLIPRING_HOST;
@@ -27,6 +29,17 @@ export async function controlSlipring({ env, out, err }, args, run = execute, pl
   try {
     const { stdout, stderr } = await run(file, params, { env, timeout: 12000, windowsHide: true });
     if (stderr.trim()) err(stderr.trim());
+    if (json) {
+      // Upstream only exposes text via CLI. Never infer privacy state from unfamiliar output.
+      const [header, ...warnings] = stdout.trim().split(/\r?\n/);
+      const match = /^(STARTING|PRESENT|VANISHING|GONE|ARRIVING), mic (live|muted), (\d+(?:\.\d+)?) pictures a second$/.exec(header);
+      if (!match || !Number.isFinite(Number(match[3]))) {
+        err('無法辨識 Slipring 狀態，請用 openmeeting slipring status 查看原始輸出。');
+        return 1;
+      }
+      out(JSON.stringify({ state: match[1], micMuted: match[2] === 'muted', fps: Number(match[3]), warnings }));
+      return 0;
+    }
     if (stdout.trim()) out(stdout.trim());
     out(`SLIPRING_ACTION=${action}`);
     if (action === 'toggle') out('隱身不會關閉麥克風。');

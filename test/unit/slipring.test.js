@@ -50,3 +50,21 @@ test('propagate upstream rejection without retrying a toggle', async () => {
   assert.equal(count, 1);
   assert.deepEqual(lines, ['Not now']);
 });
+
+test('JSON status keeps warnings and distinguishes invisibility from microphone mute', async () => {
+  const { io, lines } = fixture('studio');
+  const run = async (_, params) => {
+    assert.equal(params.at(-1), 'status');
+    return { stdout: 'GONE, mic live, 29.8 pictures a second\r\nCamera stopped.\r\n', stderr: '' };
+  };
+  assert.equal(await controlSlipring(io, ['status', '--json'], run), 0);
+  assert.deepEqual(lines.map(line => JSON.parse(line)), [
+    { state: 'GONE', micMuted: false, fps: 29.8, warnings: ['Camera stopped.'] },
+  ]);
+});
+
+test('unrecognized status never reports false privacy assurances', async () => {
+  const { io, lines, run } = fixture();
+  assert.equal(await controlSlipring(io, ['status', '--json'], run, 'linux'), 1);
+  assert.match(lines[0], /無法辨識/);
+});

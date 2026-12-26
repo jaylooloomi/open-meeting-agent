@@ -205,6 +205,8 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 
 ### Optional Slipring controls
 
+Use `openmeeting slipring status --json` for machine-readable state, virtual microphone mute, frame rate and warnings. Treat a nonzero exit as unknown state.
+
 [Slipring](https://github.com/AhsanAyaz/slipring) runs separately on Linux. Follow its setup guide and start `slipring run` in your Linux desktop session. In your own Meet window on that machine, choose Slipring and Slipring-Mic, with headphones for output. The recorder still blocks camera access. **Vanishing leaves your microphone live.**
 
 Run `openmeeting slipring status` locally on Linux with Slipring on PATH. From Windows PowerShell, set `$env:OPENMEETING_SLIPRING_HOST = "studio"` to a trusted SSH config alias for the same Linux user. Verify `ssh -o BatchMode=yes studio slipring status` works first. SSH requires a known host key and noninteractive authentication. It carries commands only. Windows receives no virtual camera or audio stream.
