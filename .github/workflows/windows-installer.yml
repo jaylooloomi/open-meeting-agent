@@ -1,8 +1,6 @@
 name: Windows installer
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/windows-native-vanish]
 permissions:
   contents: read
 jobs:
@@ -21,7 +19,7 @@ jobs:
       - name: Verify native Windows camera and workspace
         shell: pwsh
         run: |
-          python -m pip install -r scripts/vanish-requirements.txt
+          python -m pip install uv==0.9.18 -r scripts/vanish-requirements.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python test/windows/vanish_test.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

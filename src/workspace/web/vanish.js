@@ -19,7 +19,7 @@
   };
   let busy = false;
   let timer;
-  let state;
+  let state, revision;
   function render(next, text) {
     state = next;
     panel.dataset.state = next;
@@ -42,6 +42,7 @@
     if (action !== 'status') message.textContent = t('處理中…');
     try {
       const input = { action };
+      if (action === 'approve' || action === 'show') input.revision = revision;
       if (action === 'start') input.index = Number(camera.value);
       const response = await fetch('/api/vanish', {
         method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(input),
@@ -49,6 +50,7 @@
       });
       if (!response.ok) throw new Error();
       const data = await response.json();
+      revision = data.revision;
       if (data.cameras) {
         camera.replaceChildren(...Object.entries(data.cameras).map(([key,name]) => new Option(name,key)));
       }
@@ -61,7 +63,7 @@
       render(data.state, data.cameras && !camera.options.length ? t('找不到攝影機') :
         t(labels[data.state], { n:data.remaining }));
       if (data.state === 'countdown') timer = setTimeout(() => request('status'), 500);
-      else if (['hidden','visible','covered','review'].includes(state)) timer = setTimeout(() => request('status'), 3000);
+      else if (['hidden','visible','covered'].includes(state)) timer = setTimeout(() => request('status'), 3000);
     } catch {
       render('unknown', t(action === 'install' ? '安裝失敗，請確認 uv 與網路連線' : '無法連線，請檢查攝影機與 OBS Virtual Camera'));
     } finally {

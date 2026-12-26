@@ -18,15 +18,15 @@ test('camera commands reject unexpected arguments and concurrent changes', async
     assert.equal(await service.handle(input,json),400);
   }
   service.busy = true;
-  assert.equal(await service.handle({action:'show'}, json),409);
+  assert.equal(await service.handle({action:'hide'}, json),409);
 });
 
-test('Windows vanish camera through workspace, worker and output', { skip:!python, timeout:120000 }, async t => {
+test('Windows vanish camera through workspace, worker and output', { skip:!python, timeout:220000 }, async t => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(),'vanish-'));
   const meetingsDir = path.join(home, 'meetings');
   fs.mkdirSync(meetingsDir);
   const memory = process.platform !== 'win32';
-  const vanish = new Vanish(home, { python, synthetic:true, memory });
+  const vanish = new Vanish(home, { python:memory ? python : undefined, synthetic:true, memory });
   const live = await startLiveServer({ meetingsDir, port:0, vanish });
   t.after(async () => {
     await live.shutdown();
@@ -49,6 +49,13 @@ test('Windows vanish camera through workspace, worker and output', { skip:!pytho
   async function read(mode) {
     if (!memory) await promisify(execFile)(python,['test/windows/read_camera.py',mode],{timeout:15000});
   }
+  if (!memory) {
+    await click('install');
+    await page.waitForSelector('#vanish[data-state="idle"]',{timeout:120000});
+    assert.ok(vanish.installed());
+    const list = await promisify(execFile)(vanish.python, ['-I','scripts/vanish.py','--list']);
+    assert.ok(!Object.values(JSON.parse(list.stdout)).some(name => /OBS Virtual/i.test(name)));
+  }
   await click('list');
   await click('start');
   await state('covered');
@@ -57,6 +64,9 @@ test('Windows vanish camera through workspace, worker and output', { skip:!pytho
   await state('review');
   assert.ok(await page.locator('#vanish canvas').evaluate(c=>c.getContext('2d').getImageData(10,10,1,1).data[1]>110));
   await read('black');
+  const stale = await fetch(live.url+'/api/vanish', {method:'POST',headers:{
+    origin:live.url,'Content-Type':'application/json'},body:'{"action":"approve","revision":"old"}'});
+  assert.equal(stale.status,409);
   await click('approve');
   await state('hidden');
   await read('hidden');

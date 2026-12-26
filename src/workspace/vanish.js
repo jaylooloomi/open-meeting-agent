@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -18,12 +19,13 @@ export class Vanish {
     this.dir = path.join(home, 'vanish-runtime');
     this.python = python || path.join(this.dir, 'Scripts', 'python.exe');
     this.synthetic = synthetic;
+    this.externalRuntime = Boolean(python);
     this.memory = memory;
     this.ready = path.join(this.dir, 'ready.txt');
   }
 
   installed() {
-    return this.synthetic || (fs.existsSync(this.python) && fs.existsSync(this.ready) &&
+    return this.externalRuntime || (fs.existsSync(this.python) && fs.existsSync(this.ready) &&
       fs.readFileSync(this.ready, 'utf8') === fs.readFileSync(requirements, 'utf8'));
   }
 
@@ -87,11 +89,15 @@ export class Vanish {
 
   async handle(input, json) {
     const action = input?.action;
-    if (!actions.has(action) || Object.keys(input).length !== (action === 'start' ? 2 : 1) ||
+    const needsRevision = action === 'approve' || action === 'show';
+    if (!actions.has(action) || Object.keys(input).length !== (action === 'start' || needsRevision ? 2 : 1) ||
+        (needsRevision && typeof input.revision !== 'string') ||
         (action === 'start' && (!Number.isInteger(input.index) || input.index < 0 || input.index > 255))) {
       return json({ error:'invalid_action' }, 400);
     }
     if (this.busy) return json({ error:'busy' }, 409);
+    // A different tab may have retaken the room or hidden the camera since this preview.
+    if (needsRevision && input.revision !== this.revision) return json({ error:'stale_preview' }, 409);
     this.busy = true;
     try {
       if (action === 'stop') {
@@ -111,8 +117,9 @@ export class Vanish {
       } else if (['start','list','install'].includes(action)) {
         return json({ error:'already_started' }, 409);
       }
+      if (action !== 'status') this.revision = randomUUID();
       const data = await this.request(action === 'start' ? 'status' : action);
-      return json(data, data.error ? 409 : 200);
+      return json({ ...data, revision:this.revision }, data.error ? 409 : 200);
     } catch {
       return json({ error:action === 'install' ? 'setup_failed' : 'camera_unavailable' }, 503);
     } finally {
