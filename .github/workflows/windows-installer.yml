@@ -1,6 +1,8 @@
 name: Windows installer
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/windows-native-vanish]
 permissions:
   contents: read
 jobs:
@@ -42,7 +44,9 @@ jobs:
       - name: Verify unit suite and strict QA integrity
         run: |
           npm test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node --test test/qa/integrity.test.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node --test test/qa/product-version.test.js
       - name: Verify participant tracks and recording controls
         run: node --test --test-concurrency=1 test/integration/participant-devices.test.js test/integration/panel-session.test.js
