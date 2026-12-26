@@ -202,6 +202,15 @@ npm run setup -- --target codex
 
 ### 選用的 Slipring 控制功能
 
+要從工作台操作，請先啟動 Linux 上的 Slipring。Windows 請先設定下方 SSH 主機別名，再於同一個 PowerShell 視窗執行以下指令。若工作台已啟動，請先結束原本的服務。
+
+```powershell
+$env:OPENMEETING_SLIPRING = "1"
+openmeeting live
+```
+
+Linux 可執行 `OPENMEETING_SLIPRING=1 openmeeting live`。開啟「工作台設定」→「Slipring」→「查詢狀態」。面板每 5 秒更新一次，關閉設定後停止更新。首次查詢成功前或連線中斷時，面板會停用切換按鈕。若要停用面板，移除環境變數並重新啟動服務。
+
 可執行 `openmeeting slipring status --json` 取得結構化狀態。詳見[開發與實機驗收計畫](docs/design/slipring-roadmap.zh-TW.md)。
 
 依照 [Slipring](https://github.com/AhsanAyaz/slipring) 的說明在 Linux 安裝，於桌面工作階段執行 `slipring run`。在同一台 Linux 的個人 Meet 視窗選用 Slipring 攝影機、Slipring-Mic 麥克風和耳機。錄製機器人的相機權限仍維持關閉。**隱身時仍可能聽見你的聲音。**

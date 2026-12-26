@@ -205,6 +205,8 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 
 ### Optional Slipring controls
 
+To enable the optional workspace panel, configure the device and SSH alias below, then set `$env:OPENMEETING_SLIPRING = "1"` in PowerShell before starting `openmeeting live`. On Linux run `OPENMEETING_SLIPRING=1 openmeeting live`. In workspace settings choose **Slipring → Check status**. The panel refreshes every five seconds while open. Remove the variable and restart the server to disable it.
+
 Use `openmeeting slipring status --json` for machine-readable state, virtual microphone mute, frame rate and warnings. Treat a nonzero exit as unknown state.
 
 [Slipring](https://github.com/AhsanAyaz/slipring) runs separately on Linux. Follow its setup guide and start `slipring run` in your Linux desktop session. In your own Meet window on that machine, choose Slipring and Slipring-Mic, with headphones for output. The recorder still blocks camera access. **Vanishing leaves your microphone live.**
