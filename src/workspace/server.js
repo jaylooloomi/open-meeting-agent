@@ -1,3 +1,4 @@
+import { Vanish } from './vanish.js';
 import { slipringController } from './slipring.js';
 import {taskBoard} from '../notes/task-board.js';
 import {openIssues} from '../notes/open-issues.js';
@@ -440,6 +441,7 @@ async function launchFromWorkbench(urls,home,port){
 }
 
 export async function startLiveServer({ meetingsDir, port = 8791,
+  vanish = process.platform === 'win32' ? new Vanish(path.dirname(meetingsDir)) : null,
   slipring = process.env.OPENMEETING_SLIPRING === '1' ? slipringController({ ...process.env }) : null,
   microphone = new MicrophoneService({ meetingsDir }), video = new VideoService({home:path.dirname(meetingsDir)}), summaryCli = new SummaryCliService(), cues = new CueService(path.dirname(meetingsDir)),
   catchUp = new CatchUpService(path.dirname(meetingsDir)), launchMeetings = launchFromWorkbench }) {
@@ -467,13 +469,15 @@ export async function startLiveServer({ meetingsDir, port = 8791,
     const url = new URL(req.url, origin);
     const json = (data, code = 200) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(data)); };
     try {
-      if (url.pathname === '/api/slipring') {
-        if (!slipring) return json({ error: 'disabled' }, 404);
+      if (url.pathname === '/api/slipring' || url.pathname === '/api/vanish') {
+        const native = url.pathname === '/api/vanish';
+        if (native ? !vanish : !slipring) return json({ error: 'disabled' }, 404);
         if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
         if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') {
           return json({ error: 'forbidden' }, 403);
         }
-        return await slipring(JSON.parse((await body(req)).toString()), json);
+        const input = JSON.parse((await body(req)).toString());
+        return native ? await vanish.handle(input, json) : await slipring(input, json);
       }
       if(url.pathname==='/api/tasks'){if(req.method!=='GET'){json({error:'method_not_allowed'},405);return;}json(taskBoard(meetingsDir));return;}
       if(url.pathname==='/api/summary-plan'){
@@ -750,7 +754,7 @@ export async function startLiveServer({ meetingsDir, port = 8791,
         }
         json({ id: meeting.id, filename: `${meeting.id}-ai-prompt.md`, content: combined }); return;
       }
-      const routes = { '/slipring.js':['slipring.js','text/javascript'], '/meeting-tools.js':['meeting-tools.js','text/javascript'], '/meeting-cues.js':['meeting-cues.js','text/javascript'], '/followup.js':['followup.js','text/javascript'], '/tutorial.js':['tutorial.js','text/javascript'], '/assets/tutorial/chapters.json':['assets/tutorial/chapters.json','application/json'], '/meeting-preferences.js':['meeting-preferences.js','text/javascript'], '/video.js':['video.js','text/javascript'], '/note-sources.js':['note-sources.js','text/javascript'], '/mail.js':['mail.js','text/javascript'], '/locales.js':['locales.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/theme.js':['theme.js','text/javascript'], '/emerald.css':['emerald.css','text/css'], '/assets/duck.svg':['assets/duck.svg','image/svg+xml'], '/assets/chevron.svg':['assets/chevron.svg','image/svg+xml'], '/fonts/roboto-variable.ttf':['fonts/roboto-variable.ttf','font/ttf'], '/fonts/inter-variable.ttf':['fonts/inter-variable.ttf','font/ttf'], '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/microphone.js': ['microphone.js', 'text/javascript'], '/workspace.js':['workspace.js','text/javascript'], '/pcm-worklet.js': ['pcm-worklet.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+      const routes = { '/vanish.js':['vanish.js','text/javascript'], '/slipring.js':['slipring.js','text/javascript'], '/meeting-tools.js':['meeting-tools.js','text/javascript'], '/meeting-cues.js':['meeting-cues.js','text/javascript'], '/followup.js':['followup.js','text/javascript'], '/tutorial.js':['tutorial.js','text/javascript'], '/assets/tutorial/chapters.json':['assets/tutorial/chapters.json','application/json'], '/meeting-preferences.js':['meeting-preferences.js','text/javascript'], '/video.js':['video.js','text/javascript'], '/note-sources.js':['note-sources.js','text/javascript'], '/mail.js':['mail.js','text/javascript'], '/locales.js':['locales.js','text/javascript'], '/i18n.js':['i18n.js','text/javascript'], '/theme.js':['theme.js','text/javascript'], '/emerald.css':['emerald.css','text/css'], '/assets/duck.svg':['assets/duck.svg','image/svg+xml'], '/assets/chevron.svg':['assets/chevron.svg','image/svg+xml'], '/fonts/roboto-variable.ttf':['fonts/roboto-variable.ttf','font/ttf'], '/fonts/inter-variable.ttf':['fonts/inter-variable.ttf','font/ttf'], '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/microphone.js': ['microphone.js', 'text/javascript'], '/workspace.js':['workspace.js','text/javascript'], '/pcm-worklet.js': ['pcm-worklet.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
       for (const file of ['wave-light.png','wave-dark.png','orbit-light.png','orbit-dark.png','ripple-light.png','ripple-dark.png','banner.css','manifest.json','preview.css','preview-light.html','preview-dark.html']) routes['/assets/banners/'+file]=['assets/banners/'+file,file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'application/json'];
       for (const language of ['en','zh-TW']) for (const [extension,type] of [['mp4','video/mp4'],['jpg','image/jpeg']]) { const file=`assets/tutorial/open-meeting-agent-tutorial-${language}.${extension}`; routes['/'+file]=[file,type]; }
       const asset = routes[url.pathname];
@@ -762,6 +766,7 @@ export async function startLiveServer({ meetingsDir, port = 8791,
         const version=JSON.parse(fs.readFileSync(new URL('../../package.json',import.meta.url),'utf8')).version;
         const label=typeof version==='string'&&/^[0-9A-Za-z.+-]+$/.test(version)?version:'unknown';
         content=content.toString('utf8').replaceAll('__OPENMEETING_VERSION__',label)
+          .replace('id="vanish" hidden', vanish ? 'id="vanish"' : 'id="vanish" hidden')
           .replace('id="slipring" hidden', slipring ? 'id="slipring"' : 'id="slipring" hidden');
       }
       res.end(content);
@@ -788,6 +793,7 @@ export async function startLiveServer({ meetingsDir, port = 8791,
       clearInterval(summaryTimer);
       for(const {res} of cueStreams)res.end();
       await Promise.all([summaryCli.shutdown(),cues.shutdown(),catchUp.shutdown()]);
+      await vanish?.stop();
       await video.shutdown();
       const session = microphone.current;
       if (session) { microphone.stop(session.token, 'server_stop'); await session.finished; }

@@ -203,6 +203,17 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 
 ## Compatibility and limitations
 
+### Windows vanish camera
+
+This local Windows x64 mode requires no Linux, SSH or Slipring. Install [OBS Studio](https://obsproject.com/) with its virtual camera component. Leave OBS virtual output off and release the physical camera from other apps. **Hiding never mutes audio.** The effect uses manual controls, without gesture detection.
+
+1. Open workspace settings → Windows vanish camera → Download video components. Setup uses [uv](https://docs.astral.sh/uv/) from audio setup or PATH to install Python 3.12 and pinned packages in an isolated environment. Processing then runs offline.
+2. List cameras, select the physical camera and start it. Keep the camera and lighting fixed. Capture the empty room, stepping away within five seconds. Inspect the preview before approving it. Output stays black during setup, retakes and review.
+3. Select **OBS Virtual Camera** in your own Meet or Teams preview. Confirm the preview before turning on meeting video. Use the floating workspace button to show yourself or hide. All apps using the same virtual camera see the effect. Recorder camera permissions stay unchanged.
+4. Turn meeting video off before stopping the camera in settings. Closing settings or the tab leaves the service running. After a disconnect, stop, list devices again and recapture the room. If output is uncertain, turn off meeting video before switching devices.
+
+Output targets 720p at 30 fps. Conferencing clients may buffer frames. The background stays in memory. OBS and pyvirtualcam are installed separately under their respective licenses.
+
 ### Optional Slipring controls
 
 To enable the optional workspace panel, configure the device and SSH alias below, then set `$env:OPENMEETING_SLIPRING = "1"` in PowerShell before starting `openmeeting live`. On Linux run `OPENMEETING_SLIPRING=1 openmeeting live`. In workspace settings choose **Slipring → Check status**. The panel refreshes every five seconds while open. Remove the variable and restart the server to disable it.
