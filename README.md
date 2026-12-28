@@ -205,7 +205,14 @@ You paste a meeting link into Codex / Claude Code / Antigravity
 
 ### Windows vanish camera
 
-This local Windows x64 mode requires no Linux, SSH or Slipring. Install [OBS Studio](https://obsproject.com/) with its virtual camera component. Leave OBS virtual output off and release the physical camera from other apps. **Hiding never mutes audio.** The effect uses manual controls, without gesture detection.
+This local Windows x64 mode requires no Linux, SSH or Slipring. Install [OBS Studio](https://obsproject.com/) with its virtual camera component. Leave OBS virtual output off and release the physical camera from other apps. **Hiding never mutes audio.** After updating, install the new video components once. The previous environment is left untouched.
+
+Before starting, choose any of the following options.
+
+- **AI silhouette flash** uses local MediaPipe segmentation. Hiding immediately replaces live pixels with the approved room. A contour derived from the last mask fades over 250 ms. Disable the option to avoid the flash. It defaults off with reduced motion.
+- **Gesture** is off by default. Face the camera alone, lower your hand, then hold the extended index and middle fingers together near your forehead for 0.4 seconds. Fold the other fingers. Lower your hand between uses. Tracking can be wrong. Enabling this lets the camera reveal you without a dialog.
+- **Global keys** are off by default. Ctrl+Alt+H hides and Ctrl+Alt+J shows without prompting, even when another app has focus. Stop the camera to release the keys or change options.
+- The settings preview samples outgoing frames only. OpenCL accelerates transition blending on supported GPUs with CPU fallback. AI inference runs locally on CPU. If AI fails, use manual controls.
 
 1. Open workspace settings → Windows vanish camera → Download video components. Setup uses [uv](https://docs.astral.sh/uv/) from audio setup or PATH to install Python 3.12 and pinned packages in an isolated environment. Processing then runs offline.
 2. List cameras, select the physical camera and start it. Keep the camera and lighting fixed. Capture the empty room, stepping away within five seconds. Inspect the preview before approving it. Output stays black during setup, retakes and review.

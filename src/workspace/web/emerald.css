@@ -867,3 +867,8 @@ main>#connection:not([hidden]){flex-shrink:0;margin:0 0 10px;padding:10px 12px;b
 #vanish .vanish-actions { display:flex; gap:8px; flex-wrap:wrap; }
 #vanish-quick { position:fixed; right:20px; bottom:20px; z-index:50; padding:10px 18px; background:#085e51; color:white; border-radius:20px; }
 #vanish[hidden], #vanish [hidden], #vanish-quick[hidden] { display:none; }
+
+#vanish-options { display:grid; min-width:0; gap:10px; padding:12px; border:1px solid #78958966; border-radius:10px; }
+#vanish-options label { font-size:13px; line-height:1.5; }
+#vanish-options input { vertical-align:middle; accent-color:#08785d; }
+#vanish canvas { width:100%; max-width:320px; }
