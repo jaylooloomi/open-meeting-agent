@@ -95,3 +95,36 @@ test('Windows vanish camera through workspace, worker and output', { skip:!pytho
   assert.equal(vanish.child,null);
   assert.deepEqual(errors,[]);
 });
+
+test('hide waits for a pending preview and is sent exactly once', async () => {
+  const service = new Vanish(os.tmpdir());
+  service.child = {};
+  const calls = [];
+  let release;
+  service.request = async command => {
+    calls.push(command);
+    if (command === 'preview') {
+      await new Promise(resolve => { release = resolve; });
+      return { state:'visible', epoch:1 };
+    }
+    return { state:'hidden', epoch:2 };
+  };
+  const read = service.handle({ action:'preview' }, data => data);
+  const hide = service.handle({ action:'hide' }, data => data);
+  assert.deepEqual(calls, ['preview']);
+  release();
+  assert.equal((await read).state, 'visible');
+  assert.equal((await hide).state, 'hidden');
+  assert.deepEqual(calls, ['preview','hide']);
+});
+
+test('an external transition invalidates a stale show request', async () => {
+  const service = new Vanish(os.tmpdir());
+  service.child = {};
+  let epoch = 1;
+  service.request = async () => ({ state:'hidden', epoch });
+  const {revision} = await service.handle({action:'status'}, data=>data);
+  epoch = 3;
+  await service.handle({action:'preview'}, data=>data);
+  assert.equal(await service.handle({action:'show',revision}, (_,code)=>code), 409);
+});

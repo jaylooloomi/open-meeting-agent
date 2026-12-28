@@ -26,7 +26,7 @@
   "src/workspace/web/emerald.css": "b9505c38104a696678ecc33c59f4c0906b5d2115447dd20cf7feabb221793748",
   "src/workspace/web/theme.js": "08fabd154489844441ef68459e15d976c48173b7623bedde723e4012021d9373",
   "src/workspace/web/i18n.js": "fcfb28d75c74f9cc75d04c3d20959b930d942b0f5ea791b304cde08288d675b7",
-  "src/workspace/web/locales.js": "cda4a86eb903c2cca2bf097bf6c493dd251a0c6bdc1445401bd48ff3a27b987a",
+  "src/workspace/web/locales.js": "b3d5fb9464865ae1b18922472c173073860e6abb4f70e9b6343e1710d6d3ac5a",
   "package-lock.json": "b8924e35af42fd6910ab84387a562aa4cb4b9a6ee2ad2d82eeb7bf2526eac0e3",
   "integrations/claude-code/.claude-plugin/plugin.json": "e2bc922b0e7907dfdb073c9968864bacaefaf7f03a863e9a63fa6081d263c5d0",
   "src/notes/mail-draft.js": "1eef7ca65999f08c7d54254febe6b3beca32e0b8196a2db0f6fbdeaff51bba09",

@@ -101,10 +101,15 @@ export class Vanish {
         (action === 'start' && (!Number.isInteger(input.index) || input.index < 0 || input.index > 255))) {
       return json({ error:'invalid_action' }, 400);
     }
+    // Never drop an explicit command behind another tab's periodic preview.
+    const reading = action === 'status' || action === 'preview';
+    if (this.reading && !reading) await this.reading;
     if (this.busy) return json({ error:'busy' }, 409);
     // A different tab may have retaken the room or hidden the camera since this preview.
     if (needsRevision && input.revision !== this.revision) return json({ error:'stale_preview' }, 409);
     this.busy = true;
+    let finish;
+    if (reading) this.reading = new Promise(resolve => { finish = resolve; });
     try {
       if (action === 'stop') {
         await this.stop();
@@ -132,6 +137,8 @@ export class Vanish {
       return json({ error:action === 'install' ? 'setup_failed' : 'camera_unavailable' }, 503);
     } finally {
       this.busy = false;
+      this.reading = null;
+      finish?.();
     }
   }
 }

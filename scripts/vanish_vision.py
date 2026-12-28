@@ -3,7 +3,6 @@ import ctypes
 import math
 import sys
 import threading
-import time
 from contextlib import ExitStack
 
 import cv2

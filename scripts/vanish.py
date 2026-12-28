@@ -129,7 +129,7 @@ def serve(index, synthetic=False, memory=False, gesture=False, outline=False, sh
         keys = Hotkeys(shortcuts)
         vision = Vision(gesture, outline, stop)
         hold = Hold()
-        last_sample = 0
+        last_sample = last_input = 0
         epoch = 0
         manual = 0
         try:
@@ -171,11 +171,15 @@ def serve(index, synthetic=False, memory=False, gesture=False, outline=False, sh
                         error = action not in ('status', 'preview', None)
                 stamp, frame = latest[0]
                 if synthetic:
+                    stamp = now
                     frame = np.full_like(BLACK, (30, 160, 30) if effect.state == 'countdown' else (240, 0, 240))
                 elif now - stamp > 1:
                     frame = None
                 if frame is not None and effect.state in ('visible', 'hidden') and vision.status == 'ready':
-                    vision.input = (now, frame)
+                    # Do not accumulate a hold by counting repeated copies of a stalled camera frame.
+                    if stamp > last_input:
+                        vision.input = (stamp, frame)
+                        last_input = stamp
                 else:
                     vision.input = None
                 picture = effect.render(frame, now)

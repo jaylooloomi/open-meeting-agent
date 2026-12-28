@@ -24,13 +24,13 @@
     review:['capture','approve','stop'], hidden:['capture','show','stop'],
     visible:['hide','stop'], lost:['stop'], unknown:['status','stop'],
   };
-  let busy = false;
+  let busy, queued;
   let timer;
   let state, revision;
   function render(next, text) {
     state = next;
     panel.dataset.state = next;
-    message.textContent = text;
+    if (message.textContent !== text) message.textContent = text;
     camera.hidden = next !== 'idle' || !camera.options.length;
     options.hidden = next !== 'idle';
     engine.hidden = ['setup','idle','unknown'].includes(next);
@@ -45,11 +45,16 @@
     quick.textContent = next === 'visible' ? t('立即隱身') : t('確認現身');
   }
   async function request(action) {
-    if (busy || (action === 'show' && !confirm(t('這可能會讓你現身。確定切換？')))) return;
-    busy = true;
+    const reading = action === 'status' || action === 'preview';
+    if (busy) {
+      if (busy === 'read' && !reading && !queued) queued = { action, revision };
+      return;
+    }
+    if (action === 'show' && !confirm(t('這可能會讓你現身。確定切換？'))) return;
+    busy = reading ? 'read' : 'write';
     clearTimeout(timer);
-    for (const button of [...controls, quick]) button.disabled = true;
-    if (!['preview','status'].includes(action)) {
+    if (!reading) {
+      for (const button of [...controls, quick]) button.disabled = true;
       canvas.getContext('2d').clearRect(0,0,320,180);
     }
     if (action !== 'status' && action !== 'preview') message.textContent = t('處理中…');
@@ -65,6 +70,7 @@
         signal:AbortSignal.timeout(action === 'install' ? 370000 : 20000),
       });
       if (response.status === 409) {
+        if (!reading) render('unknown', t('操作未執行，請確認最新狀態'));
         timer = setTimeout(() => request('status'), 350);
         return;
       }
@@ -93,7 +99,15 @@
       render('unknown', t(action === 'install' ? '安裝失敗，請確認 uv 與網路連線' : '無法連線，請檢查攝影機與 OBS Virtual Camera'));
     } finally {
       busy = false;
-      for (const button of [...controls, quick]) button.disabled = false;
+      if (!reading) for (const button of [...controls, quick]) button.disabled = false;
+      if (queued) {
+        const next = queued;
+        queued = null;
+        if (next.action === 'stop' || (next.action === 'hide' && state === 'visible') ||
+            (state !== 'unknown' && next.revision === revision && actions[state].includes(next.action))) {
+          void request(next.action);
+        }
+      }
     }
   }
   for (const control of controls) control.onclick = () => request(control.dataset.vanish);

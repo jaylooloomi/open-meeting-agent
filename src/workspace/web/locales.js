@@ -1,5 +1,6 @@
 /* UI-only catalog. Meeting content is never localized here. */
 window.DuckLocaleCatalog={
+ "操作未執行，請確認最新狀態":["Action not applied. Check current status.","操作されませんでした。状態を確認してください","실행되지 않았습니다. 상태를 확인하세요"],
  "輸出預覽":["Output preview", "出力プレビュー", "출력 미리보기"],
  "快捷鍵衝突，請使用按鈕":["Shortcut conflict. Use buttons.", "キー競合。ボタンを使用してください", "단축키 충돌. 버튼을 사용하세요"],
  "AI 無法啟動，請使用按鈕":["AI unavailable. Use buttons.", "AI を利用できません。ボタンを使用してください", "AI를 사용할 수 없습니다. 버튼을 사용하세요"],
