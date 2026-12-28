@@ -1,5 +1,15 @@
 /* UI-only catalog. Meeting content is never localized here. */
 window.DuckLocaleCatalog={
+ "輸出預覽":["Output preview", "出力プレビュー", "출력 미리보기"],
+ "快捷鍵衝突，請使用按鈕":["Shortcut conflict. Use buttons.", "キー競合。ボタンを使用してください", "단축키 충돌. 버튼을 사용하세요"],
+ "AI 無法啟動，請使用按鈕":["AI unavailable. Use buttons.", "AI を利用できません。ボタンを使用してください", "AI를 사용할 수 없습니다. 버튼을 사용하세요"],
+ "AI 就緒":["AI ready", "AI 準備完了", "AI 준비됨"],
+ "AI 載入中":["Loading AI", "AI 読み込み中", "AI 로딩 중"],
+ "手勢與快捷鍵可直接現身，不另行確認。":["Gestures and shortcuts can reveal you without confirmation.", "ジェスチャーとキー操作は確認なしで姿を映します。", "동작과 단축키는 확인 없이 모습을 표시합니다."],
+ "全域快捷鍵：Ctrl+Alt+H 隱身、Ctrl+Alt+J 現身":["Global keys · Ctrl+Alt+H hide / Ctrl+Alt+J show", "全体キー · Ctrl+Alt+H 非表示 / Ctrl+Alt+J 表示", "전역 키 · Ctrl+Alt+H 숨기기 / Ctrl+Alt+J 표시"],
+ "雙指靠額頭 0.4 秒切換隱身與現身":["Hold two fingers at your forehead for 0.4 s to hide or show", "額に指を2本 0.4 秒当てて表示切替", "두 손가락을 이마에 0.4초 대서 표시 전환"],
+ "AI 人體輪廓閃光":["AI silhouette flash", "AI 輪郭フラッシュ", "AI 윤곽 플래시"],
+ "啟動選項":["Startup options", "起動オプション", "시작 옵션"],
  "無法連線，請檢查攝影機與 OBS Virtual Camera":["Check your camera and OBS Virtual Camera", "カメラと OBS Virtual Camera を確認してください", "카메라와 OBS Virtual Camera를 확인하세요"],
  "安裝失敗，請確認 uv 與網路連線":["Setup failed. Check uv and network access.", "uv とネットワークを確認してください", "uv 및 네트워크 연결을 확인하세요"],
  "找不到攝影機":["No camera found", "カメラがありません", "카메라 없음"],

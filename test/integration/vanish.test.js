@@ -57,6 +57,9 @@ test('Windows vanish camera through workspace, worker and output', { skip:!pytho
     assert.ok(!Object.values(JSON.parse(list.stdout)).some(name => /OBS Virtual/i.test(name)));
   }
   await click('list');
+  await page.check('#vanish-options input[value=gesture]');
+  await page.check('#vanish-options input[value=shortcuts]');
+  await page.check('#vanish-options input[value=outline]');
   await click('start');
   await state('covered');
   await read('black');
@@ -76,11 +79,16 @@ test('Windows vanish camera through workspace, worker and output', { skip:!pytho
   page.once('dialog', d=>d.accept());
   await click('show');
   await state('visible');
+  await page.waitForFunction(() => document.querySelector('#vanish-engine').textContent.includes('AI 就緒'));
+  const preview = channel => page.waitForFunction(c =>
+    document.querySelector('#vanish canvas').getContext('2d').getImageData(80,60,1,1).data[c] > 120, channel);
+  await preview(0);
   await read('live');
   await page.click('#close-settings');
   await page.click('#vanish-quick');
   await page.click('#open-settings');
   await state('hidden');
+  await preview(1);
   await read('hidden');
   await click('stop');
   await state('idle');

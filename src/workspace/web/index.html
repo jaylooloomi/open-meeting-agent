@@ -107,6 +107,14 @@
 <p role="status">查詢中…</p>
 <select aria-label="實體攝影機" hidden></select>
 <canvas width="320" height="180" hidden aria-label="空景預覽"></canvas>
+<fieldset id="vanish-options" hidden>
+<legend>啟動選項</legend>
+<label><input type="checkbox" value="outline" checked> AI 人體輪廓閃光</label>
+<label><input type="checkbox" value="gesture"> 雙指靠額頭 0.4 秒切換隱身與現身</label>
+<label><input type="checkbox" value="shortcuts"> 全域快捷鍵：Ctrl+Alt+H 隱身、Ctrl+Alt+J 現身</label>
+<small>手勢與快捷鍵可直接現身，不另行確認。</small>
+</fieldset>
+<small id="vanish-engine" hidden></small>
 <div class="vanish-actions">
 <button type="button" data-vanish="install" hidden>下載本機影像元件</button>
 <button type="button" data-vanish="list" hidden>列出攝影機</button>

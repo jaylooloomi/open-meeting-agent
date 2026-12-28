@@ -11,12 +11,12 @@ const execute = promisify(execFile);
 const worker = fileURLToPath(new URL('../../scripts/vanish.py', import.meta.url));
 const requirements = path.join(path.dirname(worker), 'vanish-requirements.txt');
 const options = { windowsHide: true, timeout: 180000 };
-const actions = new Set(['status', 'install', 'list', 'start', 'capture', 'approve', 'hide', 'show', 'stop']);
+const actions = new Set(['status', 'preview', 'install', 'list', 'start', 'capture', 'approve', 'hide', 'show', 'stop']);
 
 export class Vanish {
   constructor(home, { python, synthetic = false, memory = false } = {}) {
     this.home = home;
-    this.dir = path.join(home, 'vanish-runtime');
+    this.dir = path.join(home, 'vanish-runtime-v2');
     this.python = python || path.join(this.dir, 'Scripts', 'python.exe');
     this.synthetic = synthetic;
     this.externalRuntime = Boolean(python);
@@ -39,8 +39,9 @@ export class Vanish {
     fs.copyFileSync(requirements, this.ready);
   }
 
-  start(index) {
+  start(index, features = []) {
     const args = ['-I', worker, index];
+    for (const feature of features) args.push('--' + feature);
     if (this.synthetic) args.push('--synthetic');
     if (this.memory) args.push('--memory');
     const child = spawn(this.python, args, { windowsHide:true, stdio:['pipe', 'pipe', 'ignore'] });
@@ -89,8 +90,13 @@ export class Vanish {
 
   async handle(input, json) {
     const action = input?.action;
+    const features = input?.features;
+    if (features !== undefined && (action !== 'start' || !Array.isArray(features) || features.length > 3 ||
+        features.some(item => !['outline','gesture','shortcuts'].includes(item)))) {
+      return json({ error:'invalid_features' }, 400);
+    }
     const needsRevision = action === 'approve' || action === 'show';
-    if (!actions.has(action) || Object.keys(input).length !== (action === 'start' || needsRevision ? 2 : 1) ||
+    if (!actions.has(action) || Object.keys(input).length !== (features ? 3 : action === 'start' || needsRevision ? 2 : 1) ||
         (needsRevision && typeof input.revision !== 'string') ||
         (action === 'start' && (!Number.isInteger(input.index) || input.index < 0 || input.index > 255))) {
       return json({ error:'invalid_action' }, 400);
@@ -113,12 +119,14 @@ export class Vanish {
           return json({ state:'idle', cameras });
         }
         if (action !== 'start') return json({ state:'idle' });
-        this.start(String(input.index));
+        this.start(String(input.index), features);
       } else if (['start','list','install'].includes(action)) {
         return json({ error:'already_started' }, 409);
       }
-      if (action !== 'status') this.revision = randomUUID();
-      const data = await this.request(action === 'start' ? 'status' : action);
+      const command = action === 'show' ? 'show:' + this.epoch : action;
+      const data = await this.request(action === 'start' ? 'status' : command);
+      if (action === 'start' || data.epoch !== this.epoch) this.revision = randomUUID();
+      this.epoch = data.epoch;
       return json({ ...data, revision:this.revision }, data.error ? 409 : 200);
     } catch {
       return json({ error:action === 'install' ? 'setup_failed' : 'camera_unavailable' }, 503);
