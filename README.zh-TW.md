@@ -1,19 +1,19 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent 鴨子吉祥物標誌" width="36" height="36"></h1>
 
-<p align="center"><a href="README.md">English</a> · <b>繁體中文</b></p>
-
 <p align="center"><strong>一個工作區，讓不同的 AI Agent 共用會議紀錄。</strong><br>
 從 Google Meet、Teams 到實體會議，讓 Agent 整理決議、待辦與郵件草稿。換個 Agent，仍能查閱同一份逐字稿。</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="授權：Open Meeting Agent Community License 1.0"></a>
-  <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="最新 GitHub 發行版"></a>
+  <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/badge/version-0.3.21-informational" alt="version 0.3.21"></a>
   <a href="#安裝"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010%2F11%20x64&amp;color=64748b&amp;style=flat" alt="平台：Windows 10 或 11，x64"></a>
   <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=agent&amp;message=Codex%20%2B%20Claude%20Code%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="支援 Codex、Claude Code 與 Antigravity"></a>
-  <a href="docs/releases/v0.3.21.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=640%20passing%20(v0.3.21)&amp;color=brightgreen&amp;style=flat" alt="v0.3.21 離線單元測試 640 項通過"></a>
+  <a href="test"><img src="https://img.shields.io/badge/tests-646%20passing-brightgreen" alt="tests 646 passing"></a>
   <a href="#相容性與限制"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="介面語言：繁體中文、英文、日文、韓文"></a>
   <a href="README.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=English&amp;color=22c55e&amp;style=flat" alt="Switch to English README"></a>
 </p>
+
+<p align="center"><img src="docs/images/hero-banner.webp" width="100%" alt="戴耳機的卡通鴨子坐在桌前，周圍浮著逐字稿、待辦清單與郵件卡片"></p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">下載 Windows x64 安裝包</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@5bdc9bc83eea8b8157819f7bfe539a8d06c3c719/docs/media/open-meeting-agent-intro-zh-TW.mp4">觀看介紹影片</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/zh-TW/">網站</a></p>
 
@@ -153,7 +153,7 @@ npm run setup -- --target codex
 
 | 已驗證 | 尚未驗證 |
 | --- | --- |
-| 640 項離線單元測試通過，安裝檔也在乾淨的 Windows 環境檢查過。 | 真人雙端 Google Meet 通話驗收：雙向實際聽到聲音、主持與加入角色互換，以及與一般 Chrome 的對照。 |
+| 646 項離線單元測試通過，安裝檔也在乾淨的 Windows 環境檢查過。 | 真人雙端 Google Meet 通話驗收：雙向實際聽到聲音、主持與加入角色互換，以及與一般 Chrome 的對照。 |
 | Windows Chrome 命令列檢查、本機與遠端音軌擷取，以及模擬會議逐字稿。 | 正式環境的實際頁面行為。字幕與音訊峰值不代表人實際聽到的效果。 |
 
 上方介紹影片與動畫 GIF 使用虛構範例資料展示流程，不代表獨立的實測基準。本頁不包含特定會議的數據。
