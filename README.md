@@ -1,19 +1,19 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent duck mascot logo" width="36" height="36"></h1>
 
-<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
-
 <p align="center"><strong>One meeting workspace for your AI agents.</strong><br>
 Capture decisions, tasks and email drafts from Google Meet, Teams or in-person meetings. Switch agents and keep the same transcript.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/static/v1?label=license&amp;message=Community%201.0&amp;color=3b82f6&amp;style=flat" alt="License: Open Meeting Agent Community License 1.0"></a>
-  <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/github/v/release/jaylooloomi/open-meeting-agent?style=flat&amp;color=8b87de" alt="Latest GitHub release"></a>
+  <a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest"><img src="https://img.shields.io/badge/version-0.3.21-informational" alt="version 0.3.21"></a>
   <a href="#install"><img src="https://img.shields.io/static/v1?label=platform&amp;message=Windows%2010%2F11%20x64&amp;color=64748b&amp;style=flat" alt="Platform: Windows 10 or 11, x64"></a>
   <a href="docs/architecture/agent-architecture.md"><img src="https://img.shields.io/static/v1?label=agent&amp;message=Codex%20%2B%20Claude%20Code%20%2B%20Antigravity&amp;color=487fa8&amp;style=flat" alt="Works with Codex, Claude Code and Antigravity"></a>
-  <a href="docs/releases/v0.3.21.md"><img src="https://img.shields.io/static/v1?label=unit%20tests&amp;message=640%20passing%20(v0.3.21)&amp;color=brightgreen&amp;style=flat" alt="640 offline unit tests passing in v0.3.21"></a>
+  <a href="test"><img src="https://img.shields.io/badge/tests-646%20passing-brightgreen" alt="tests 646 passing"></a>
   <a href="#compatibility-and-limitations"><img src="https://img.shields.io/static/v1?label=UI&amp;message=%E7%B9%81%E4%B8%AD%20/%20EN%20/%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20/%20%ED%95%9C%EA%B5%AD%EC%96%B4&amp;color=637e64&amp;style=flat" alt="Interface languages: Traditional Chinese, English, Japanese, Korean"></a>
   <a href="README.zh-TW.md"><img src="https://img.shields.io/static/v1?label=lang&amp;message=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&amp;color=22c55e&amp;style=flat" alt="Read this README in Traditional Chinese"></a>
 </p>
+
+<p align="center"><img src="docs/images/hero-banner.webp" width="100%" alt="Cartoon duck mascot wearing a headset at a desk, surrounded by transcript, checklist and email cards"></p>
 
 <p align="center"><a href="https://github.com/jaylooloomi/open-meeting-agent/releases/latest">Download for Windows x64</a> · <a href="https://cdn.jsdelivr.net/gh/jaylooloomi/open-meeting-agent@5bdc9bc83eea8b8157819f7bfe539a8d06c3c719/docs/media/open-meeting-agent-intro-en.mp4">Watch the intro</a> · <a href="https://jaylooloomi.github.io/open-meeting-agent/">Website</a></p>
 
@@ -156,7 +156,7 @@ We only list what the repository records. The release notes for v0.3.21 say:
 
 | Verified | Not yet verified |
 | --- | --- |
-| 640 offline unit tests pass, and the installer is checked on clean Windows. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
+| 646 offline unit tests pass, and the installer is checked on clean Windows. | Live two-endpoint Google Meet call acceptance: real audio in both directions, host and joiner role exchange, and comparison with ordinary Chrome. |
 | Windows Chrome command-line checks, local and remote audio-track capture, and simulated meeting transcripts. | Live production DOM behavior. Captions and audio peaks do not prove the call sounded right to a person. |
 
 The animation and video above use fictional fixture data rather than an independent field benchmark. Numbers from specific meetings are not included here.
