@@ -1,5 +1,7 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent duck mascot logo" width="36" height="36"></h1>
 
+<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+
 <p align="center"><strong>One meeting workspace for your AI agents.</strong><br>
 Capture decisions, tasks and email drafts from Google Meet, Teams or in-person meetings. Switch agents and keep the same transcript.</p>
 

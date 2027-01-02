@@ -1,5 +1,7 @@
 <h1 align="center">Open Meeting Agent <img src="docs/images/duck-meeting-icon.svg" alt="Open Meeting Agent 鴨子吉祥物標誌" width="36" height="36"></h1>
 
+<p align="center"><a href="README.md">English</a> · <b>繁體中文</b></p>
+
 <p align="center"><strong>一個工作區，讓不同的 AI Agent 共用會議紀錄。</strong><br>
 從 Google Meet、Teams 到實體會議，讓 Agent 整理決議、待辦與郵件草稿。換個 Agent，仍能查閱同一份逐字稿。</p>
 
